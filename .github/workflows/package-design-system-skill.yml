@@ -1,0 +1,82 @@
+name: Package Design System Skill
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "design-system/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: package-design-system-skill
+  cancel-in-progress: true
+
+jobs:
+  package-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate skill source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f design-system/SKILL.md
+          test -f design-system/VERSION
+          version="$(tr -d '[:space:]' < design-system/VERSION)"
+          test -n "$version"
+          printf 'version=%s\n' "$version" >> "$GITHUB_ENV"
+
+      - name: Build skill-only archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p package/design-system
+          rsync -a \
+            --exclude='.DS_Store' \
+            --exclude='__MACOSX' \
+            --exclude='._*' \
+            design-system/ package/design-system/
+          (
+            cd package
+            zip -rq ../guojin-ds-skill-latest.zip design-system
+          )
+
+      - name: Verify archive contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -Z1 guojin-ds-skill-latest.zip > zip-entries.txt
+          test -s zip-entries.txt
+          if grep -Ev '^design-system(/|$)' zip-entries.txt; then
+            echo "Archive contains files outside design-system/." >&2
+            exit 1
+          fi
+          unzip -p guojin-ds-skill-latest.zip design-system/SKILL.md >/dev/null
+          archive_version="$(unzip -p guojin-ds-skill-latest.zip design-system/VERSION | tr -d '[:space:]')"
+          test "$archive_version" = "$version"
+          if grep -E '(^|/)(site|workflow|resources)(/|$)' zip-entries.txt; then
+            echo "Archive unexpectedly contains site, workflow, or resources content." >&2
+            exit 1
+          fi
+          printf 'Archive verified: version=%s, entries=%s\n' "$archive_version" "$(wc -l < zip-entries.txt)"
+
+      - name: Publish fixed release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view skill-latest >/dev/null 2>&1; then
+            gh release create skill-latest \
+              --target "$GITHUB_SHA" \
+              --title "Design System Skill (Latest)" \
+              --notes "Automatically packaged from design-system/ on main. Current version: ${version}." \
+              --latest=false
+          fi
+          gh release upload skill-latest guojin-ds-skill-latest.zip --clobber
