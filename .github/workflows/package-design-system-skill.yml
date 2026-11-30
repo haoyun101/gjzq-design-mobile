@@ -29,22 +29,24 @@ jobs:
           test -f design-system/SKILL.md
           test -f design-system/VERSION
           version="$(tr -d '[:space:]' < design-system/VERSION)"
-          test -n "$version"
+          [[ "$version" =~ ^[0-9A-Za-z][0-9A-Za-z._-]*$ ]]
+          archive_root="guojin-ds-skill-v${version}"
           printf 'version=%s\n' "$version" >> "$GITHUB_ENV"
+          printf 'archive_root=%s\n' "$archive_root" >> "$GITHUB_ENV"
 
       - name: Build skill-only archive
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p package/design-system
+          mkdir -p "package/${archive_root}"
           rsync -a \
             --exclude='.DS_Store' \
             --exclude='__MACOSX' \
             --exclude='._*' \
-            design-system/ package/design-system/
+            design-system/ "package/${archive_root}/"
           (
             cd package
-            zip -rq ../guojin-ds-skill-latest.zip design-system
+            zip -rq ../guojin-ds-skill-latest.zip "${archive_root}"
           )
 
       - name: Verify archive contents
@@ -53,18 +55,21 @@ jobs:
           set -euo pipefail
           unzip -Z1 guojin-ds-skill-latest.zip > zip-entries.txt
           test -s zip-entries.txt
-          if grep -Ev '^design-system(/|$)' zip-entries.txt; then
-            echo "Archive contains files outside design-system/." >&2
+          if awk -v root="${archive_root}/" 'index($0, root) != 1 { print; bad=1 } END { exit bad }' zip-entries.txt; then
+            :
+          else
+            echo "Archive contains files outside the versioned skill directory." >&2
             exit 1
           fi
-          unzip -p guojin-ds-skill-latest.zip design-system/SKILL.md >/dev/null
-          archive_version="$(unzip -p guojin-ds-skill-latest.zip design-system/VERSION | tr -d '[:space:]')"
+          unzip -p guojin-ds-skill-latest.zip "${archive_root}/SKILL.md" >/dev/null
+          archive_version="$(unzip -p guojin-ds-skill-latest.zip "${archive_root}/VERSION" | tr -d '[:space:]')"
           test "$archive_version" = "$version"
           if grep -E '(^|/)(site|workflow|resources)(/|$)' zip-entries.txt; then
-            echo "Archive unexpectedly contains site, workflow, or resources content." >&2
+            echo "Archive unexpectedly contains unrelated project content." >&2
             exit 1
           fi
-          printf 'Archive verified: version=%s, entries=%s\n' "$archive_version" "$(wc -l < zip-entries.txt)"
+          printf 'Archive verified: root=%s, version=%s, entries=%s\n' \
+            "$archive_root" "$archive_version" "$(wc -l < zip-entries.txt)"
 
       - name: Publish fixed release asset
         shell: bash
