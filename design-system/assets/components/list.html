@@ -53,7 +53,7 @@ body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-famil
 .lf{display:flex;flex-direction:column}
 .lf .nm{display:flex;align-items:center;gap:var(--SP2);font-size:32px;line-height:48px;color:var(--CT1)}
 .lf .nm .iconfont{font-size:32px;color:var(--CN1)}
-.lf.fin .nm .tx{width:320px}.lf.fin2 .nm .tx,.lf.fin3 .nm .tx{width:360px}
+.lf.fin .nm .tx{width:320px}.lf.fin2 .nm .tx,.lf.fin3 .nm .tx{width:360px;font-size:24px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
 .lf .cd{display:flex;align-items:center;gap:var(--SP1);height:36px}
 .lf .code{font:500 24px/36px var(--font-num);color:var(--CT4)}
 .stag{height:32px;padding:0 6px;border:1px solid var(--CL3);border-radius:var(--RD10);color:var(--CP0);font-size:20px;line-height:30px}.stag.o{border-color:var(--CL4);color:var(--CF2)}
@@ -63,10 +63,10 @@ body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-famil
 .lf .tags{display:inline-flex;gap:var(--SP1)}
 /* ===== 数据内容 ===== */
 .dt{width:148px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;white-space:nowrap}
-.dt .v{font:500 36px/52px var(--font-num)}.dt .u{font-size:28px;line-height:44px}.dt .pc{font:500 28px/46px var(--font-num)}
+.dt .v{font:500 36px/54px var(--font-num)}.dt .u{font-size:32px;line-height:48px}.dt .pc{font:500 28px/42px var(--font-num)}
 .dt .s{font-size:24px;line-height:36px;color:var(--CT4)}.dt .s.num{font:500 24px/36px var(--font-num)}
 .dt.up{color:var(--CS1)}.dt.dn{color:var(--CS2)}.dt.fl{color:var(--CS3)}.dt.nm{color:var(--CT1)}.dt.na{color:var(--CS3)}.dt.na .s.num{color:var(--CS3)}
-.dt .r2{margin-top:-4px}
+.dt .r2{margin-top:0}
 .dgrid{background:var(--CB1);padding:var(--SP4) var(--SP6);display:grid;grid-template-columns:110px repeat(5,96px);gap:var(--SP4) 0;align-items:center;font-size:20px;color:var(--CT4)}
 .dgrid .dt{width:auto;zoom:.62}
 
@@ -139,8 +139,8 @@ body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-famil
 <div class="vtw"><table class="vt"><tr><th>开关</th><th>藏哪个元素</th></tr><tr><td>跳转功能</td><td><code>.jp</code></td></tr><tr><td>跳转箭头</td><td><code>.jp .iconfont</code></td></tr><tr><td>分割线</td><td><code>.dv</code></td></tr></table></div>
 <div class="demo"><b>左侧固定内容</b> · 5 种类型(按 Figma 默认开关:代码开、代码后标签开,其余关)</div>
 <div class="blk"><div class="lf " data-off="标签后文案 名称后加自选"><div class="nm"><span class="tx">股票名称</span><i class="iconfont icf_gen_add-wl"></i></div><div class="cd"><span class="code">600600</span><span class="tags"><span class="stag">科</span><span class="stag">融</span><span class="stag o">持</span></span><span class="ds">股票型<i></i>中风险<i></i>1元起</span></div></div><div class="lf"><div class="nm">文案文案</div></div><div class="cap" style="width:100%">类型=股票 · 类型=仅文案</div></div>
-<div class="blk"><div class="lf fin" data-off="标签后文案 名称后标签 名称后加自选"><div class="nm"><span class="tx">基金名称基金名称基金</span><span class="ltag g">标签文案</span><i class="iconfont icf_gen_add-wl"></i></div><div class="cd"><span class="code">600600</span><span class="tags"><span class="ltag r">场外</span></span><span class="ds">股票型<i></i>中风险<i></i>1元起</span></div></div><div class="cap" style="width:100%">类型=理财一行</div></div>
-<div class="vtw"><table class="vt"><tr><th>类型(Figma)</th><th>改什么</th></tr><tr><td>股票</td><td>见上,代码后标签用小标签 <code>.stag</code></td></tr><tr><td>仅文案</td><td>只留 <code>.nm</code> 文字</td></tr><tr><td>理财一行</td><td><code>.lf.fin</code>,名称宽 320,单行省略</td></tr><tr><td>理财两行</td><td><code>.lf.fin2</code>,名称宽 360,最多两行</td></tr><tr><td>理财三行</td><td><code>.lf.fin3</code>,名称宽 360,最多三行</td></tr></table></div>
+<div class="blk"><div class="lf fin" data-off="标签后文案 名称后标签 名称后加自选"><div class="nm"><span class="tx">基金名称基金名称基金</span><span class="ltag g">标签文案</span><i class="iconfont icf_gen_add-wl"></i></div><div class="cd"><span class="code">600600</span><span class="tags"><span class="ltag r">场外</span></span><span class="ds">股票型<i></i>中风险<i></i>1元起</span></div></div><div class="cap" style="width:100%">类型=理财单行(代码「600600」、代码后标签「场外」在 Figma 里都有图层,由布尔开关控制)</div></div>
+<div class="vtw"><table class="vt"><tr><th>类型(Figma)</th><th>改什么</th></tr><tr><td>股票</td><td>见上,代码后标签用小标签 <code>.stag</code></td></tr><tr><td>仅文案</td><td>只留 <code>.nm</code> 文字</td></tr><tr><td>理财单行</td><td><code>.lf.fin</code>,名称宽 320,单行省略</td></tr><tr><td>理财双行</td><td><code>.lf.fin2</code>,名称 24 号、行高 120%,宽 360,最多两行,超出「…」;单行放不下先把字号逐级缩到 24,仍放不下才换双行</td></tr></table></div>
 <div class="vtw"><table class="vt"><tr><th>开关</th><th>藏哪个元素(写进 <code>.lf</code> 的 <code>data-off</code>)</th></tr><tr><td>代码</td><td><code>.code</code></td></tr><tr><td>代码后标签</td><td><code>.tags</code></td></tr><tr><td>标签后文案</td><td><code>.ds</code></td></tr><tr><td>名称后标签</td><td><code>.nm .ltag</code></td></tr><tr><td>名称后加自选</td><td><code>.nm .iconfont</code></td></tr></table></div>
 <div class="demo"><b>数据内容</b> · 4 类型(数字 / 数字+单位 / 双行 / 数字+%)· 涨红示例(右对齐;示意 × 0.62)</div><div class="dgrid" style="grid-template-columns:repeat(4,1fr)"><div class="dt up"><span class="v">88.88</span></div><div class="dt up"><span><span class="v">88.88</span><span class="u">亿</span></span></div><div class="dt up"><span class="v">88.88</span><span class="s num r2">88.88</span></div><div class="dt up"><span><span class="v">88.88</span><span class="pc">%</span></span><span class="s r2">近一年</span></div></div>
 <div class="vtw"><table class="vt"><tr><th>状态</th><th><code>.dt</code> 加的类</th><th>说明</th></tr><tr><td>涨红</td><td><code>up</code></td><td>--CS1</td></tr><tr><td>跌绿</td><td><code>dn</code></td><td>--CS2</td></tr><tr><td>平灰</td><td><code>fl</code></td><td>--CS3</td></tr><tr><td>常规</td><td><code>nm</code></td><td>--CT1</td></tr><tr><td>无数据</td><td><code>na</code></td><td>数值写 --,双行副行同写 --(数字+% 副行文字保留)</td></tr></table></div>

@@ -21,7 +21,7 @@
 ## 给 AI 的标准开场白(可复制)
 ```
 请严格按照本设计系统 skill(见所附 SKILL.md 与 design-tokens.css)生成页面。
-取色只用 var(--) 变量、涨红跌绿、尺寸用 750 基准原值(不 ÷2)、字号取 S1–S8;做业务场景页面先声明场景(首页/行情/交易/理财/AI智能体/微信小程序),按场景→通用→基础顺序取用。
+取色只用 var(--) 变量、涨红跌绿、尺寸用 750 基准原值(不 ÷2)、字号取中文 S1–S8-CN / 数字 S1–S13-NUM(引用带后缀,如 S5-CN、S7-NUM);做业务场景页面先声明场景(首页/行情/交易/理财/AI智能体/微信小程序),按场景→通用→基础顺序取用。
 完成后对照 SKILL.md 的自检清单逐条核对。
 现在请生成:【在此描述你的页面需求】
 ```
@@ -37,7 +37,7 @@
 
 ```bash
 # skill 自检 + 扫当前目录所有页面;P0 即退出 1
-bash 国金证券客户端设计系统-skill_v3.10.0/scripts/check-all.sh .
+bash <skill 目录>/scripts/check-all.sh .
 # 也可只校验指定页面/目录
 bash .../scripts/check-all.sh path/to/页面.html src/pages/
 ```
@@ -46,7 +46,7 @@ bash .../scripts/check-all.sh path/to/页面.html src/pages/
 
 ```bash
 # 在你的项目仓库根执行(把 skill 目录路径按需调整):
-export GJZQ_SKILL_DIR="$(pwd)/国金证券客户端设计系统-skill_v3.10.0"   # 可写进 shell profile
+export GJZQ_SKILL_DIR="$(pwd)/<skill 目录>"   # 可写进 shell profile
 git config core.hooksPath .githooks
 mkdir -p .githooks
 cp "$GJZQ_SKILL_DIR/scripts/hooks/pre-commit" .githooks/pre-commit
@@ -58,7 +58,7 @@ chmod +x .githooks/pre-commit
 
 ```bash
 # 复制 CI 模板到仓库根的 .github/workflows/,按注释改 skill 路径即可:
-cp 国金证券客户端设计系统-skill_v3.10.0/scripts/ci-templates/github-actions-design-compliance.yml \
+cp <skill 目录>/scripts/ci-templates/github-actions-design-compliance.yml \
    .github/workflows/design-compliance.yml
 ```
 

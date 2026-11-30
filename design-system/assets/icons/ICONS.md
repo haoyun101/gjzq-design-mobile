@@ -33,10 +33,29 @@
 
 **组件专用图标**(`components/`):只在一个组件里用,不进通用图标库。footer(C22 页脚 6 个)· input-box(C24 加 / 减 / 信息说明)· keyboard(C33 删除 / Shift / 语音 / 收起 / logo)· floating-entry(C32 播客 / 播放 / 暂停)。同一份也在发布仓库 `resources/icons/` 下;**包内这份是默认取用来源**,仓库用于单独拿图和换图,换图后两边同步。
 
+## 一·五、图标绘制规范(Figma「Icon 图标」页直读)
+
+新建图标、往 Figma 写图标、核图标尺寸时按本节。
+
+**1. 尺寸与缩放**
+- **可缩放的**(导航栏图标、基础图标):设计尺寸 **48 × 48**,其他尺寸**由 48 等比缩放**,不另画、不换图标;缩放范围 **64–24,以 4 为步长**:64 / 60 / 56 / 52 / **48(默认)** / 44 / 40 / 36 / 32 / 28 / 24。
+- **不可缩放的**(全部功能、列表、首页金刚区运营、交易页面、底部导航栏、VIP 服务等专用图标):固定尺寸;要新尺寸时以 4 的倍数另做。
+- 「榜单排行图标-徽章」可按页面缩放,最大不超过 64 × 64。
+- 内部栅格:默认为底板尺寸的 60%,四舍五入到最近的 4 的倍数(40 底板 → 24 栅格;88 底板 → 48 栅格)。
+
+**2. 描边与圆角**
+- 描边位置「居中」;端点「圆形端点」,节点「圆角节点」;倾斜以 **15°** 为单位。
+- 描边粗细:常规 **3px**,线条较少的图标 4px。
+- 同类型图标的大小、粗细、圆角要统一。
+
+**3. 颜色**
+- 单色图标按层级用 CI1(#0F0F1B)/ CI2(#55555E)/ CI3(#87878D)/ CI4(#CCCCCC)/ CI5(#FFFFFF),黑肤用对应 token。
+- 通用图标和导航栏图标可改色,常与跟随的彩色文案同色(红 / 橙 / 蓝 / 金),由设计师按页面定。
+
 ## 二、IconFont 字体(icf)
 
 - 字体文件:`fonts/iconfont.woff2`;样式表:`fonts/iconfont.css`(@font-face + 全部类名,行尾注释为中文含义)。
-- **用法**:引入 iconfont.css,写 `<i class="iconfont icf_nav_src"></i>`;颜色用 CSS `color`(继承 currentColor),大小用 `font-size`。顶部导航图标 48×48(750 标注)。
+- **用法**:引入 iconfont.css,写 `<i class="iconfont icf_nav_src"></i>`;颜色用 CSS `color`(继承 currentColor),大小用 `font-size`。顶部导航图标 48×48(750 标注);其他尺寸由 48 等比缩放,见「一·五」。
 - **完整清单**:`icon-palette.html`(可视)/ `library-index.json` → `icons.iconfont`(类名 · unicode · 中文)。共 76 个:`nav` 12 · `gen` 60 · `func` 4(含 `icf_func_sort-*` 3 个变体)。
 - **易混**:
   - 二级导航**返回**用 `icf_gen_exit`(线性 `<`),不要用实心箭头 `icf_gen_sol-lt`。
@@ -56,6 +75,7 @@
 | 文件 | 用途 |
 |---|---|
 | `common/icf_func_sort-def.svg` | 默认(双三角灰) |
+| `common/icf_func_result-icon-{suc\|proc\|fail}.svg` | 结果页图标 120:成功(勾)`--CF1` 红 / 处理中(沙漏)`--CI4` 灰 / 失败(!)`--CF2` 橙;单色实心圆 + 镂空图形,SVG 用 `currentColor`,由外层 `color` 上色。Figma `28301:10111`。**iconfont 字体里还没有**(要用户上传到 iconfont 后才能用 `<i class="iconfont …">`),现在先用 SVG |
 | `common/icf_func_sort-asc.svg` | 升序(上三角红) |
 | `common/icf_func_sort-desc.svg` | 降序(下三角红) |
 
@@ -87,7 +107,7 @@ Figma 图标页里定好的图标兜底组件,图标加载中 / 失败时替代�
 | 文件 | 尺寸 | Figma 组件 |
 |---|---|---|
 | `common/slice_all-func_fallback-img-w.svg` / `-b.svg` | 64 | `slice_all-func_fallback-img` |
-| `common/slice_vip-serv_fallback-img.svg` | 88 | `slice_vip-serv_fallback-img`(白 / 黑页面通用) |
+| `common/slice_vip-serv_fallback-img.svg` / `-b.svg` | 88 | `slice_vip-serv_fallback-img`(白肤 / 黑肤) |
 | `common/slice_list_fallback-img-w.svg` / `-b.svg` | 48 | `slice_list_fallback-img` |
 | `common/slice_nav_fallback-img-w.svg` / `-b.svg` | 48 | `slice_nav_fallback-img` |
 | `common/slice_gen_fallback-img-w.svg` / `-b.svg` | 48 | `slice_gen_fallback-img` |

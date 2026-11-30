@@ -389,6 +389,9 @@
       "common/fallback-logo-b-std.svg": "",
       "common/fallback-logo-w-lg.svg": "",
       "common/fallback-logo-w-std.svg": "",
+      "common/icf_func_result-icon-fail.svg": "",
+      "common/icf_func_result-icon-proc.svg": "",
+      "common/icf_func_result-icon-suc.svg": "",
       "common/icf_func_sort-asc.svg": "",
       "common/icf_func_sort-def.svg": "",
       "common/icf_func_sort-desc.svg": "",
@@ -413,6 +416,7 @@
       "common/slice_tab_vip-sel.svg": "",
       "common/slice_tab_vip-un.svg": "",
       "common/slice_title_lurker-32px.svg": "",
+      "common/slice_vip-serv_fallback-img-b.svg": "",
       "common/slice_vip-serv_fallback-img.svg": "",
       "market/shishi.svg": "",
       "market/slice_watch_add-stk.svg": "",
@@ -457,7 +461,10 @@
       "components/keyboard/delete.svg": "",
       "components/keyboard/logo.svg": "",
       "components/keyboard/shift.svg": "",
-      "components/keyboard/voice.svg": ""
+      "components/keyboard/voice.svg": "",
+      "components/notification/clearing.svg": "",
+      "components/notification/deco.svg": "",
+      "components/notification/win-lot.svg": ""
     }
   },
   "components": {
@@ -645,14 +652,6 @@
       "self_contained": true,
       "requires": "已内嵌图标字体与数字字体",
       "note": "功能 / 信息 / 数据 / 卡片内 / 资讯 / 自选 / 搜索列表 + 列表元素;Figma List 列表页"
-    },
-    "C21 倒计时": {
-      "ref": "references/components.md#二十一、倒计时",
-      "html": "assets/components/countdown.html",
-      "quickcard": "references/component-quickcards.md#C21",
-      "self_contained": true,
-      "requires": "已内嵌数字字体",
-      "note": "时间区间 / 天数倒计时 / 日期倒计时;Figma 25092:96799"
     },
     "C22 页脚": {
       "ref": "references/components.md#二十二、页脚",
