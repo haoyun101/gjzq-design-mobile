@@ -43,9 +43,9 @@
   /* ---------- 字体 ---------- */
   --font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; /* 中文/西文跟随系统 */
   --font-num:"GJTypeDisplay", var(--font-sans); /* 仅数字与数字符号 */
-  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh)) ---------- */
-  --S1-CN:44px; --S1-CN-lh:66px; --S2-CN:40px; --S2-CN-lh:60px; --S3-CN:36px; --S3-CN-lh:52px; --S4-CN:32px; --S4-CN-lh:48px; --S5-CN:28px; --S5-CN-lh:44px; --S6-CN:26px; --S6-CN-lh:40px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px;
-  --S1-NUM:44px; --S1-NUM-lh:66px; --S2-NUM:40px; --S2-NUM-lh:60px; --S3-NUM:36px; --S3-NUM-lh:52px; --S4-NUM:32px; --S4-NUM-lh:48px; --S5-NUM:28px; --S5-NUM-lh:44px; --S6-NUM:26px; --S6-NUM-lh:40px; --S7-NUM:24px; --S7-NUM-lh:36px; --S8-NUM:22px; --S8-NUM-lh:22px; --S9-NUM:20px; --S9-NUM-lh:30px; --S10-NUM:48px; --S10-NUM-lh:72px; --S11-NUM:52px; --S11-NUM-lh:78px; --S12-NUM:56px; --S12-NUM-lh:84px; --S13-NUM:60px; --S13-NUM-lh:90px;
+  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh);行高默认 150%,紧凑 120% 用 -lh-c) ---------- */
+  --S1-CN:44px; --S1-CN-lh:66px; --S1-CN-lh-c:52.8px; --S2-CN:40px; --S2-CN-lh:60px; --S2-CN-lh-c:48px; --S3-CN:36px; --S3-CN-lh:54px; --S3-CN-lh-c:43.2px; --S4-CN:32px; --S4-CN-lh:48px; --S4-CN-lh-c:38.4px; --S5-CN:28px; --S5-CN-lh:42px; --S5-CN-lh-c:33.6px; --S6-CN:26px; --S6-CN-lh:39px; --S6-CN-lh-c:31.2px; --S7-CN:24px; --S7-CN-lh:36px; --S7-CN-lh-c:28.8px; --S8-CN:20px; --S8-CN-lh:30px; --S8-CN-lh-c:24px;
+  --S1-NUM:44px; --S1-NUM-lh:66px; --S1-NUM-lh-c:52.8px; --S2-NUM:40px; --S2-NUM-lh:60px; --S2-NUM-lh-c:48px; --S3-NUM:36px; --S3-NUM-lh:54px; --S3-NUM-lh-c:43.2px; --S4-NUM:32px; --S4-NUM-lh:48px; --S4-NUM-lh-c:38.4px; --S5-NUM:28px; --S5-NUM-lh:42px; --S5-NUM-lh-c:33.6px; --S6-NUM:26px; --S6-NUM-lh:39px; --S6-NUM-lh-c:31.2px; --S7-NUM:24px; --S7-NUM-lh:36px; --S7-NUM-lh-c:28.8px; --S8-NUM:22px; --S8-NUM-lh:33px; --S8-NUM-lh-c:26.4px; --S9-NUM:20px; --S9-NUM-lh:30px; --S9-NUM-lh-c:24px; --S10-NUM:48px; --S10-NUM-lh:72px; --S10-NUM-lh-c:57.6px; --S11-NUM:52px; --S11-NUM-lh:78px; --S11-NUM-lh-c:62.4px; --S12-NUM:56px; --S12-NUM-lh:84px; --S12-NUM-lh-c:67.2px; --S13-NUM:60px; --S13-NUM-lh:90px; --S13-NUM-lh-c:72px;
 
   /* ===================================================
    * 语义 token(白肤/默认)— 按用途取用,而非按颜色
@@ -260,45 +260,45 @@
 .iconfont{font-family:"iconfont"!important;font-style:normal;line-height:1;display:block}.icf_gen_close:before { content: "\e654"; }
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP10)}
-.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:36px;line-height:52px;font-weight:500}
-.hd p{font-size:24px;line-height:36px;color:var(--CT4);margin-top:var(--SP2)}
-.hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 24px/36px var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
-h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
+.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:var(--S3-CN);line-height:52px;font-weight:500}
+.hd p{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
+.hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 var(--S7-CN)/var(--S7-CN-lh) var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
+h2{font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
 .stage{margin-bottom:var(--SP6)}.scrim{background:var(--CB19);padding-top:120px;display:flex;align-items:flex-end}.scrim.tight{padding-top:var(--SP8)}
 .cap,.note{font-size:22px;line-height:32px;color:var(--CT4);padding:var(--SP2) var(--SP6) 0}
 /* ===== 半浮层 ===== */
 .sheet{width:750px;background:var(--CB1);border-radius:var(--RD7) var(--RD7) 0 0;overflow:hidden;position:relative;max-height:1300px;display:flex;flex-direction:column}
 .tt{position:relative;flex:none}.h100{height:100px}.h164{height:164px}
 .tt.line{border-bottom:1px solid var(--CL2)}
-.tt .low{position:absolute;left:112px;right:112px;top:26px;font-size:32px;line-height:48px;color:var(--CT4);text-align:center}
-.tt .high{position:absolute;left:112px;right:112px;top:24px;font-size:36px;line-height:52px;font-weight:500;color:var(--CT1);text-align:center}
-.h164 .high{top:40px}.h164 .sub{position:absolute;left:24px;right:24px;top:102px;font-size:24px;line-height:36px;color:var(--CT4);text-align:center}
-.tt .l,.tt .r{position:absolute;top:26px;font-size:32px;line-height:48px}
+.tt .low{position:absolute;left:112px;right:112px;top:26px;font-size:var(--S4-CN);line-height:var(--S4-CN-lh);color:var(--CT4);text-align:center}
+.tt .high{position:absolute;left:112px;right:112px;top:24px;font-size:var(--S3-CN);line-height:52px;font-weight:500;color:var(--CT1);text-align:center}
+.h164 .high{top:40px}.h164 .sub{position:absolute;left:24px;right:24px;top:102px;font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);text-align:center}
+.tt .l,.tt .r{position:absolute;top:26px;font-size:var(--S4-CN);line-height:var(--S4-CN-lh)}
 .tt .l{left:24px;color:var(--CT1)}.tt .r{right:24px;color:var(--CN1);font-weight:500}
 .cl{position:absolute;right:0;top:0;width:88px;height:88px;display:flex;align-items:center;justify-content:center}
-.cl .iconfont{font-size:36px;color:var(--CI6)}
+.cl .iconfont{font-size:var(--S3-CN);color:var(--CI6)}
 .home{height:68px;position:relative;flex:none}.home i{position:absolute;left:241px;top:40px;width:268px;height:10px;border-radius:5px;background:var(--CB0)}
 .home.over{position:absolute;left:0;right:0;bottom:0;background:transparent}
 .list{display:flex;flex-direction:column}
 .row{height:100px;position:relative;border-bottom:1px solid var(--CL2);background:var(--CB1);display:flex;align-items:center;justify-content:center}
 .row .rt{display:flex;align-items:center;gap:var(--SP5)}
-.row .tx{font-size:32px;line-height:48px;color:var(--CT1)}
+.row .tx{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);color:var(--CT1)}
 .row.sel .tx{color:var(--CP0);font-weight:500}
 .row .chk{position:absolute;right:24px;top:30px;width:40px;height:40px;fill:var(--CF1)}
 .row.left{justify-content:flex-start;padding-left:var(--SP6)}
-.tag{width:44px;height:44px;border-radius:var(--RD2);display:flex;align-items:center;justify-content:center;font-size:28px;line-height:44px;font-weight:500;color:var(--CT6)}
+.tag{width:44px;height:44px;border-radius:var(--RD2);display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN);line-height:44px;font-weight:500;color:var(--CT6)}
 .tag.blue{background:var(--CF3)}.tag.orange{background:var(--CF2)}.tag.red{background:var(--CP0)}
 .list.gray{background:var(--CB2)}
-.op{height:100px;display:flex;align-items:center;justify-content:center;padding:var(--SP5) var(--SP10);flex:none}.op span{font-size:36px;line-height:52px;font-weight:500;color:var(--CN1)}
+.op{height:100px;display:flex;align-items:center;justify-content:center;padding:var(--SP5) var(--SP10);flex:none}.op span{font-size:var(--S3-CN);line-height:52px;font-weight:500;color:var(--CN1)}
 .sheet.max{height:1300px}
 .list.tall{height:1200px;overflow:hidden;position:relative}
 .sbar{position:absolute;right:16px;top:254px;width:6px;height:592px;border-radius:var(--RD9);background:var(--CB0);opacity:.15}
 .fw .zone{position:relative;outline:2px dashed var(--CF3);outline-offset:-2px}
 
-.fw .slot{height:240px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(43,115,255,.06) 10px 20px)}
-.demo{font-size:24px;line-height:36px;color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+.fw .slot{height:240px;display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN);color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(43,115,255,.06) 10px 20px)}
+.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
 [class]{font-variant-numeric:tabular-nums}
-.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:20px;background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP6) var(--SP3)}
+.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP6) var(--SP3)}
 </style></head><body>
 <div class="demo"><b>半浮层</b> · 插槽框架:顶部标题(5 种)+ 内容插槽 + 底部;第 3 节常用样式仅作输出参考。</div>
 <h2>1 · 框架(基础半浮层):顶部标题 + 内容插槽 + 底部</h2><div class="stage"><div class="scrim"><div class="sheet fw"><div class="zone"><div class="tt h100 line"><p class="low">标题</p><span class="cl"><i class="iconfont icf_gen_close"></i></span></div></div><div class="zone"><div class="slot">内容插槽</div></div><div class="zone"><div class="home"><i></i></div></div></div></div><p class="cap">宽 750,顶部圆角 32,高度由插槽内容决定,最高 1300;超出时内容区滚动或换交互形式。</p><p class="cap">虚线框是分区示意(不属于组件):① 顶部标题 · 100(双行 164)· 5 种,按需切换;② 内容插槽 · 放内容组件或自定义内容 · 半浮层总高 ≤ 1300;③ 底部 · 默认 Home 条 68;可换成 C19 底部操作栏。</p></div><h2>2 · 顶部标题(画 2 种,其余 3 种按表改)</h2><div class="stage"><div class="scrim tight"><div class="sheet"><div class="tt h100 line"><span class="l">取消</span><p class="low">标题</p><span class="r">确定</span></div></div></div><p class="cap">双按钮:取消 32 R --CT1 / 标题 32 R --CT4 / 确定 32 M --CN1,左右距边 24</p></div><div class="stage"><div class="scrim tight"><div class="sheet"><div class="tt h100 line"><p class="low">标题</p><span class="cl"><i class="iconfont icf_gen_close"></i></span></div></div></div><p class="cap">通用 · 标题权重低:32 R --CT4 + 关闭(点击区 88,图标 36)</p></div><div class="stage"><div class="scrim tight"><div class="sheet"><div class="tt h164 line"><p class="high">标题</p><p class="sub">副标题</p><span class="cl"><i class="iconfont icf_gen_close"></i></span></div></div></div><p class="cap">双行标题(164):标题 36 M --CT1 + 副标题 24 R --CT4,间距 10</p></div><p class="note">分割线规则:标题下面紧跟文字内容时显示 1px 分割线;下面是图片或其他内容时不显示。</p><div class="vtw"><table class="vt"><tr><th>顶部标题(Figma)</th><th>在「通用 · 标题权重低」上改</th></tr><tr><td>通用 · 标题权重高</td><td>标题改 36 M <code>--CT1</code></td></tr><tr><td>无标题</td><td>删标题,只留关闭</td></tr><tr><td>双行标题(164)</td><td>标题 36 M <code>--CT1</code> + 副标题 24 R <code>--CT4</code>,间距 10;标题下紧跟文字内容时显示 1px 分割线,下面是图片等不显示</td></tr></table></div><h2>3 · 常用样式(输出参考,都是框架 + 某个内容组件)</h2><div class="stage"><div class="scrim"><div class="sheet "><div class="tt h100 line"><p class="low">委托类型</p><span class="cl"><i class="iconfont icf_gen_close"></i></span></div><div class=list><div class="row"><span class="rt"><span class="tx">限价委托</span></span></div><div class="row"><span class="rt"><span class="tx">市价委托</span></span></div><div class="row"><span class="rt"><span class="tx">增强限价</span></span></div><div class="row sel"><span class="rt"><span class="tx">对手方最优</span></span><svg class="chk" viewBox="0 0 40 40"><path fill-rule="evenodd" d="M37.2255 12.1165 16.3751 33.4901 3.27539 21.026l3.44656-3.6224 9.52225 9.0603L33.6465 8.625l3.579 3.4915Z"/></svg></div></div><div class="home"><i></i></div></div></div><p class="cap">列表选择器 · 无按钮(行高 100,文字居中;选中:文字 --CP0 M + C08 列表勾选 40 --CF1,距右 24)</p></div><div class="stage"><div class="scrim"><div class="sheet "><div class="tt h100 line"><p class="low">选择资金账户</p><span class="cl"><i class="iconfont icf_gen_close"></i></span></div><div class="list gray"><div class="row left"><span class="rt"><span class="tag blue">普</span><span class="tx">普通账户</span></span></div><div class="row left"><span class="rt"><span class="tag orange">普</span><span class="tx">信用账户</span></span></div><div class="row sel left"><span class="rt"><span class="tag red">普</span><span class="tx">理财账户</span></span><svg class="chk" viewBox="0 0 40 40"><path fill-rule="evenodd" d="M37.2255 12.1165 16.3751 33.4901 3.27539 21.026l3.44656-3.6224 9.52225 9.0603L33.6465 8.625l3.579 3.4915Z"/></svg></div></div><div class="op"><span>添加账号</span></div><div class="home"><i></i></div></div></div><p class="cap">列表选择器 · 有按钮:文字在左 + C13 大标签 44(与文字间距 20);底部用 C19 底部操作栏「纯文字」,与列表间距 20</p></div><div class="vtw"><table class="vt"><tr><th>常用样式</th><th>写法</th></tr><tr><td>列表选择器 · 极限高度 1300</td><td>同「无按钮」,内容区 1200 与底部 Home 条重叠(Home 条底色透明),右侧滚动条</td></tr></table></div>

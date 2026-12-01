@@ -1,0 +1,13 @@
+# 旧站(v3.x)地址 → 新站 v4.0.0
+/foundation.html     /F-Color.html      301
+/components.html     /C00-Icons.html    301
+/tutorial.html       /G-Guide.html      301
+/fonts.html          /F-Type.html       301
+/scene-basic.html    /S-Basic.html      301
+/scene-account.html  /S-Account.html    301
+/scene-value.html    /S-Value.html      301
+/scene-quote.html    /S-Market.html     301
+/scene-trade.html    /S-Trade.html      301
+/scene-finance.html  /S-Wealth.html     301
+/scene-news.html     /S-News.html       301
+/scene-external.html /S-OffApp.html     301

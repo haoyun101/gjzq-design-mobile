@@ -49,9 +49,9 @@
   /* ---------- 字体 ---------- */
   --font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; /* 中文/西文跟随系统 */
   --font-num:"GJTypeDisplay", var(--font-sans); /* 仅数字与数字符号 */
-  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh)) ---------- */
-  --S1-CN:44px; --S1-CN-lh:66px; --S2-CN:40px; --S2-CN-lh:60px; --S3-CN:36px; --S3-CN-lh:52px; --S4-CN:32px; --S4-CN-lh:48px; --S5-CN:28px; --S5-CN-lh:44px; --S6-CN:26px; --S6-CN-lh:40px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px;
-  --S1-NUM:44px; --S1-NUM-lh:66px; --S2-NUM:40px; --S2-NUM-lh:60px; --S3-NUM:36px; --S3-NUM-lh:52px; --S4-NUM:32px; --S4-NUM-lh:48px; --S5-NUM:28px; --S5-NUM-lh:44px; --S6-NUM:26px; --S6-NUM-lh:40px; --S7-NUM:24px; --S7-NUM-lh:36px; --S8-NUM:22px; --S8-NUM-lh:22px; --S9-NUM:20px; --S9-NUM-lh:30px; --S10-NUM:48px; --S10-NUM-lh:72px; --S11-NUM:52px; --S11-NUM-lh:78px; --S12-NUM:56px; --S12-NUM-lh:84px; --S13-NUM:60px; --S13-NUM-lh:90px;
+  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh);行高默认 150%,紧凑 120% 用 -lh-c) ---------- */
+  --S1-CN:44px; --S1-CN-lh:66px; --S1-CN-lh-c:52.8px; --S2-CN:40px; --S2-CN-lh:60px; --S2-CN-lh-c:48px; --S3-CN:36px; --S3-CN-lh:54px; --S3-CN-lh-c:43.2px; --S4-CN:32px; --S4-CN-lh:48px; --S4-CN-lh-c:38.4px; --S5-CN:28px; --S5-CN-lh:42px; --S5-CN-lh-c:33.6px; --S6-CN:26px; --S6-CN-lh:39px; --S6-CN-lh-c:31.2px; --S7-CN:24px; --S7-CN-lh:36px; --S7-CN-lh-c:28.8px; --S8-CN:20px; --S8-CN-lh:30px; --S8-CN-lh-c:24px;
+  --S1-NUM:44px; --S1-NUM-lh:66px; --S1-NUM-lh-c:52.8px; --S2-NUM:40px; --S2-NUM-lh:60px; --S2-NUM-lh-c:48px; --S3-NUM:36px; --S3-NUM-lh:54px; --S3-NUM-lh-c:43.2px; --S4-NUM:32px; --S4-NUM-lh:48px; --S4-NUM-lh-c:38.4px; --S5-NUM:28px; --S5-NUM-lh:42px; --S5-NUM-lh-c:33.6px; --S6-NUM:26px; --S6-NUM-lh:39px; --S6-NUM-lh-c:31.2px; --S7-NUM:24px; --S7-NUM-lh:36px; --S7-NUM-lh-c:28.8px; --S8-NUM:22px; --S8-NUM-lh:33px; --S8-NUM-lh-c:26.4px; --S9-NUM:20px; --S9-NUM-lh:30px; --S9-NUM-lh-c:24px; --S10-NUM:48px; --S10-NUM-lh:72px; --S10-NUM-lh-c:57.6px; --S11-NUM:52px; --S11-NUM-lh:78px; --S11-NUM-lh-c:62.4px; --S12-NUM:56px; --S12-NUM-lh:84px; --S12-NUM-lh-c:67.2px; --S13-NUM:60px; --S13-NUM-lh:90px; --S13-NUM-lh-c:72px;
 
   /* ===================================================
    * 语义 token(白肤/默认)— 按用途取用,而非按颜色
@@ -308,33 +308,33 @@ button,select{font:inherit}
 .demo-main{display:flex;flex-direction:column;gap:var(--SP6)}
 .demo-head,.demo-section{background:var(--CB1);border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6)}
 .demo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--SP6)}
-.demo-title{margin:var(--SP0);font-size:36px;line-height:1.5;font-weight:600}
-.demo-subtitle,.demo-note{margin:var(--SP0);color:var(--CT3);font-size:20px;line-height:1.5}
-.demo-kicker{font-size:20px;line-height:1.5;color:var(--CN1);font-weight:500}
+.demo-title{margin:var(--SP0);font-size:var(--S3-CN);line-height:1.5;font-weight:600}
+.demo-subtitle,.demo-note{margin:var(--SP0);color:var(--CT3);font-size:var(--S8-CN);line-height:1.5}
+.demo-kicker{font-size:var(--S8-CN);line-height:1.5;color:var(--CN1);font-weight:500}
 .demo-section{display:flex;flex-direction:column;gap:var(--SP6)}
-.demo-section h2{margin:var(--SP0);font-size:32px;line-height:1.5;font-weight:600}
-.demo-section h3{margin:var(--SP0);font-size:24px;line-height:1.5;font-weight:500}
+.demo-section h2{margin:var(--SP0);font-size:var(--S4-CN);line-height:1.5;font-weight:600}
+.demo-section h3{margin:var(--SP0);font-size:var(--S7-CN);line-height:1.5;font-weight:500}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--SP4)}
 .control{display:flex;flex-direction:column;gap:var(--SP2)}
-.control label{font-size:20px;color:var(--CT3);line-height:1.5}
-.control select,.theme-toggle{height:56px;border:1px solid var(--CL1);border-radius:var(--RD4);background:var(--CB1);color:var(--CT1);padding:var(--SP0) var(--SP4);font-size:24px}
+.control label{font-size:var(--S8-CN);color:var(--CT3);line-height:1.5}
+.control select,.theme-toggle{height:56px;border:1px solid var(--CL1);border-radius:var(--RD4);background:var(--CB1);color:var(--CT1);padding:var(--SP0) var(--SP4);font-size:var(--S7-CN)}
 .theme-toggle{padding:var(--SP0) var(--SP6);white-space:nowrap}
 .preview-stage{width:100%;min-height:188px;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6);display:flex;align-items:center;justify-content:center}
 .preview-stage.is-left{justify-content:flex-start}
 .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--SP4)}
 .spec-card{min-width:0;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP4)}
 .spec-card.is-wide{grid-column:1/-1}
-.spec-label{font-size:20px;line-height:1.5;color:var(--CT3)}
+.spec-label{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3)}
 .size-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:var(--SP6) var(--SP4)}
 .size-spec{display:flex;flex-direction:column;align-items:center;gap:var(--SP2)}
-.size-caption{font-size:20px;line-height:1.5;color:var(--CT3);white-space:nowrap}
+.size-caption{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3);white-space:nowrap}
 .state-grid{display:flex;flex-direction:column;gap:var(--SP6);width:100%}
 .state-group{display:flex;flex-direction:column;gap:var(--SP4);min-width:0}
-.state-group-title{font-size:24px;line-height:1.5;color:var(--CT1);font-weight:500}
+.state-group-title{font-size:var(--S7-CN);line-height:1.5;color:var(--CT1);font-weight:500}
 .state-variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--SP4);min-width:0}
 .state-cell{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP2)}
 .state-cell .gj-button{max-width:100%}
-.state-caption{font-size:20px;line-height:1.5;color:var(--CT3)}
+.state-caption{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3)}
 .iconfont{font-family:"iconfont"!important;font-style:normal;font-weight:400!important;speak:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .icf_gen_sol-rt::before{content:"\e631"}
 /* ===== C01 常规按钮 · Figma 3685:33305 ===== */
@@ -394,7 +394,7 @@ button,select{font:inherit}
 .gj-capsule .gj-button--soft{color:var(--CN1)}
 .gj-capsule .gj-button:first-child{border-radius:var(--RD9) 0 0 var(--RD9)}
 .gj-capsule .gj-button:last-child{border-radius:0 var(--RD9) var(--RD9) 0}
-.source-list{margin:var(--SP0);padding-left:var(--SP6);color:var(--CT3);font-size:20px;line-height:1.5}
+.source-list{margin:var(--SP0);padding-left:var(--SP6);color:var(--CT3);font-size:var(--S8-CN);line-height:1.5}
 @media (max-width:620px){
   body{padding:var(--SP4)}
   .demo-head{flex-direction:column}
@@ -431,19 +431,19 @@ button,select{font:inherit}
    单卡(.card)= C15 行情卡片,宽度随容器自适应(扣资金资讯/间距后按卡数均分;自选页 750 容器 3 卡 → 170,非固定);资金资讯卡 144×134 无底色;箭头 CI4 弱图标 */
 .idx{position:relative;height:178px;width:750px;background:var(--CB1);display:flex;align-items:flex-start;gap:var(--SP4);padding:var(--SP6) var(--SP6) var(--SP5);font-family:var(--pf)}
 .card{flex:1 1 0;min-width:0;height:134px;border-radius:var(--RD4);position:relative}
-.card .nm{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:400;font-size:28px;line-height:42px;color:var(--CT1);white-space:nowrap}
-.card .val{position:absolute;left:0;right:0;top:58px;text-align:center;font-family:var(--num);font-weight:500;font-size:36px;line-height:36px;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.card .chg{position:absolute;left:50%;transform:translateX(-50%);top:98px;font-family:var(--num);font-weight:400;font-size:24px;line-height:24px;display:flex;gap:var(--SP4);white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.card .nm{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:400;font-size:var(--S5-CN);line-height:var(--S5-CN-lh);color:var(--CT1);white-space:nowrap}
+.card .val{position:absolute;left:0;right:0;top:58px;text-align:center;font-family:var(--num);font-weight:500;font-size:var(--S3-CN);line-height:36px;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.card .chg{position:absolute;left:50%;transform:translateX(-50%);top:98px;font-family:var(--num);font-weight:400;font-size:var(--S7-CN);line-height:24px;display:flex;gap:var(--SP4);white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .up{color:var(--CS1)}.down{color:var(--CS2)}.flat{color:var(--CS3)}
 .c-red{background:var(--CB10)}.c-green{background:var(--CB11)}.c-grey{background:var(--CB12)}
 /* 资金/资讯入口卡:宽144 无底色;图标48@(8,24)/(76,24),文字24@y76 */
 .fund{flex:none;width:144px;height:134px;position:relative}
 .fund .ic{position:absolute;top:24px;width:48px;height:48px;font-size:48px;color:var(--CT1);display:flex;align-items:center;justify-content:center}
 .fund .ic.zj{left:8px}.fund .ic.zx{left:76px}
-.fund .lb{position:absolute;top:76px;font-size:24px;line-height:1;color:var(--CT1)}
+.fund .lb{position:absolute;top:76px;font-size:var(--S7-CN);line-height:1;color:var(--CT1)}
 .fund .lb.zj{left:8px}.fund .lb.zx{left:76px}
 /* 组合右缘箭头:CI4 弱图标 #cccccc,指示横滑/更多 */
-.arrow{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--CI4)}
+.arrow{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:var(--S8-CN);color:var(--CI4)}
 body{margin:var(--SP0);background:var(--CB2)}
 .demo{width:750px;margin:var(--SP5) auto;background:var(--CB1);border-radius:var(--RD3);overflow:hidden;box-shadow:0 4px 16px rgba(20,24,40,.06)}
 
@@ -471,7 +471,7 @@ body{margin:var(--SP0);background:var(--CB2)}
 *{box-sizing:border-box}
 body{margin:var(--SP0);background:var(--CB2);font-family:var(--pf);color:var(--CT1);padding:var(--SP7) var(--SP5) var(--SP9)}
 .wrap{max-width:900px;margin:var(--SP0) auto}
-h1{font-size:20px;font-weight:680;margin:var(--SP0) var(--SP0) var(--SP1)}
+h1{font-size:var(--S8-CN);font-weight:680;margin:var(--SP0) var(--SP0) var(--SP1)}
 .sub{font-size:12.5px;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP5)}
 .frame{width:750px;max-width:100%;background:var(--CB1);border:1px solid var(--line);border-radius:var(--RD3);overflow:hidden;box-shadow:0 6px 24px rgba(20,24,40,.06)}
 
@@ -483,7 +483,7 @@ h1{font-size:20px;font-weight:680;margin:var(--SP0) var(--SP0) var(--SP1)}
 .cols{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:var(--SP5);padding-right:var(--SP6);overflow-x:auto;min-width:0}
 .cols::-webkit-scrollbar{height:0}
 .col{flex:none;width:148px;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:var(--SP1);cursor:pointer;user-select:none}
-.col .lb{font-weight:400;font-size:24px;line-height:36px;color:var(--CT4);white-space:nowrap}
+.col .lb{font-weight:400;font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);white-space:nowrap}
 .col svg{flex:none}
 .col .t-up,.col .t-dn{fill:var(--gray);transition:fill .12s}
 .col.asc .t-up{fill:var(--CP0)} .col.desc .t-dn{fill:var(--CP0)}
@@ -498,15 +498,15 @@ h1{font-size:20px;font-weight:680;margin:var(--SP0) var(--SP0) var(--SP1)}
 @keyframes tick{0%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.stk-row.flash-up::before,.stk-row.flash-down::before{animation:none;opacity:0}}
 .stk-left{position:absolute;left:24px;top:50%;transform:translateY(-50%);height:82px}
-.stk-nm{font-weight:400;font-size:32px;line-height:48px;color:var(--CT1)}
+.stk-nm{font-weight:400;font-size:var(--S4-CN);line-height:var(--S4-CN-lh);color:var(--CT1)}
 .stk-meta{display:flex;gap:var(--SP1);align-items:center;margin-top:3px}
-.stk-code{font-family:var(--num);font-weight:500;font-size:24px;line-height:32px;color:var(--CT4);letter-spacing:.5px}
-.gtag{height:32px;display:inline-flex;align-items:center;justify-content:center;padding:var(--SP0) 6px;border:1px solid;border-radius:var(--RD10);font-size:20px;line-height:30px;background:transparent;white-space:nowrap}
+.stk-code{font-family:var(--num);font-weight:500;font-size:var(--S7-CN);line-height:32px;color:var(--CT4);letter-spacing:.5px}
+.gtag{height:32px;display:inline-flex;align-items:center;justify-content:center;padding:var(--SP0) 6px;border:1px solid;border-radius:var(--RD10);font-size:var(--S8-CN);line-height:var(--S8-CN-lh);background:transparent;white-space:nowrap}
 .gtag.red{border-color:var(--CL3);color:var(--CP0)}
 .gtag.red.fill{background:var(--CB4)}
 .gtag.blue{border-color:var(--CL5);color:var(--CF3);background:var(--CB14)}
 .stk-nums{position:absolute;right:24px;top:24px;display:flex;gap:var(--SP5);height:52px}
-.stk-col{width:148px;text-align:right;font-family:var(--num);font-weight:500;font-size:36px;line-height:52px;letter-spacing:.5px}
+.stk-col{width:148px;text-align:right;font-family:var(--num);font-weight:500;font-size:var(--S3-CN);line-height:52px;letter-spacing:.5px}
 .up{color:var(--CS1)}.down{color:var(--CS2)}.flat{color:var(--CS3)}
 
 .note{font-size:11px;color:var(--CT4);margin:var(--SP2) 0 var(--SP0);line-height:1.6}
@@ -530,7 +530,7 @@ h1{font-size:20px;font-weight:680;margin:var(--SP0) var(--SP0) var(--SP1)}
 <style>
 html,body{margin:0;background:var(--CB2);font-family:var(--font-sans);color:var(--CT1)}
 .sk-demo{display:flex;gap:var(--SP8);padding:var(--SP8);align-items:flex-start;width:max-content}
-.sk-col h2{font-size:28px;font-weight:500;margin:0 0 var(--SP3)}
+.sk-col h2{font-size:var(--S5-CN);font-weight:500;margin:0 0 var(--SP3)}
 .sk-phone{width:750px;background:var(--CB2);border-radius:var(--RD7);overflow:hidden;padding-bottom:var(--SP6)}
 .sk-phone .gj-statusbar{background:var(--CB1)}
 .sk-sec{margin-top:var(--SP4)}

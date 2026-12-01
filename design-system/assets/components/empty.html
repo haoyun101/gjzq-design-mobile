@@ -43,9 +43,9 @@
   /* ---------- 字体 ---------- */
   --font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; /* 中文/西文跟随系统 */
   --font-num:"GJTypeDisplay", var(--font-sans); /* 仅数字与数字符号 */
-  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh)) ---------- */
-  --S1-CN:44px; --S1-CN-lh:66px; --S2-CN:40px; --S2-CN-lh:60px; --S3-CN:36px; --S3-CN-lh:52px; --S4-CN:32px; --S4-CN-lh:48px; --S5-CN:28px; --S5-CN-lh:44px; --S6-CN:26px; --S6-CN-lh:40px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px;
-  --S1-NUM:44px; --S1-NUM-lh:66px; --S2-NUM:40px; --S2-NUM-lh:60px; --S3-NUM:36px; --S3-NUM-lh:52px; --S4-NUM:32px; --S4-NUM-lh:48px; --S5-NUM:28px; --S5-NUM-lh:44px; --S6-NUM:26px; --S6-NUM-lh:40px; --S7-NUM:24px; --S7-NUM-lh:36px; --S8-NUM:22px; --S8-NUM-lh:22px; --S9-NUM:20px; --S9-NUM-lh:30px; --S10-NUM:48px; --S10-NUM-lh:72px; --S11-NUM:52px; --S11-NUM-lh:78px; --S12-NUM:56px; --S12-NUM-lh:84px; --S13-NUM:60px; --S13-NUM-lh:90px;
+  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh);行高默认 150%,紧凑 120% 用 -lh-c) ---------- */
+  --S1-CN:44px; --S1-CN-lh:66px; --S1-CN-lh-c:52.8px; --S2-CN:40px; --S2-CN-lh:60px; --S2-CN-lh-c:48px; --S3-CN:36px; --S3-CN-lh:54px; --S3-CN-lh-c:43.2px; --S4-CN:32px; --S4-CN-lh:48px; --S4-CN-lh-c:38.4px; --S5-CN:28px; --S5-CN-lh:42px; --S5-CN-lh-c:33.6px; --S6-CN:26px; --S6-CN-lh:39px; --S6-CN-lh-c:31.2px; --S7-CN:24px; --S7-CN-lh:36px; --S7-CN-lh-c:28.8px; --S8-CN:20px; --S8-CN-lh:30px; --S8-CN-lh-c:24px;
+  --S1-NUM:44px; --S1-NUM-lh:66px; --S1-NUM-lh-c:52.8px; --S2-NUM:40px; --S2-NUM-lh:60px; --S2-NUM-lh-c:48px; --S3-NUM:36px; --S3-NUM-lh:54px; --S3-NUM-lh-c:43.2px; --S4-NUM:32px; --S4-NUM-lh:48px; --S4-NUM-lh-c:38.4px; --S5-NUM:28px; --S5-NUM-lh:42px; --S5-NUM-lh-c:33.6px; --S6-NUM:26px; --S6-NUM-lh:39px; --S6-NUM-lh-c:31.2px; --S7-NUM:24px; --S7-NUM-lh:36px; --S7-NUM-lh-c:28.8px; --S8-NUM:22px; --S8-NUM-lh:33px; --S8-NUM-lh-c:26.4px; --S9-NUM:20px; --S9-NUM-lh:30px; --S9-NUM-lh-c:24px; --S10-NUM:48px; --S10-NUM-lh:72px; --S10-NUM-lh-c:57.6px; --S11-NUM:52px; --S11-NUM-lh:78px; --S11-NUM-lh-c:62.4px; --S12-NUM:56px; --S12-NUM-lh:84px; --S12-NUM-lh-c:67.2px; --S13-NUM:60px; --S13-NUM-lh:90px; --S13-NUM-lh-c:72px;
 
   /* ===================================================
    * 语义 token(白肤/默认)— 按用途取用,而非按颜色
@@ -258,13 +258,13 @@
 }</style><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP10)}
-.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:36px;line-height:52px;font-weight:500}
-.hd p{font-size:24px;line-height:36px;color:var(--CT4);margin-top:var(--SP2)}
-h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
+.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:var(--S3-CN);line-height:52px;font-weight:500}
+.hd p{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
+h2{font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
 .row{display:flex;gap:var(--SP3);padding:0 var(--SP3);align-items:flex-start}
 .cell{flex:1;min-width:0}
 .stage{background:var(--CB1);padding:var(--SP8) 0;display:flex;justify-content:center;border-radius:var(--RD3)}
-.cap{font-size:20px;line-height:30px;color:var(--CT4);margin:6px var(--SP1) var(--SP4)}
+.cap{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4);margin:6px var(--SP1) var(--SP4)}
 /* ===== 空状态 ===== */
 .es{display:flex;flex-direction:column;align-items:center;text-align:center}
 .es .grp{display:flex;flex-direction:column;align-items:center}
@@ -272,33 +272,33 @@ h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6)
 .es .ill{display:block}
 .es .txt{display:flex;flex-direction:column;align-items:center}
 .es .m{color:var(--CT1)}.es .d{color:var(--CT4)}
-.es .btn{height:68px;width:240px;border:1px solid var(--CN1);border-radius:var(--RD9);color:var(--CN1);background:var(--CB1);font-size:28px;line-height:44px;font-weight:500;display:flex;align-items:center;justify-content:center}
-.es .lk{font-size:28px;line-height:44px;color:var(--CF3)}
+.es .btn{height:68px;width:240px;border:1px solid var(--CN1);border-radius:var(--RD9);color:var(--CN1);background:var(--CB1);font-size:var(--S5-CN);line-height:44px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.es .lk{font-size:var(--S5-CN);line-height:44px;color:var(--CF3)}
 /* 大:全屏 */
 .es.lg{width:360px;gap:var(--SP9)}
 .es.lg .grp{gap:var(--SP7)}.es.lg .top{gap:var(--SP6)}
 .es.lg .ill{width:360px;height:310px}
-.es.lg .txt{gap:var(--SP5)}.es.lg .m{font-size:32px;line-height:48px}.es.lg .d{font-size:28px;line-height:44px}
+.es.lg .txt{gap:var(--SP5)}.es.lg .m{font-size:var(--S4-CN);line-height:var(--S4-CN-lh)}.es.lg .d{font-size:var(--S5-CN);line-height:44px}
 .es.lg .m.solo{color:var(--CT3)}
 /* 小:卡片 */
 .es.sm{width:240px;gap:var(--SP8)}
 .es.sm .grp{gap:var(--SP6)}.es.sm .top{gap:0}
 .es.sm .ill{width:148px;height:126px}
-.es.sm .txt{gap:var(--SP2)}.es.sm .m{font-size:28px;line-height:44px}.es.sm .d{font-size:24px;line-height:36px}
+.es.sm .txt{gap:var(--SP2)}.es.sm .m{font-size:var(--S5-CN);line-height:44px}.es.sm .d{font-size:var(--S7-CN);line-height:var(--S7-CN-lh)}
 .es.sm .m.solo{color:var(--CT4)}
 /* 位置示意 */
 .phone{background:var(--CB1);border-radius:var(--RD3);padding:0 0 var(--SP8);display:flex;flex-direction:column;align-items:center}
 .ph-top{width:100%;height:88px;background:var(--CB2);border-bottom:1px dashed var(--CL1);font-size:22px;line-height:88px;color:var(--CT4);text-align:center}
-.ph-gap{width:100%;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(43,115,255,.08) 6px 12px)}
+.ph-gap{width:100%;display:flex;align-items:center;justify-content:center;font-size:var(--S8-CN);color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(43,115,255,.08) 6px 12px)}
 .g160{height:160px}.g60{height:60px}
 .cardw{background:var(--CB1);border-radius:var(--RD3);display:flex;flex-direction:column;align-items:center;margin-bottom:0}
-.cw-top{width:100%;font-size:28px;line-height:44px;font-weight:500;padding:var(--SP6) var(--SP6) 0}
+.cw-top{width:100%;font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP6) var(--SP6) 0}
 .cw-fix{height:300px;width:100%;display:flex;align-items:center;justify-content:center}
 .cw-pad{height:24px}
-.egrid{display:flex;flex-wrap:wrap;gap:var(--SP4);margin:0 var(--SP3) var(--SP6);padding:var(--SP4);border-radius:var(--RD3);background:var(--CB1)}.ecell{display:flex;flex-direction:column;align-items:center;gap:var(--SP2);width:360px}.ecell.sm{width:200px}.ecell img{display:block}.ecell span{font-size:20px;line-height:30px;color:var(--CT4);text-align:center}.gtt{font-size:24px;line-height:36px;color:var(--CT3);margin:0 var(--SP3) var(--SP2);font-weight:500}
-.demo{font-size:24px;line-height:36px;color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+.egrid{display:flex;flex-wrap:wrap;gap:var(--SP4);margin:0 var(--SP3) var(--SP6);padding:var(--SP4);border-radius:var(--RD3);background:var(--CB1)}.ecell{display:flex;flex-direction:column;align-items:center;gap:var(--SP2);width:360px}.ecell.sm{width:200px}.ecell img{display:block}.ecell span{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4);text-align:center}.gtt{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT3);margin:0 var(--SP3) var(--SP2);font-weight:500}
+.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
 [class]{font-variant-numeric:tabular-nums}
-.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:20px;background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP6) var(--SP3)}
+.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP6) var(--SP3)}
 </style></head><body>
 <div class="demo"><b>空状态</b> · 大(整页)/ 小(卡片),元素可开关。此处缺省图为位图示意,实际从发布仓库 resources/illustrations/empty/ 引用(见 components.md 第二十七章)。</div>
 <h2>1 · 页面缺省样式(大 / 小)</h2><div class="row"><div class="cell"><div class="stage" data-theme="light"><div class="es lg"><div class="grp"><div class="top"><img class="ill" src="https://raw.githubusercontent.com/haoyun101/gjzq-design-mobile/main/resources/illustrations/empty/empty-no-data-gray-w-lg.svg" alt=""><div class="txt"><p class="m">暂无符合条件的数据</p><p class="d">试试调整筛选条件</p></div></div><div class="btn">重新加载</div></div><p class="lk">查看帮助</p></div></div><div class="cap">大 · 白肤(全屏为空)</div></div></div><div class="row"><div class="cell"><div class="stage" data-theme="light"><div class="es sm"><div class="grp"><div class="top"><img class="ill" src="https://raw.githubusercontent.com/haoyun101/gjzq-design-mobile/main/resources/illustrations/empty/empty-no-data-gray-w-lg.svg" alt=""><div class="txt"><p class="m">暂无数据</p><p class="d">试试调整筛选条件</p></div></div><div class="btn">重新加载</div></div><p class="lk">查看帮助</p></div></div><div class="cap">小 · 白肤(卡片为空)</div></div></div><h2>2 · 皮肤与元素开关(按表改上面两例)</h2><div class="vtw"><table class="vt"><tr><th>Figma 变体</th><th>写法</th></tr><tr><td>大 · 白肤 / 小 · 白肤</td><td>本节两例</td></tr><tr><td>黑肤</td><td>外层 <code>data-theme="dark"</code>,缺省图文件名 <code>-gray-w-</code> → <code>-gray-b-</code></td></tr></table></div><div class="vtw"><table class="vt"><tr><th>开关</th><th>写法</th></tr><tr><td>只有缺省图 + 主文案</td><td>删副文案与按钮区;主文案颜色:大 <code>--CT3</code>、小 <code>--CT4</code></td></tr><tr><td>纯文字缺省</td><td>删缺省图,只留主文案 + 副文案</td></tr><tr><td>不带链接</td><td>按钮区删「查看帮助」</td></tr><tr><td>不带按钮</td><td>按钮区删「重新加载」</td></tr></table></div><h2>3 · 位置规则</h2><div class="row">

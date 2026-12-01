@@ -44,9 +44,9 @@
   /* ---------- 字体 ---------- */
   --font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; /* 中文/西文跟随系统 */
   --font-num:"GJTypeDisplay", var(--font-sans); /* 仅数字与数字符号 */
-  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh)) ---------- */
-  --S1-CN:44px; --S1-CN-lh:66px; --S2-CN:40px; --S2-CN-lh:60px; --S3-CN:36px; --S3-CN-lh:52px; --S4-CN:32px; --S4-CN-lh:48px; --S5-CN:28px; --S5-CN-lh:44px; --S6-CN:26px; --S6-CN-lh:40px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px;
-  --S1-NUM:44px; --S1-NUM-lh:66px; --S2-NUM:40px; --S2-NUM-lh:60px; --S3-NUM:36px; --S3-NUM-lh:52px; --S4-NUM:32px; --S4-NUM-lh:48px; --S5-NUM:28px; --S5-NUM-lh:44px; --S6-NUM:26px; --S6-NUM-lh:40px; --S7-NUM:24px; --S7-NUM-lh:36px; --S8-NUM:22px; --S8-NUM-lh:22px; --S9-NUM:20px; --S9-NUM-lh:30px; --S10-NUM:48px; --S10-NUM-lh:72px; --S11-NUM:52px; --S11-NUM-lh:78px; --S12-NUM:56px; --S12-NUM-lh:84px; --S13-NUM:60px; --S13-NUM-lh:90px;
+  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh);行高默认 150%,紧凑 120% 用 -lh-c) ---------- */
+  --S1-CN:44px; --S1-CN-lh:66px; --S1-CN-lh-c:52.8px; --S2-CN:40px; --S2-CN-lh:60px; --S2-CN-lh-c:48px; --S3-CN:36px; --S3-CN-lh:54px; --S3-CN-lh-c:43.2px; --S4-CN:32px; --S4-CN-lh:48px; --S4-CN-lh-c:38.4px; --S5-CN:28px; --S5-CN-lh:42px; --S5-CN-lh-c:33.6px; --S6-CN:26px; --S6-CN-lh:39px; --S6-CN-lh-c:31.2px; --S7-CN:24px; --S7-CN-lh:36px; --S7-CN-lh-c:28.8px; --S8-CN:20px; --S8-CN-lh:30px; --S8-CN-lh-c:24px;
+  --S1-NUM:44px; --S1-NUM-lh:66px; --S1-NUM-lh-c:52.8px; --S2-NUM:40px; --S2-NUM-lh:60px; --S2-NUM-lh-c:48px; --S3-NUM:36px; --S3-NUM-lh:54px; --S3-NUM-lh-c:43.2px; --S4-NUM:32px; --S4-NUM-lh:48px; --S4-NUM-lh-c:38.4px; --S5-NUM:28px; --S5-NUM-lh:42px; --S5-NUM-lh-c:33.6px; --S6-NUM:26px; --S6-NUM-lh:39px; --S6-NUM-lh-c:31.2px; --S7-NUM:24px; --S7-NUM-lh:36px; --S7-NUM-lh-c:28.8px; --S8-NUM:22px; --S8-NUM-lh:33px; --S8-NUM-lh-c:26.4px; --S9-NUM:20px; --S9-NUM-lh:30px; --S9-NUM-lh-c:24px; --S10-NUM:48px; --S10-NUM-lh:72px; --S10-NUM-lh-c:57.6px; --S11-NUM:52px; --S11-NUM-lh:78px; --S11-NUM-lh-c:62.4px; --S12-NUM:56px; --S12-NUM-lh:84px; --S12-NUM-lh-c:67.2px; --S13-NUM:60px; --S13-NUM-lh:90px; --S13-NUM-lh-c:72px;
 
   /* ===================================================
    * 语义 token(白肤/默认)— 按用途取用,而非按颜色
@@ -261,15 +261,15 @@
 .iconfont{font-family:"iconfont"!important;font-style:normal;line-height:1;display:block;flex:none}.icf_gen_sub:before { content: "\e633"; }.icf_gen_notif:before { content: "\e62e"; }.icf_gen_more-ctr:before { content: "\e650"; }.icf_gen_close:before { content: "\e654"; }.icf_gen_desc:before { content: "\e656"; }.icf_gen_more-rt:before { content: "\e653"; }
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP10)}
-.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:36px;line-height:52px;font-weight:500}
-.hd p{font-size:24px;line-height:36px;color:var(--CT4);margin-top:var(--SP2)}
-.hd .bar0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 24px/36px var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
-h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
+.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:var(--S3-CN);line-height:52px;font-weight:500}
+.hd p{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
+.hd .bar0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 var(--S7-CN)/var(--S7-CN-lh) var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
+h2{font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
 .blk{background:var(--CB1);padding:var(--SP5) 0;display:flex;flex-direction:column;gap:var(--SP6);border-bottom:1px solid var(--CL2)}
 .blk.pad .cell{padding:0 var(--SP6)}
-.cap{font-size:20px;line-height:30px;color:var(--CT4);margin-top:6px;padding:0 var(--SP6)}
+.cap{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4);margin-top:6px;padding:0 var(--SP6)}
 .blk.pad .cap{padding:0}
-.ic32{font-size:32px;width:32px;height:32px}.ic24{font-size:24px;width:24px;height:24px}
+.ic32{font-size:var(--S4-CN);width:32px;height:32px}.ic24{font-size:var(--S7-CN);width:24px;height:24px}
 /* 通栏通知 */
 .bar{width:750px;padding:0 var(--SP6);display:flex;align-items:center}
 .bar.normal{background:var(--CB5);--tc:var(--CF2);--lc:var(--CF2);--ac:var(--O4)}
@@ -277,39 +277,39 @@ h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6)
 .bar.one{height:72px;gap:var(--SP3)}
 .bar .lead{color:var(--lc)}
 .bar .tx{flex:1;min-width:0;display:flex;align-items:center;gap:var(--SP2)}
-.bar .t1{font-size:28px;line-height:44px;color:var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .t1{font-size:var(--S5-CN);line-height:44px;color:var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bar .arr{color:var(--ac)}
 .bar .cls{color:var(--CI6)}
 .bar.two{height:116px;padding-top:14px;padding-bottom:14px}
-.bar .t2{font-size:28px;line-height:44px;color:var(--tc);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bar .t2{font-size:var(--S5-CN);line-height:44px;color:var(--tc);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bar.center{background:var(--CB4);justify-content:center;gap:var(--SP2);--tc:var(--CP0);--ac:var(--CP0)}
 /* 公告卡 */
 .card{position:relative;overflow:hidden;width:702px;height:68px;border-radius:var(--RD4);padding:var(--SP4) var(--SP6);display:flex;align-items:center;gap:var(--SP3)}
-.card .ct{flex:1;min-width:0;font-size:24px;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.card .ct{flex:1;min-width:0;font-size:var(--S7-CN);line-height:var(--S7-CN-lh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
 .card.normal{background:var(--CB5)}.card.normal .lead,.card.normal .ct{color:var(--CF2)}.card .cls{color:var(--CI6)}
 .card.important{background:var(--CB4)}.card.important .ct{color:var(--CF1)}.card .arr{color:var(--R3);position:relative}
 .card .sl{width:32px;height:32px;flex:none;position:relative}
 .card .deco{position:absolute;left:202px;top:0;width:441px;height:68px}
 /* 注意事项 */
 .note{width:750px;padding:0 var(--SP6);display:flex;gap:var(--SP2);align-items:flex-start}
-.note .nt{font-size:24px;line-height:36px;color:var(--CT4);text-align:justify}
+.note .nt{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);text-align:justify}
 .note .di{color:var(--CI3);margin-top:6px}
 /* 运营提示 */
 .op{position:relative;width:654px;padding-top:10px}
 .op .pt{position:absolute;left:48px;top:0;width:20px;height:11px;fill:var(--CB5)}
 .opbar{height:60px;background:var(--CB5);border-radius:var(--RD3);padding:var(--SP3) var(--SP6);display:flex;align-items:center;justify-content:space-between;gap:var(--SP6)}
-.op .ot{font-size:28px;line-height:44px;color:var(--J6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.op .ot{font-size:var(--S5-CN);line-height:44px;color:var(--J6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .op .rt{display:flex;align-items:center;gap:var(--SP6)}.op .vd{display:block;width:1px;height:24px;background:var(--J3)}
 .op .cls{color:var(--CI6)}
 .sig{width:750px;padding:var(--SP3) var(--SP6) var(--SP5)}
 .cap2{position:relative;height:60px;background:var(--CB2);border-radius:var(--RD9);padding:var(--SP3) var(--SP6);display:flex;align-items:center;justify-content:space-between;gap:var(--SP6)}
 .cap2 .pt2{position:absolute;left:88px;top:-10px;width:20px;height:11px;fill:var(--CB2)}
 .cap2 .lf{display:flex;align-items:center;gap:var(--SP3);min-width:0}
-.tag{height:32px;padding:0 6px;background:var(--CP0);border-radius:var(--RD10);font-size:20px;line-height:30px;color:var(--CT6);display:flex;align-items:center;flex:none}
-.cap2 .st{font-size:24px;line-height:36px;color:var(--CT1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.more{display:flex;align-items:center;font-size:24px;line-height:36px;color:var(--CT4);flex:none}.more .iconfont{color:var(--CI3)}
+.tag{height:32px;padding:0 6px;background:var(--CP0);border-radius:var(--RD10);font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT6);display:flex;align-items:center;flex:none}
+.cap2 .st{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{display:flex;align-items:center;font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);flex:none}.more .iconfont{color:var(--CI3)}
 .usage{padding:var(--SP6);font-size:22px;line-height:34px;color:var(--CT4)}
-.demo{font-size:24px;line-height:36px;color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
 [class]{font-variant-numeric:tabular-nums}
 </style></head><body>
 <div class="demo"><b>通知条</b> · 通栏通知(普通橙 / 重要红)/ 公告卡 / 注意事项提示 / 运营提示。</div>

@@ -43,9 +43,9 @@
   /* ---------- 字体 ---------- */
   --font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; /* 中文/西文跟随系统 */
   --font-num:"GJTypeDisplay", var(--font-sans); /* 仅数字与数字符号 */
-  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh)) ---------- */
-  --S1-CN:44px; --S1-CN-lh:66px; --S2-CN:40px; --S2-CN-lh:60px; --S3-CN:36px; --S3-CN-lh:52px; --S4-CN:32px; --S4-CN-lh:48px; --S5-CN:28px; --S5-CN-lh:44px; --S6-CN:26px; --S6-CN-lh:40px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px;
-  --S1-NUM:44px; --S1-NUM-lh:66px; --S2-NUM:40px; --S2-NUM-lh:60px; --S3-NUM:36px; --S3-NUM-lh:52px; --S4-NUM:32px; --S4-NUM-lh:48px; --S5-NUM:28px; --S5-NUM-lh:44px; --S6-NUM:26px; --S6-NUM-lh:40px; --S7-NUM:24px; --S7-NUM-lh:36px; --S8-NUM:22px; --S8-NUM-lh:22px; --S9-NUM:20px; --S9-NUM-lh:30px; --S10-NUM:48px; --S10-NUM-lh:72px; --S11-NUM:52px; --S11-NUM-lh:78px; --S12-NUM:56px; --S12-NUM-lh:84px; --S13-NUM:60px; --S13-NUM-lh:90px;
+  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh);行高默认 150%,紧凑 120% 用 -lh-c) ---------- */
+  --S1-CN:44px; --S1-CN-lh:66px; --S1-CN-lh-c:52.8px; --S2-CN:40px; --S2-CN-lh:60px; --S2-CN-lh-c:48px; --S3-CN:36px; --S3-CN-lh:54px; --S3-CN-lh-c:43.2px; --S4-CN:32px; --S4-CN-lh:48px; --S4-CN-lh-c:38.4px; --S5-CN:28px; --S5-CN-lh:42px; --S5-CN-lh-c:33.6px; --S6-CN:26px; --S6-CN-lh:39px; --S6-CN-lh-c:31.2px; --S7-CN:24px; --S7-CN-lh:36px; --S7-CN-lh-c:28.8px; --S8-CN:20px; --S8-CN-lh:30px; --S8-CN-lh-c:24px;
+  --S1-NUM:44px; --S1-NUM-lh:66px; --S1-NUM-lh-c:52.8px; --S2-NUM:40px; --S2-NUM-lh:60px; --S2-NUM-lh-c:48px; --S3-NUM:36px; --S3-NUM-lh:54px; --S3-NUM-lh-c:43.2px; --S4-NUM:32px; --S4-NUM-lh:48px; --S4-NUM-lh-c:38.4px; --S5-NUM:28px; --S5-NUM-lh:42px; --S5-NUM-lh-c:33.6px; --S6-NUM:26px; --S6-NUM-lh:39px; --S6-NUM-lh-c:31.2px; --S7-NUM:24px; --S7-NUM-lh:36px; --S7-NUM-lh-c:28.8px; --S8-NUM:22px; --S8-NUM-lh:33px; --S8-NUM-lh-c:26.4px; --S9-NUM:20px; --S9-NUM-lh:30px; --S9-NUM-lh-c:24px; --S10-NUM:48px; --S10-NUM-lh:72px; --S10-NUM-lh-c:57.6px; --S11-NUM:52px; --S11-NUM-lh:78px; --S11-NUM-lh-c:62.4px; --S12-NUM:56px; --S12-NUM-lh:84px; --S12-NUM-lh-c:67.2px; --S13-NUM:60px; --S13-NUM-lh:90px; --S13-NUM-lh-c:72px;
 
   /* ===================================================
    * 语义 token(白肤/默认)— 按用途取用,而非按颜色
@@ -260,32 +260,32 @@
 .iconfont{font-family:"iconfont"!important;font-style:normal;line-height:1;display:block;flex:none}.icf_nav_src:before { content: "\e668"; }.icf_gen_bg-close:before { content: "\e726"; }
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP10)}
-.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:36px;line-height:52px;font-weight:500}
-.hd p{font-size:24px;line-height:36px;color:var(--CT4);margin-top:var(--SP2)}
-.hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 24px/36px var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
-h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
+.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:var(--S3-CN);line-height:52px;font-weight:500}
+.hd p{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
+.hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 var(--S7-CN)/var(--S7-CN-lh) var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
+h2{font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
 .blk{background:var(--CB1);padding:var(--SP6);display:flex;flex-direction:column;gap:var(--SP5)}
-.cap{font-size:20px;line-height:30px;color:var(--CT4);margin-top:6px}.cap.pad{padding:0 var(--SP6)}
+.cap{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4);margin-top:6px}.cap.pad{padding:0 var(--SP6)}
 /* ===== 搜索框 ===== */
 .sb{height:68px;padding:6px 6px 6px var(--SP5);display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--CB1);border-radius:var(--RD9);box-shadow:inset 0 0 0 2px var(--CL10)}
 .sb .lf{display:flex;align-items:center;gap:var(--SP3);min-width:0}
-.sb .src{font-size:36px;width:36px;height:36px;color:var(--CI3)}
+.sb .src{font-size:var(--S3-CN);width:36px;height:36px;color:var(--CI3)}
 .sb .mid{display:flex;align-items:center;min-width:0}
-.sb .ph,.sb .tx{font-size:28px;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb .ph,.sb .tx{font-size:var(--S5-CN);line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb .ph{color:var(--CT5)}.sb .tx{color:var(--CT1)}
 .sb .cur{display:block;width:4px;height:32px;border-radius:var(--RD1);background:var(--CP0);flex:none}
 .sb .rt{display:flex;align-items:center;gap:var(--SP5);flex:none}
-.sb .clr{font-size:32px;width:32px;height:32px;color:var(--CI6)}.icf_gen_img-src:before { content: "\e727"; }
-.sb .img{font-size:32px;width:32px;height:32px;color:var(--CI2)}
-.sb .btn{height:56px;width:96px;border-radius:var(--RD9);background:var(--CN12);color:var(--CN1);font-size:28px;line-height:44px;display:flex;align-items:center;justify-content:center}
+.sb .clr{font-size:var(--S4-CN);width:32px;height:32px;color:var(--CI6)}.icf_gen_img-src:before { content: "\e727"; }
+.sb .img{font-size:var(--S4-CN);width:32px;height:32px;color:var(--CI2)}
+.sb .btn{height:56px;width:96px;border-radius:var(--RD9);background:var(--CN12);color:var(--CN1);font-size:var(--S5-CN);line-height:44px;display:flex;align-items:center;justify-content:center}
 .phone{background:var(--CB1);margin:0 0 0;width:750px}
-.sbar{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 46px;font-size:30px;font-weight:600}.sig{font-size:20px;font-weight:400;color:var(--CT4)}
+.sbar{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 46px;font-size:30px;font-weight:600}.sig{font-size:var(--S8-CN);font-weight:400;color:var(--CT4)}
 .op{height:88px;display:flex;align-items:center;gap:var(--SP5);padding:10px var(--SP6) 10px var(--SP3)}
 .back{width:48px;height:48px;color:var(--CT1);flex:none}
-.rule{background:var(--CB1);margin:var(--SP6);padding:var(--SP5) var(--SP6);border-radius:var(--RD3);font-size:24px;line-height:40px;color:var(--CT2)}.rule b{color:var(--CT1)}
+.rule{background:var(--CB1);margin:var(--SP6);padding:var(--SP5) var(--SP6);border-radius:var(--RD3);font-size:var(--S7-CN);line-height:40px;color:var(--CT2)}.rule b{color:var(--CT1)}
 .rule code{font-size:22px;background:var(--CB2);padding:0 6px;border-radius:var(--RD1)}
-.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2)}.vt th,.vt td{border:1px solid var(--CL2);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1);font-weight:500;background:var(--CB2)}.vt code,.cap code{font-size:20px;background:var(--CB2);padding:0 var(--SP1);border-radius:var(--RD1)}
-.demo{font-size:24px;line-height:36px;color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2)}.vt th,.vt td{border:1px solid var(--CL2);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1);font-weight:500;background:var(--CB2)}.vt code,.cap code{font-size:var(--S8-CN);background:var(--CB2);padding:0 var(--SP1);border-radius:var(--RD1)}
+.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
 </style></head><body>
 <div class="demo"><b>搜索框</b> · 只画 1 个基础写法,其余变体按下面两张表改元素推出(Figma 13 个变体 = 搜索框 8 + 搜索/弹窗内 4 + 顶部标题栏-搜索 1)。放大镜 icf_nav_src、清除 icf_gen_bg-close、搜图片 icf_gen_img-src、「搜索」按钮 CN12 底 CN1 字;光标 4 × 32 CP0 RD1。</div>
 <h2>1 · 基础写法(搜索框 · 使用场景=综合搜索, 状态=默认)</h2><div class="blk"><div class="cell"><div class="sb" style="width:646px"><span class="lf"><i class="iconfont icf_nav_src src"></i><span class="mid"><span class="ph">股票/理财/投顾/资讯</span></span></span><span class="rt"><i class="iconfont icf_gen_img-src img"></i><span class="btn">搜索</span></span></div><p class="cap">结构:<code>.sb</code> > <code>.lf</code>(放大镜 + <code>.mid</code>)+ <code>.rt</code>(清除 / 搜图片 + 按钮)。变体只增删 <code>.mid</code> 与 <code>.rt</code> 里的元素</p></div></div>

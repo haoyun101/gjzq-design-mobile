@@ -6,14 +6,15 @@
 <meta name="gj-bom" content="C08 单复选框; Figma Radio&Checkbox 单复选页 常规单复选择 2866:31915、列表单选 1601:7582">
 <title>C08 单复选框 · 参考实现</title>
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S4-CN:32px; --S4-CN-lh:48px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px; }
 :root{--SP0:0px;--SP1:4px;--SP2:8px;--SP3:12px;--SP4:16px;--SP5:20px;--SP6:24px;--SP7:32px;--SP8:40px;--SP9:60px;--SP10:80px;--RD0:0px;--RD1:4px;--RD2:8px;--RD3:12px;--RD4:16px;--RD5:20px;--RD6:24px;--RD7:32px;--RD8:40px;--RD9:999px;--RD10:6px;
 --CT1:#0F0F1B;--CT4:#87878D;--CT6:#FFFFFF;--CB1:#FFFFFF;--CB2:#F2F4F8;--CB3:#F2F4F8;--CL2:#EEEEEE;--CL3:#F93838;--CP0:#F93838;--CF1:#F93838;--CF3:#2B73FF;--CI5:#FFFFFF;--CN11:rgba(249,56,56,0.3);
 --font-sans:-apple-system,"PingFang SC",system-ui,"Noto Sans SC",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
-.demo{font-size:24px;line-height:36px;color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
 .blk{background:var(--CB1);padding:var(--SP6);display:grid;grid-template-columns:72px repeat(4,max-content);gap:var(--SP5) var(--SP8);align-items:center}
-.blk .h{font-size:20px;line-height:30px;color:var(--CT4)}
+.blk .h{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4)}
 /* 常规单选 / 复选 32 */
 .ck{position:relative;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--CI5);box-shadow:inset 0 0 0 1px var(--CL3)}
 .ck.r{border-radius:50%}.ck.c{border-radius:var(--RD1);box-shadow:inset 0 0 0 1px var(--CP0)}
@@ -21,7 +22,7 @@ body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-famil
 .ck.dis{cursor:not-allowed}.ck.dis:not(.on){background:var(--CB3);box-shadow:inset 0 0 0 1px var(--CN11)}.ck.dis.on{opacity:.3}
 /* 列表勾选 40 */
 .lt{width:40px;height:40px;color:var(--CF1);display:inline-flex}.lt.off svg{visibility:hidden}
-.lrow{background:var(--CB1);display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 var(--SP6);font-size:32px;line-height:48px;border-bottom:1px solid var(--CL2);cursor:pointer}
+.lrow{background:var(--CB1);display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 var(--SP6);font-size:var(--S4-CN);line-height:var(--S4-CN-lh);border-bottom:1px solid var(--CL2);cursor:pointer}
 </style>
 </head>
 <body>

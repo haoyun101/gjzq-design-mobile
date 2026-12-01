@@ -1,4 +1,5 @@
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S1-CN:44px; --S1-CN-lh:66px; --S3-CN:36px; --S3-CN-lh:54px; --S4-CN:32px; --S4-CN-lh:48px; }
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--CL1:#DDDDDD;--CL2:#EEEEEE;--CT4:#87878D;}
 </style>
@@ -47,14 +48,14 @@
 .gj-tnav-bao svg{width:72px;height:76px;display:block}
 /* 导航栏频道 tab:选中44 Medium / 未选36 Regular(独立字号体系,非内容区 tab) */
 .gj-tnav-tabs{display:flex;align-items:flex-end;gap:var(--SP7)}
-.gj-tnav-tab{cursor:pointer;white-space:nowrap;color:var(--CT1,#0F0F1B);font-size:36px;font-weight:400;line-height:54px;padding:var(--SP1) var(--SP0);user-select:none}
-.gj-tnav-tab.is-on{color:var(--CT1,#0F0F1B);font-size:44px;font-weight:500;line-height:66px;padding:var(--SP0)}
+.gj-tnav-tab{cursor:pointer;white-space:nowrap;color:var(--CT1,#0F0F1B);font-size:var(--S3-CN);font-weight:400;line-height:var(--S3-CN-lh);padding:var(--SP1) var(--SP0);user-select:none}
+.gj-tnav-tab.is-on{color:var(--CT1,#0F0F1B);font-size:var(--S1-CN);font-weight:500;line-height:var(--S1-CN-lh);padding:var(--SP0)}
 /* 二级:标题绝对居中 */
 .gj-tnav-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;gap:var(--SP9)}
-.gj-tnav-title{font-size:36px;font-weight:500;color:var(--CT1,#0F0F1B);white-space:nowrap;line-height:1.05}
-.gj-tnav-title2{font-size:32px;font-weight:400;color:var(--CT3,#55555E);line-height:1.05}
+.gj-tnav-title{font-size:var(--S3-CN);font-weight:500;color:var(--CT1,#0F0F1B);white-space:nowrap;line-height:1.05}
+.gj-tnav-title2{font-size:var(--S4-CN);font-weight:400;color:var(--CT3,#55555E);line-height:1.05}
 /* 二级:右侧操作文字 32/48 Regular CT1(文字操作开关可关、文案可改,默认「其他」);分享图标受图标操作开关控制 */
-.gj-tnav-op{font-size:32px;line-height:48px;font-weight:400;color:var(--CT1,#0F0F1B);white-space:nowrap}
+.gj-tnav-op{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);font-weight:400;color:var(--CT1,#0F0F1B);white-space:nowrap}
 
 
 .gj-tnav-demo{margin:var(--SP0) var(--SP0) var(--SP7)}

@@ -6,21 +6,22 @@
 <meta name="gj-bom" content="C22 页脚; Figma Footer 页脚页 页脚-基础样式 4040:55889、页脚-组合样式 16267:11882; SVG assets/icons/components/footer/*.svg; C18 竖向分割线">
 <title>C22 页脚 · 参考实现</title>
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S5-CN:28px; --S7-CN:24px; --S7-CN-lh:36px; }
 
 :root{--SP0:0px;--SP1:4px;--SP2:8px;--SP3:12px;--SP4:16px;--SP5:20px;--SP6:24px;--SP7:32px;--SP8:40px;--SP9:60px;--SP10:80px;--RD0:0px;--RD1:4px;--RD2:8px;--RD3:12px;--RD4:16px;--RD5:20px;--RD6:24px;--RD7:32px;--RD8:40px;--RD9:999px;--RD10:6px;
 --CT1:#0F0F1B;--CT4:#87878D;--CB1:#FFFFFF;--CB2:#F2F4F8;--CL2:#EEEEEE;--CI3:#87878D;--CF3:#2B73FF;
 --font-sans:-apple-system,"PingFang SC",system-ui,"Noto Sans SC",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
-.demo{font-size:24px;line-height:36px;color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
 /* ===== 页脚 ===== */
-.ft-i{display:inline-flex;align-items:center;justify-content:center;gap:var(--SP3);font-size:28px;line-height:44px;color:var(--CT4);white-space:nowrap}
+.ft-i{display:inline-flex;align-items:center;justify-content:center;gap:var(--SP3);font-size:var(--S5-CN);line-height:44px;color:var(--CT4);white-space:nowrap}
 .ft-i .ic{width:40px;height:40px;color:var(--CI3);flex:none}.ft-i .ic svg{display:block}
 .ft{display:flex;align-items:center;padding:var(--SP8) var(--SP6)}
 .ft .ft-i{flex:1}.ft .dv{width:1px;height:32px;background:var(--CL2);flex:none}
 .basic{display:flex;flex-wrap:wrap;gap:var(--SP5) var(--SP8);padding:var(--SP6)}
 /* 免责声明 */
-.dc{padding:0 var(--SP6);font-size:24px;line-height:36px;color:var(--CT4)}
+.dc{padding:0 var(--SP6);font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4)}
 .dc a{color:var(--CF3);text-decoration:none}
 .dc .tg{color:var(--CF3);cursor:pointer}
 .dc.fold .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

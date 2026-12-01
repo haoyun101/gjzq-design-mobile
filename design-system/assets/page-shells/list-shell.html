@@ -5,6 +5,7 @@
      禁止手敲排序箭头字符(双向箭头 / 上下三角符号)或用 CSS 拼三角(违反图标规则,会被 check-page.py 拦)。
      AI 只填 .row 内容;外壳数值禁改(P0);涨跌色必用 --CS1/--CS2。 -->
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S3-CN:36px; --S5-CN:28px; --S7-CN:24px; }
 :root{
   /* SP/RD · 750px */
   --SP0:0px; --SP1:4px; --SP2:8px; --SP3:12px; --SP4:16px; --SP5:20px; --SP6:24px; --SP7:32px; --SP8:40px; --SP9:60px; --SP10:80px; --RD0:0px; --RD1:4px; --RD2:8px; --RD3:12px; --RD4:16px; --RD5:20px; --RD6:24px; --RD7:32px; --RD8:40px; --RD9:999px; --RD10:6px;
@@ -12,15 +13,15 @@
 --CB1:#FFF;--CB2:#F2F4F8;--CT1:#0F0F1B;--CT3:#55555E;--CS1:#F93838;--CS2:#05B063;--CL2:#EEEEEE;--sb:88px;--nav:88px}
 *{box-sizing:border-box;margin:var(--SP0)}body{background:var(--H14);font-family:"PingFang SC",sans-serif}
 .shell{width:750px;margin:var(--SP5) auto;background:var(--CB2);min-height:1334px;position:relative}
-.statusbar{height:var(--sb)}.navbar{height:var(--nav);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:500;color:var(--CT1)}
-.thead{position:sticky;top:0;display:flex;align-items:center;height:60px;background:var(--CB2);padding:var(--SP0) var(--SP6);font-size:24px;color:var(--CT3)}
+.statusbar{height:var(--sb)}.navbar{height:var(--nav);display:flex;align-items:center;justify-content:center;font-size:var(--S3-CN);font-weight:500;color:var(--CT1)}
+.thead{position:sticky;top:0;display:flex;align-items:center;height:60px;background:var(--CB2);padding:var(--SP0) var(--SP6);font-size:var(--S7-CN);color:var(--CT3)}
 .thead .col{flex:1}
 .thead .col.name{text-align:left}
 .thead .sortable{display:flex;align-items:center;justify-content:flex-end;gap:var(--SP1);cursor:pointer}
 .thead .sortable.active{color:var(--CS1)}
 .sort-ic{width:16px;height:24px}
 .list{background:var(--CB1);border-radius:var(--RD6);margin:var(--SP0) var(--SP6)}
-.row{display:flex;align-items:center;height:96px;padding:var(--SP0) var(--SP5);border-bottom:1px solid var(--CL2);font-size:28px;color:var(--CT1)}
+.row{display:flex;align-items:center;height:96px;padding:var(--SP0) var(--SP5);border-bottom:1px solid var(--CL2);font-size:var(--S5-CN);color:var(--CT1)}
 .row.two{height:112px}.row:last-child{border-bottom:0}
 .row .num{flex:1;text-align:right}
 .up{color:var(--CS1)}.down{color:var(--CS2)}

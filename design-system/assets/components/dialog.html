@@ -43,9 +43,9 @@
   /* ---------- 字体 ---------- */
   --font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; /* 中文/西文跟随系统 */
   --font-num:"GJTypeDisplay", var(--font-sans); /* 仅数字与数字符号 */
-  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh)) ---------- */
-  --S1-CN:44px; --S1-CN-lh:66px; --S2-CN:40px; --S2-CN-lh:60px; --S3-CN:36px; --S3-CN-lh:52px; --S4-CN:32px; --S4-CN-lh:48px; --S5-CN:28px; --S5-CN-lh:44px; --S6-CN:26px; --S6-CN-lh:40px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px;
-  --S1-NUM:44px; --S1-NUM-lh:66px; --S2-NUM:40px; --S2-NUM-lh:60px; --S3-NUM:36px; --S3-NUM-lh:52px; --S4-NUM:32px; --S4-NUM-lh:48px; --S5-NUM:28px; --S5-NUM-lh:44px; --S6-NUM:26px; --S6-NUM-lh:40px; --S7-NUM:24px; --S7-NUM-lh:36px; --S8-NUM:22px; --S8-NUM-lh:22px; --S9-NUM:20px; --S9-NUM-lh:30px; --S10-NUM:48px; --S10-NUM-lh:72px; --S11-NUM:52px; --S11-NUM-lh:78px; --S12-NUM:56px; --S12-NUM-lh:84px; --S13-NUM:60px; --S13-NUM-lh:90px;
+  /* ---------- 字号 / 行高(750;档名同 foundations §3、研发 Token 包 fontSizes;写法 font-size:var(--S5-CN); line-height:var(--S5-CN-lh);行高默认 150%,紧凑 120% 用 -lh-c) ---------- */
+  --S1-CN:44px; --S1-CN-lh:66px; --S1-CN-lh-c:52.8px; --S2-CN:40px; --S2-CN-lh:60px; --S2-CN-lh-c:48px; --S3-CN:36px; --S3-CN-lh:54px; --S3-CN-lh-c:43.2px; --S4-CN:32px; --S4-CN-lh:48px; --S4-CN-lh-c:38.4px; --S5-CN:28px; --S5-CN-lh:42px; --S5-CN-lh-c:33.6px; --S6-CN:26px; --S6-CN-lh:39px; --S6-CN-lh-c:31.2px; --S7-CN:24px; --S7-CN-lh:36px; --S7-CN-lh-c:28.8px; --S8-CN:20px; --S8-CN-lh:30px; --S8-CN-lh-c:24px;
+  --S1-NUM:44px; --S1-NUM-lh:66px; --S1-NUM-lh-c:52.8px; --S2-NUM:40px; --S2-NUM-lh:60px; --S2-NUM-lh-c:48px; --S3-NUM:36px; --S3-NUM-lh:54px; --S3-NUM-lh-c:43.2px; --S4-NUM:32px; --S4-NUM-lh:48px; --S4-NUM-lh-c:38.4px; --S5-NUM:28px; --S5-NUM-lh:42px; --S5-NUM-lh-c:33.6px; --S6-NUM:26px; --S6-NUM-lh:39px; --S6-NUM-lh-c:31.2px; --S7-NUM:24px; --S7-NUM-lh:36px; --S7-NUM-lh-c:28.8px; --S8-NUM:22px; --S8-NUM-lh:33px; --S8-NUM-lh-c:26.4px; --S9-NUM:20px; --S9-NUM-lh:30px; --S9-NUM-lh-c:24px; --S10-NUM:48px; --S10-NUM-lh:72px; --S10-NUM-lh-c:57.6px; --S11-NUM:52px; --S11-NUM-lh:78px; --S11-NUM-lh-c:62.4px; --S12-NUM:56px; --S12-NUM-lh:84px; --S12-NUM-lh-c:67.2px; --S13-NUM:60px; --S13-NUM-lh:90px; --S13-NUM-lh-c:72px;
 
   /* ===================================================
    * 语义 token(白肤/默认)— 按用途取用,而非按颜色
@@ -258,25 +258,25 @@
 }</style><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP10)}
-.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:36px;line-height:52px;font-weight:500}
-.hd p{font-size:24px;line-height:36px;color:var(--CT4);margin-top:var(--SP2)}
-.hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 24px/36px var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
-h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
+.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:var(--S3-CN);line-height:52px;font-weight:500}
+.hd p{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
+.hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 var(--S7-CN)/var(--S7-CN-lh) var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
+h2{font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
 .stage{margin-bottom:var(--SP6)}
 .mask.col{flex-direction:column;align-items:center;gap:var(--SP6)}.mask.col .db{width:600px;background:var(--CB1);border-radius:var(--RD5);overflow:hidden}
 .fw .zone{position:relative;outline:2px dashed var(--CF3);outline-offset:-2px}
 .fw .tag{position:absolute;left:8px;top:6px;z-index:2;font-size:18px;line-height:26px;color:var(--CF3);background:var(--CB1);padding:0 6px;border-radius:var(--RD1)}
-.fw .slot{height:200px;margin:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(43,115,255,.06) 10px 20px)}
+.fw .slot{height:200px;margin:0;display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN);color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(43,115,255,.06) 10px 20px)}
 .mask{background:var(--CB19);padding:var(--SP9) 75px;display:flex;justify-content:center}
 .cap{font-size:22px;line-height:32px;color:var(--CT4);padding:var(--SP2) var(--SP6) 0}
 /* ===== 弹窗 ===== */
 .dlg{width:600px;max-height:780px;background:var(--CB1);border-radius:var(--RD5);overflow:hidden;display:flex;flex-direction:column}
 .dt{position:relative;height:94px;padding:var(--SP8) 48px 2px}
-.dt p{font-size:36px;line-height:52px;font-weight:500;color:var(--CT1);text-align:center}
+.dt p{font-size:var(--S3-CN);line-height:52px;font-weight:500;color:var(--CT1);text-align:center}
 .close{position:absolute;right:0;top:0;width:88px;height:88px;display:flex;align-items:center;justify-content:center}
 .close svg{width:36px;height:36px;stroke:var(--CI6);fill:none}
 .c{padding-left:48px;padding-right:48px}
-.c p{font-size:32px;line-height:48px}
+.c p{font-size:var(--S4-CN);line-height:var(--S4-CN-lh)}
 .nt1{padding-top:76px;padding-bottom:76px}.nt1 p{text-align:center;color:var(--CT1)}
 .ntm{padding-top:52px;padding-bottom:52px}.ntm p{text-align:left;color:var(--CT1)}
 .t1{padding-top:var(--SP4);padding-bottom:var(--SP7)}.t1 p{text-align:center;color:var(--CT3)}
@@ -285,21 +285,21 @@ h2{font-size:28px;line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6)
 .scroll .seg,.scroll .long{position:absolute;left:48px;right:48px;top:24px;height:526px;overflow:hidden}
 .seg{display:flex;flex-direction:column;gap:var(--SP5)}
 .seg .sec{display:flex;flex-direction:column;gap:var(--SP2)}
-.seg .h{font-size:32px;line-height:48px;font-weight:500;color:var(--CT1);text-align:justify}
-.seg .b,.long .b{font-size:32px;line-height:48px;color:var(--CT3);text-align:justify}
+.seg .h{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);font-weight:500;color:var(--CT1);text-align:justify}
+.seg .b,.long .b{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);color:var(--CT3);text-align:justify}
 .fade{position:absolute;left:0;right:0;top:506px;height:40px;background:linear-gradient(180deg,transparent,var(--CB1))}
 .bar{position:absolute;left:578px;top:24px;width:6px;height:64px;border-radius:var(--RD9);background:var(--CB0);opacity:.15}
 .db{flex:none;border-top:1px solid var(--CL2)}
 .db.two,.db.one{height:100px;display:flex;align-items:center}
-.db span{flex:1;text-align:center;font-size:36px;line-height:52px}
+.db span{flex:1;text-align:center;font-size:var(--S3-CN);line-height:52px}
 .db i{width:1px;height:100px;background:var(--CL2)}
 .db .sec{color:var(--CT3)}.db .pri{color:var(--CN1);font-weight:500}.db .pri.dis{color:var(--CN1);opacity:var(--OP6)}
 .db.vert{border-top:0;height:292px;padding:var(--SP4) 48px var(--SP9);display:flex;flex-direction:column;gap:var(--SP7)}
-.xl{height:92px;border-radius:var(--RD9);font-size:36px!important;line-height:52px!important;font-weight:500;display:flex!important;align-items:center;justify-content:center;flex:none!important}
+.xl{height:92px;border-radius:var(--RD9);font-size:var(--S3-CN)!important;line-height:52px!important;font-weight:500;display:flex!important;align-items:center;justify-content:center;flex:none!important}
 .xl.fill{background:var(--CN1);color:var(--CT6)}.xl.line{border:1px solid var(--CN1);color:var(--CN1)}
-.demo{font-size:24px;line-height:36px;color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
 [class]{font-variant-numeric:tabular-nums}
-.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:20px;background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP6) var(--SP3)}
+.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP6) var(--SP3)}
 </style></head><body>
 <div class="demo"><b>弹窗</b> · 插槽框架:标题区 + 内容插槽 + 按钮区;第 2 节常用样式仅作输出参考。</div>
 <h2>1 · 框架(基础弹窗):标题区 + 内容插槽 + 按钮区</h2><div class="stage"><div class="mask"><div class="dlg fw"><div class="zone z1"><span class="tag">① 标题区 · 94 · 可隐藏 · 可带关闭</span><div class="dt"><p>标题</p><span class="close"><svg viewBox="0 0 36 36"><path d="M9 9 27 27M27 9 9 27" stroke-width="3" stroke-linecap="round"/></svg></span></div></div><div class="zone z2"><span class="tag">② 内容插槽 · 放内容组件或自定义内容 · 弹窗总高 ≤ 780</span><div class="slot">内容插槽</div></div><div class="zone z3"><span class="tag">③ 按钮区 · 横向双按钮 / 单按钮 / 竖向双按钮</span><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div></div></div></div><p class="cap">宽 600,圆角 20,高度由插槽内容决定,最高 780;超出时内容区滚动或换交互形式。三块按需组合,插槽内容可随需求替换。</p></div><div class="stage"><div class="mask col"><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div><div class="db one"><span class="pri">主按钮</span></div><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri dis">主按钮</span></div><div class="db vert"><span class="xl fill">主按钮</span><span class="xl line">次按钮</span></div></div><p class="cap">按钮区三种:横向双按钮(含主按钮禁用)/ 单按钮 / 竖向双按钮(C01 XL 主色 + 线框)</p></div><h2>2 · 常用样式(输出参考,都是框架 + 某个内容组件)</h2><div class="vtw"><table class="vt"><tr><th>常用样式</th><th>内容区写法(在下例上改)</th></tr><tr><td>无标题 · 单行</td><td>去标题区;文字上下 76、居中</td></tr><tr><td>无标题 · 多行</td><td>去标题区;上下 52、居中</td></tr><tr><td>有标题 · 单行</td><td>上 16 下 32、居中</td></tr><tr><td>有标题 · 多行</td><td>上 16 下 32、两端对齐(下例)</td></tr><tr><td>有标题 · 分段长文 / 常规长文</td><td>内容区最高 586,上 24 下 36,可滚动;分段长文每段小标题 + 正文</td></tr><tr><td>标题带关闭 · 竖向双按钮 / 主按钮禁用</td><td>标题区与按钮区见第 1 节框架</td></tr></table></div><div class="stage"><div class="mask"><div class="dlg"><div class="dt"><p>标题名称</p></div><div class="c tm"><p>内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案。</p></div><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div></div></div><p class="cap">有标题 · 多行(上 16 下 32,两端对齐)</p></div>

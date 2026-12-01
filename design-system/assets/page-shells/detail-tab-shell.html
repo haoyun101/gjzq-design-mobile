@@ -6,6 +6,7 @@
      ★模块间距由 main 容器 gap 单点保证(二级=24),模块塞进 .gj-module,勿各自加 margin。
      吸顶 tab 切换 JS 见 title-tab-bar.html。AI 只填模块内容;外壳数值禁改(P0)。-->
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S2-CN:40px; --S3-CN:36px; --S4-CN:32px; --S4-CN-lh:48px; --S6-CN:26px; --S8-CN:20px; }
 :root{
   /* SP/RD · 750px */
   --SP0:0px; --SP1:4px; --SP2:8px; --SP3:12px; --SP4:16px; --SP5:20px; --SP6:24px; --SP7:32px; --SP8:40px; --SP9:60px; --SP10:80px; --RD0:0px; --RD1:4px; --RD2:8px; --RD3:12px; --RD4:16px; --RD5:20px; --RD6:24px; --RD7:32px; --RD8:40px; --RD9:999px; --RD10:6px;
@@ -16,20 +17,20 @@
 *{box-sizing:border-box;margin:var(--SP0)}body{background:var(--H14);font-family:"PingFang SC",sans-serif}
 .shell{width:750px;margin:var(--SP5) auto;background:var(--CB2);position:relative;overflow:auto;max-height:1334px}
 .statusbar{height:var(--sb);background:var(--CB1)}
-.navbar{height:var(--nav);background:var(--CB1);display:flex;align-items:center;padding:var(--SP0) var(--SP6);font-size:36px;color:var(--CT1);font-weight:500;gap:var(--SP4)}
-.navbar .back{width:48px;height:48px;display:flex;align-items:center;color:var(--CT1);font-size:40px}
+.navbar{height:var(--nav);background:var(--CB1);display:flex;align-items:center;padding:var(--SP0) var(--SP6);font-size:var(--S3-CN);color:var(--CT1);font-weight:500;gap:var(--SP4)}
+.navbar .back{width:48px;height:48px;display:flex;align-items:center;color:var(--CT1);font-size:var(--S2-CN)}
 /* ★ 吸顶 tab = C04 标签栏-二级-等分(复用),加 sticky 吸顶 */
 .tabbar{display:flex;align-items:flex-start;position:sticky;top:0;z-index:10;background:var(--CB1);border-bottom:1px solid var(--CL2)}
 .teq{padding:var(--SP4) var(--SP6)}.teq .tab{flex:1}
 .tab{display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.tab .x{white-space:nowrap}.l2 .tab .x{font-size:32px;line-height:48px}
+.tab .x{white-space:nowrap}.l2 .tab .x{font-size:var(--S4-CN);line-height:var(--S4-CN-lh)}
 .tab.sel .x{color:var(--CT1);font-weight:500}
 .tab.un .x{color:var(--CT3);font-weight:400;padding-bottom:var(--SP2)}
 .ul{width:24px;height:6px;border-radius:var(--RD9);background:var(--CP0);margin-top:2px}
 /* ★ 模块间距单点:main gap(二级24) */
 main{display:flex;flex-direction:column;gap:var(--gap2);padding:var(--gap2) var(--pad2) calc(var(--tab) + var(--home) + var(--SP6))}
-.gj-module{background:var(--CB1);border-radius:var(--RD6);padding:var(--SP5);color:var(--CT3);font-size:26px;display:flex;align-items:center}
-.gj-module .tag{font-size:20px;color:var(--CT4);margin-left:auto}
+.gj-module{background:var(--CB1);border-radius:var(--RD6);padding:var(--SP5);color:var(--CT3);font-size:var(--S6-CN);display:flex;align-items:center}
+.gj-module .tag{font-size:var(--S8-CN);color:var(--CT4);margin-left:auto}
 .m-tall{height:240px}.m-mid{height:160px}
 </style><style>
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */

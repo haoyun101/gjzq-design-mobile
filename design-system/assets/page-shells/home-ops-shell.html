@@ -5,6 +5,7 @@
      AI 用法:把每个运营模块(问候/金刚区/精选卡/资讯…)各包成一个 <section class="gj-module">,内部填登记组件;
      绝不在模块上加 margin-top / 用 height 撑间距。装饰底纹等真资产未到位时用占位(待上传)。-->
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S3-CN:36px; --S4-CN:32px; --S6-CN:26px; --S7-CN:24px; --S8-CN:20px; }
 :root{
   /* SP/RD · 750px */
   --SP0:0px; --SP1:4px; --SP2:8px; --SP3:12px; --SP4:16px; --SP5:20px; --SP6:24px; --SP7:32px; --SP8:40px; --SP9:60px; --SP10:80px; --RD0:0px; --RD1:4px; --RD2:8px; --RD3:12px; --RD4:16px; --RD5:20px; --RD6:24px; --RD7:32px; --RD8:40px; --RD9:999px; --RD10:6px;
@@ -15,14 +16,14 @@
 *{box-sizing:border-box;margin:var(--SP0)}body{background:var(--H14);font-family:"PingFang SC",sans-serif}
 .shell{width:750px;margin:var(--SP5) auto;background:var(--CB2);position:relative;overflow:hidden}
 .statusbar{height:var(--sb);background:var(--CB2)}
-.navbar{height:var(--nav);background:var(--CB2);display:flex;align-items:center;padding:var(--SP0) var(--SP4);font-size:36px;color:var(--CT1);font-weight:600}
+.navbar{height:var(--nav);background:var(--CB2);display:flex;align-items:center;padding:var(--SP0) var(--SP4);font-size:var(--S3-CN);color:var(--CT1);font-weight:600}
 main{display:flex;flex-direction:column;gap:var(--gap1);padding:var(--SP0) var(--pad1) calc(var(--tab) + var(--home) + var(--SP6))}
-.gj-module{background:var(--CB1);border-radius:var(--RD6);padding:var(--SP5);color:var(--CT3);font-size:26px;display:flex;align-items:center}
-.gj-module .tag{font-size:20px;color:var(--CT4);margin-left:auto}
-.m-greet{background:linear-gradient(180deg,var(--R1),var(--H1));height:120px;font-size:32px;color:var(--CT1)}
+.gj-module{background:var(--CB1);border-radius:var(--RD6);padding:var(--SP5);color:var(--CT3);font-size:var(--S6-CN);display:flex;align-items:center}
+.gj-module .tag{font-size:var(--S8-CN);color:var(--CT4);margin-left:auto}
+.m-greet{background:linear-gradient(180deg,var(--R1),var(--H1));height:120px;font-size:var(--S4-CN);color:var(--CT1)}
 .m-grid{height:200px}.m-vip{height:260px}.m-news{height:300px}.m-live{height:180px}
 .bottomnav{height:calc(var(--tab) + var(--home));background:var(--CB1);border-top:1px solid var(--CL2);display:flex;align-items:flex-start}
-.bottomnav .slot{height:var(--tab);flex:1;display:flex;align-items:center;justify-content:center;color:var(--CT3);font-size:24px}
+.bottomnav .slot{height:var(--tab);flex:1;display:flex;align-items:center;justify-content:center;color:var(--CT3);font-size:var(--S7-CN)}
 </style><style>
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--H1:#FFFFFF;}

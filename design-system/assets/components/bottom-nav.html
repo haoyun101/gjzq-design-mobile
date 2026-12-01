@@ -23,6 +23,7 @@
 
 <style>
 /* 本文件引用到的 token(值同 assets/design-tokens.css 浅色) */
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S7-CN:24px; --S8-CN:20px; }
 :root{--RD1:4px;--RD6:24px;--SP0:0px;--SP1:4px;--SP2:8px;--SP7:32px;}
 </style>
 <style>
@@ -43,14 +44,14 @@
 .gj-bn-ico .gj-bn-ico-inactive{display:block}
 .gj-bn-item.is-active .gj-bn-ico-active{display:block}
 .gj-bn-item.is-active .gj-bn-ico-inactive{display:none}
-.gj-bn-label{font-size:24px;font-weight:400;line-height:1}
+.gj-bn-label{font-size:var(--S7-CN);font-weight:400;line-height:1}
 /* ---- 演示脚手架(非组件,仅本预览页用)---- */
 .gj-bn-doc{width:750px;font-family:var(--font-sans,"PingFang SC"),system-ui,sans-serif;color:var(--CT1)}
 .gj-bn-demo{margin:var(--SP0) var(--SP0) var(--SP7)}
 .gj-bn-vlabel{font-size:13px;font-weight:600;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP2);display:flex;gap:var(--SP2);align-items:center}
 .gj-bn-vlabel .n{font-size:11px;font-weight:700;color:var(--CT6);background:var(--H9);border-radius:var(--RD1);padding:0 var(--SP2)}
 .gj-bn-frame{border:1px solid var(--CL2);border-radius:var(--RD6);overflow:hidden}
-.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP2);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:20px;background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP7) var(--SP2)}
+.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP2);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP7) var(--SP2)}
 </style>
 <script>
 /* 每个底导实例内部:点击 tab 切换选中(仅在本 row 内互斥) */

@@ -6,6 +6,7 @@
 <meta name="gj-bom" content="C01 常规按钮; Figma 3685:33305; references/components.md 第一章; assets/figma-codes.json; design-tokens.css; iconfont icf_gen_rm-wl">
 <title>C01 常规按钮 Button · 参考实现 · DS v5.0.0</title>
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S3-CN:36px; --S4-CN:32px; --S7-CN:24px; --S8-CN:20px; }
 @font-face{
   font-family:"iconfont";
   font-display:swap;
@@ -52,44 +53,44 @@ button,select{font:inherit}
 .demo-main{display:flex;flex-direction:column;gap:var(--SP6)}
 .demo-head,.demo-section{background:var(--CB1);border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6)}
 .demo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--SP6)}
-.demo-title{margin:0;font-size:36px;line-height:1.5;font-weight:500}
-.demo-subtitle,.demo-note{margin:0;color:var(--CT3);font-size:20px;line-height:1.5}
-.demo-kicker{font-size:20px;line-height:1.5;color:var(--CN1);font-weight:500}
+.demo-title{margin:0;font-size:var(--S3-CN);line-height:1.5;font-weight:500}
+.demo-subtitle,.demo-note{margin:0;color:var(--CT3);font-size:var(--S8-CN);line-height:1.5}
+.demo-kicker{font-size:var(--S8-CN);line-height:1.5;color:var(--CN1);font-weight:500}
 .demo-section{display:flex;flex-direction:column;gap:var(--SP6)}
-.demo-section h2{margin:0;font-size:32px;line-height:1.5;font-weight:500}
-.demo-section h3{margin:0;font-size:24px;line-height:1.5;font-weight:500}
+.demo-section h2{margin:0;font-size:var(--S4-CN);line-height:1.5;font-weight:500}
+.demo-section h3{margin:0;font-size:var(--S7-CN);line-height:1.5;font-weight:500}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--SP4)}
 .control{display:flex;flex-direction:column;gap:var(--SP2)}
-.control label{font-size:20px;color:var(--CT3);line-height:1.5}
-.control select,.theme-toggle{height:56px;border:1px solid var(--CL1);border-radius:var(--RD4);background:var(--CB1);color:var(--CT1);padding:0 var(--SP4);font-size:24px}
+.control label{font-size:var(--S8-CN);color:var(--CT3);line-height:1.5}
+.control select,.theme-toggle{height:56px;border:1px solid var(--CL1);border-radius:var(--RD4);background:var(--CB1);color:var(--CT1);padding:0 var(--SP4);font-size:var(--S7-CN)}
 .theme-toggle{padding:0 var(--SP6);white-space:nowrap}
 .preview-stage{width:100%;min-height:188px;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6);display:flex;align-items:center;justify-content:center}
 .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--SP4)}
 .spec-card{min-width:0;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP4)}
 .spec-card.is-wide{grid-column:1/-1;align-items:stretch}
-.spec-label{font-size:20px;line-height:1.5;color:var(--CT3)}
+.spec-label{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3)}
 .size-list{display:flex;flex-direction:column;gap:var(--SP6)}
 .size-spec{display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP2)}
 .size-spec.is-fill{align-items:stretch}
-.size-caption{font-size:20px;line-height:1.5;color:var(--CT3)}
+.size-caption{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3)}
 .state-grid{display:flex;flex-direction:column;gap:var(--SP6);width:100%}
 .state-group{display:flex;flex-direction:column;gap:var(--SP4);min-width:0}
-.state-group-title{font-size:24px;line-height:1.5;color:var(--CT1);font-weight:500}
+.state-group-title{font-size:var(--S7-CN);line-height:1.5;color:var(--CT1);font-weight:500}
 .state-variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--SP4);min-width:0}
 .state-variants.is-stack{grid-template-columns:1fr}
 .state-cell{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP2)}
 .state-variants.is-stack .state-cell{align-items:stretch}
-.state-caption{font-size:20px;line-height:1.5;color:var(--CT3)}
+.state-caption{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3)}
 /* 编码 */
-.code-box{width:100%;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP4);display:grid;grid-template-columns:auto 1fr;gap:var(--SP2) var(--SP4);font-size:20px;line-height:1.5}
+.code-box{width:100%;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP4);display:grid;grid-template-columns:auto 1fr;gap:var(--SP2) var(--SP4);font-size:var(--S8-CN);line-height:1.5}
 .code-box dt{color:var(--CT3)}
 .code-box dd{margin:0;font-family:var(--font-mono);word-break:break-all;color:var(--CT1)}
 .code-table-wrap{width:100%;overflow-x:auto}
-.code-table{width:100%;border-collapse:collapse;font-size:20px;line-height:1.5}
+.code-table{width:100%;border-collapse:collapse;font-size:var(--S8-CN);line-height:1.5}
 .code-table th,.code-table td{border-bottom:1px solid var(--CL1);padding:var(--SP2);text-align:left;vertical-align:top}
 .code-table th{color:var(--CT3);font-weight:500}
 .code-table td.mono{font-family:var(--font-mono);word-break:break-all}
-.code-group summary{cursor:pointer;font-size:24px;font-weight:500;line-height:1.5}
+.code-group summary{cursor:pointer;font-size:var(--S7-CN);font-weight:500;line-height:1.5}
 .iconfont{font-family:"iconfont"!important;font-style:normal;font-weight:400!important;speak:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .icf_gen_rm-wl::before{content:"\e637"}
 

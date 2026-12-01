@@ -10,6 +10,7 @@
      圆角取值:有设计稿按设计稿;没有设计稿时,列表多的页面用 list,其他用 full。不写 = 默认卡片式(容器两侧留边距)。
      间距/边距值=foundations「间距」节单一真源(--SP4/--SP6),外壳禁自改(P0)。AI 只填模块内容。-->
 <style>
+:root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S3-CN:36px; --S7-CN:24px; }
 :root{
   /* SP/RD · 750px */
   --SP0:0px; --SP1:4px; --SP2:8px; --SP3:12px; --SP4:16px; --SP5:20px; --SP6:24px; --SP7:32px; --SP8:40px; --SP9:60px; --SP10:80px; --RD0:0px; --RD1:4px; --RD2:8px; --RD3:12px; --RD4:16px; --RD5:20px; --RD6:24px; --RD7:32px; --RD8:40px; --RD9:999px; --RD10:6px;
@@ -21,7 +22,7 @@
 *{box-sizing:border-box;margin:var(--SP0)}body{background:var(--H14);font-family:"PingFang SC",sans-serif}
 .shell{width:750px;margin:var(--SP5) auto;background:var(--CB2);position:relative;min-height:1334px;overflow:hidden}
 .statusbar{height:var(--sb);background:var(--CB2)}
-.navbar{height:var(--nav);background:var(--CB2);display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--CT1);font-weight:500}
+.navbar{height:var(--nav);background:var(--CB2);display:flex;align-items:center;justify-content:center;font-size:var(--S3-CN);color:var(--CT1);font-weight:500}
 .shell[data-layout=stack] .hero{height:140px;background:linear-gradient(var(--H1),var(--CB26))}
 .shell[data-layout=stack] main{margin-top:calc(var(--SP0) - 140px + var(--gap))}
 /* ★ 模块间距单点:main 容器 flex-column + gap;模块自身不加 margin */
@@ -36,7 +37,7 @@ main{display:flex;flex-direction:column;gap:var(--gap,var(--SP4));padding:var(--
 .gj-module{}                                  /* 模块占位:间距由 main 的 gap 决定,勿自加 margin-top/bottom/height 撑间距 */
 .card{background:var(--CB1);border-radius:var(--RD6);padding:var(--SP5)}  /* 卡内边距20;无 margin */
 .bottomnav{position:absolute;bottom:0;left:0;right:0;height:calc(var(--tab) + var(--home));background:var(--CB1);border-top:1px solid var(--CL2)}
-.bottomnav .slot{height:var(--tab);display:flex;align-items:center;justify-content:center;color:var(--CT3);font-size:24px}
+.bottomnav .slot{height:var(--tab);display:flex;align-items:center;justify-content:center;color:var(--CT3);font-size:var(--S7-CN)}
 </style><style>
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--H1:#FFFFFF;}
