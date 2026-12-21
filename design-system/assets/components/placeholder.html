@@ -9,24 +9,28 @@
 :root{--SP0:0px;--SP1:4px;--SP2:8px;--SP3:12px;--SP4:16px;--SP5:20px;--SP6:24px;--SP7:32px;--SP8:40px;--SP9:60px;--SP10:80px;--RD0:0px;--RD1:4px;--RD2:8px;--RD3:12px;--RD4:16px;--RD5:20px;--RD6:24px;--RD7:32px;--RD8:40px;--RD9:999px;--RD10:6px;
 --CT1:#0F0F1B;--CT3:#55555E;--CT4:#87878D;--CB1:#FFFFFF;--CB2:#F2F4F8;--CL1:#DDDDDD;
 --ph-w:linear-gradient(180deg,#FFFFFF 0%,#F2F4F8 100%);--ph-b:linear-gradient(180deg,#161824 0%,#0F0F1B 100%);/* 兜底底色:切图固定色,不随主题翻转 */
---font-sans:-apple-system,"PingFang SC",system-ui,"Noto Sans SC",sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
-.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
-.grid{display:flex;flex-wrap:wrap;gap:var(--SP6);padding:0 var(--SP6);align-items:flex-start}
-.cap{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
+--font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif}
+:where(.gj-ph), :where(.gj-ph) *{box-sizing:border-box;margin:0;padding:0}
+body:where(.gj-ph){width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
+:where(.gj-ph) .demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}:where(.gj-ph) .demo b{color:var(--CT1);font-weight:500}
+:where(.gj-ph) .grid{display:flex;flex-wrap:wrap;gap:var(--SP6);padding:0 var(--SP6);align-items:flex-start}
+:where(.gj-ph) .cap{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
 /* ===== 图片 · 占位 ===== */
-.ph{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
-.ph.w{background:var(--ph-w)}.ph.b{background:var(--ph-b)}
-.ph.img{background:repeating-linear-gradient(45deg,#E2E6EE 0 12px,#ECEFF4 12px 24px)}
-.ph .lg{border-radius:50%;overflow:hidden;flex:none;display:block}.ph .lg svg{display:block;width:100%;height:100%}
-.ph .lg.std{width:100px;height:100px}.ph .lg.lgv{width:160px;height:160px}
-.zoom{zoom:.5}
-.ico{display:inline-flex;gap:var(--SP4);padding:var(--SP4);border-radius:var(--RD2)}.ico.w{background:var(--CB1)}.ico.b{background:#161824}
-.ico svg{display:block}
+:where(.gj-ph) .ph{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+:where(.gj-ph) .ph.w{background:var(--ph-w)}:where(.gj-ph) .ph.b{background:var(--ph-b)}
+:where(.gj-ph) .ph.img{background:repeating-linear-gradient(45deg,#E2E6EE 0 12px,#ECEFF4 12px 24px)}
+:where(.gj-ph) .ph .lg{border-radius:50%;overflow:hidden;flex:none;display:block}:where(.gj-ph) .ph .lg svg{display:block;width:100%;height:100%}
+:where(.gj-ph) .ph .lg.std{width:100px;height:100px}:where(.gj-ph) .ph .lg.lgv{width:160px;height:160px}
+:where(.gj-ph) .zoom{zoom:.5}
+:where(.gj-ph) .ico{display:inline-flex;gap:var(--SP4);padding:var(--SP4);border-radius:var(--RD2)}:where(.gj-ph) .ico.w{background:var(--CB1)}:where(.gj-ph) .ico.b{background:#161824}
+:where(.gj-ph) .ico svg{display:block}
+</style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CT1:#DDDDDD;--CT3:#87878D;--CB1:#161824;--CB2:#0F0F1B;--CL1:#55555E;}
 </style>
 </head>
-<body>
+<body class="gj-ph">
 <div class="demo"><b>图片-{比例}-{样式}</b> · 5 比例 × 3 样式(基准宽 240;默认图片 = 真实图,此处用斜纹示意)</div>
 <div class="grid"><div><div class="ph img" style="width:240px;height:135px;"></div><div class="cap">16:9 · 默认图片</div></div><div><div class="ph img" style="width:240px;height:165px;"></div><div class="cap">16:11 · 默认图片</div></div><div><div class="ph img" style="width:240px;height:240px;"></div><div class="cap">1:1 · 默认图片</div></div><div><div class="ph img" style="width:240px;height:320px;"></div><div class="cap">3:4 · 默认图片</div></div><div><div class="ph img" style="width:240px;height:118px;"></div><div class="cap">2.03:1 · 默认图片</div></div></div>
 <div class="grid"><div><div class="ph w" style="width:240px;height:135px;"><span class="lg std"><svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -131,7 +131,7 @@
   --CH13:var(--J3); /* 金 - 主 */
   --CH14:var(--J2); /* 金 - 浅 */
   /* 09 背景色 · CB · Background */
-  --CB0:var(--H10); /* 基础背景色;skill 另用于弹窗长文滚动条(15%)、安全键盘 Home 条 */
+  --CB0:var(--H10); /* 基础背景色(V2.0 两肤都是纯黑);Home 条、滚动条不用它,改用 --CT1(v5.28.0) */
   --CB1:var(--H1); /* 卡片背景色 */
   --CB2:var(--H2); /* 页面背景色 */
   --CB3:var(--H2); /* 二层卡片 / 二级未选中 Tab */
@@ -256,51 +256,56 @@
   --CB52:#080924; /* 智能体背景渐变色之一 */
   --CB53:var(--H8); /* 开关默认未打开背景色;2026-10-26 用户定 H8,Figma 已同步 */
 }</style><style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP10)}
-.hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}.hd h1{font-size:var(--S3-CN);line-height:52px;font-weight:500}
-.hd p{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
-.hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}.hd button{font:400 var(--S7-CN)/var(--S7-CN-lh) var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
-h2{font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
-.stage{margin-bottom:var(--SP6)}
-.mask.col{flex-direction:column;align-items:center;gap:var(--SP6)}.mask.col .db{width:600px;background:var(--CB1);border-radius:var(--RD5);overflow:hidden}
-.fw .zone{position:relative;outline:2px dashed var(--CF3);outline-offset:-2px}
-.fw .tag{position:absolute;left:8px;top:6px;z-index:2;font-size:18px;line-height:26px;color:var(--CF3);background:var(--CB1);padding:0 6px;border-radius:var(--RD1)}
-.fw .slot{height:200px;margin:0;display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN);color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(43,115,255,.06) 10px 20px)}
-.mask{background:var(--CB19);padding:var(--SP9) 75px;display:flex;justify-content:center}
-.cap{font-size:22px;line-height:32px;color:var(--CT4);padding:var(--SP2) var(--SP6) 0}
+:where(.gj-c29), :where(.gj-c29) *{box-sizing:border-box;margin:0;padding:0}
+body:where(.gj-c29){width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP10)}
+:where(.gj-c29) .hd{background:var(--CB1);padding:var(--SP7) var(--SP6) var(--SP6)}:where(.gj-c29) .hd h1{font-size:var(--S3-CN);line-height:52px;font-weight:500}
+:where(.gj-c29) .hd p{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);margin-top:var(--SP2)}
+:where(.gj-c29) .hd .b0{display:flex;gap:var(--SP4);margin-top:var(--SP4)}:where(.gj-c29) .hd button{font:400 var(--S7-CN)/var(--S7-CN-lh) var(--font-sans);padding:6px var(--SP5);border:1px solid var(--CL1);border-radius:var(--RD9);background:var(--CB1);color:var(--CT1)}
+:where(.gj-c29) h2{font-size:var(--S5-CN);line-height:44px;font-weight:500;padding:var(--SP8) var(--SP6) var(--SP3)}
+:where(.gj-c29) .stage{margin-bottom:var(--SP6)}
+:where(.gj-c29) .mask.col{flex-direction:column;align-items:center;gap:var(--SP6)}:where(.gj-c29) .mask.col .db{width:600px;background:var(--CB1);border-radius:var(--RD5);overflow:hidden}
+:where(.gj-c29) .fw .zone{position:relative;outline:2px dashed var(--CF3);outline-offset:-2px}
+:where(.gj-c29) .fw .tag{position:absolute;left:8px;top:6px;z-index:2;font-size:18px;line-height:26px;color:var(--CF3);background:var(--CB1);padding:0 6px;border-radius:var(--RD1)}
+:where(.gj-c29) .fw .slot{height:200px;margin:0;display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN);color:var(--CF3);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(43,115,255,.06) 10px 20px)}
+:where(.gj-c29) .mask{background:var(--CB19);padding:var(--SP9) 75px;display:flex;justify-content:center}
+:where(.gj-c29) .cap{font-size:22px;line-height:32px;color:var(--CT4);padding:var(--SP2) var(--SP6) 0}
 /* ===== 弹窗 ===== */
-.dlg{width:600px;max-height:780px;background:var(--CB1);border-radius:var(--RD5);overflow:hidden;display:flex;flex-direction:column}
-.dt{position:relative;height:94px;padding:var(--SP8) 48px 2px}
-.dt p{font-size:var(--S3-CN);line-height:52px;font-weight:500;color:var(--CT1);text-align:center}
-.close{position:absolute;right:0;top:0;width:88px;height:88px;display:flex;align-items:center;justify-content:center}
-.close svg{width:36px;height:36px;stroke:var(--CI6);fill:none}
-.c{padding-left:48px;padding-right:48px}
-.c p{font-size:var(--S4-CN);line-height:var(--S4-CN-lh)}
-.nt1{padding-top:76px;padding-bottom:76px}.nt1 p{text-align:center;color:var(--CT1)}
-.ntm{padding-top:52px;padding-bottom:52px}.ntm p{text-align:left;color:var(--CT1)}
-.t1{padding-top:var(--SP4);padding-bottom:var(--SP7)}.t1 p{text-align:center;color:var(--CT3)}
-.tm{padding-top:var(--SP4);padding-bottom:var(--SP7)}.tm p{text-align:justify;color:var(--CT3)}
-.scroll{position:relative;height:586px}
-.scroll .seg,.scroll .long{position:absolute;left:48px;right:48px;top:24px;height:526px;overflow:hidden}
-.seg{display:flex;flex-direction:column;gap:var(--SP5)}
-.seg .sec{display:flex;flex-direction:column;gap:var(--SP2)}
-.seg .h{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);font-weight:500;color:var(--CT1);text-align:justify}
-.seg .b,.long .b{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);color:var(--CT3);text-align:justify}
-.fade{position:absolute;left:0;right:0;top:506px;height:40px;background:linear-gradient(180deg,transparent,var(--CB1))}
-.bar{position:absolute;left:578px;top:24px;width:6px;height:64px;border-radius:var(--RD9);background:var(--CB0);opacity:.15}
-.db{flex:none;border-top:1px solid var(--CL2)}
-.db.two,.db.one{height:100px;display:flex;align-items:center}
-.db span{flex:1;text-align:center;font-size:var(--S3-CN);line-height:52px}
-.db i{width:1px;height:100px;background:var(--CL2)}
-.db .sec{color:var(--CT3)}.db .pri{color:var(--CN1);font-weight:500}.db .pri.dis{color:var(--CN1);opacity:var(--OP6)}
-.db.vert{border-top:0;height:292px;padding:var(--SP4) 48px var(--SP9);display:flex;flex-direction:column;gap:var(--SP7)}
-.xl{height:92px;border-radius:var(--RD9);font-size:var(--S3-CN)!important;line-height:52px!important;font-weight:500;display:flex!important;align-items:center;justify-content:center;flex:none!important}
-.xl.fill{background:var(--CN1);color:var(--CT6)}.xl.line{border:1px solid var(--CN1);color:var(--CN1)}
-.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
-[class]{font-variant-numeric:tabular-nums}
-.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP6) var(--SP3)}
-</style></head><body>
+:where(.gj-c29) .dlg{width:600px;max-height:780px;background:var(--CB1);border-radius:var(--RD5);overflow:hidden;display:flex;flex-direction:column}
+:where(.gj-c29) .dt{position:relative;height:94px;padding:var(--SP8) 48px 2px}
+:where(.gj-c29) .dt p{font-size:var(--S3-CN);line-height:52px;font-weight:500;color:var(--CT1);text-align:center}
+:where(.gj-c29) .close{position:absolute;right:0;top:0;width:88px;height:88px;display:flex;align-items:center;justify-content:center}
+:where(.gj-c29) .close svg{width:36px;height:36px;stroke:var(--CI6);fill:none}
+:where(.gj-c29) .c{padding-left:48px;padding-right:48px}
+:where(.gj-c29) .c p{font-size:var(--S4-CN);line-height:var(--S4-CN-lh)}
+:where(.gj-c29) .nt1{padding-top:76px;padding-bottom:76px}:where(.gj-c29) .nt1 p{text-align:center;color:var(--CT1)}
+:where(.gj-c29) .ntm{padding-top:52px;padding-bottom:52px}:where(.gj-c29) .ntm p{text-align:center;color:var(--CT1)}
+:where(.gj-c29) .t1{padding-top:var(--SP4);padding-bottom:var(--SP7)}:where(.gj-c29) .t1 p{text-align:center;color:var(--CT3)}
+:where(.gj-c29) .tm{padding-top:var(--SP4);padding-bottom:var(--SP7)}:where(.gj-c29) .tm p{text-align:justify;color:var(--CT3)}
+:where(.gj-c29) .scroll{position:relative;height:586px}
+:where(.gj-c29) .scroll .seg,:where(.gj-c29) .scroll .long{position:absolute;left:48px;right:48px;top:24px;height:522px;overflow-y:auto;scrollbar-width:none}  /* 内容区 522(上 24 下 40),区内滚动 */
+:where(.gj-c29) .scroll .seg::-webkit-scrollbar,:where(.gj-c29) .scroll .long::-webkit-scrollbar{display:none}
+:where(.gj-c29) .scroll .long{display:flex;flex-direction:column;gap:var(--SP5)}
+:where(.gj-c29) .seg{display:flex;flex-direction:column;gap:var(--SP5)}
+:where(.gj-c29) .seg .sec{display:flex;flex-direction:column;gap:var(--SP2)}
+:where(.gj-c29) .seg .h{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);font-weight:500;color:var(--CT1);text-align:justify}
+:where(.gj-c29) .seg .b,:where(.gj-c29) .long .b{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);color:var(--CT3);text-align:justify}
+:where(.gj-c29) .fade{position:absolute;left:0;right:0;top:506px;height:40px;background:linear-gradient(180deg,transparent,var(--CB1));pointer-events:none;transition:opacity .2s}
+:where(.gj-c29) .bar{position:absolute;left:578px;top:24px;width:6px;height:64px;border-radius:var(--RD9);background:var(--CT1);opacity:.15}
+:where(.gj-c29) .db{flex:none;border-top:1px solid var(--CL2)}
+:where(.gj-c29) .db.two,:where(.gj-c29) .db.one{height:100px;display:flex;align-items:center}
+:where(.gj-c29) .db span{flex:1;text-align:center;font-size:var(--S3-CN);line-height:52px}
+:where(.gj-c29) .db i{width:1px;height:100px;background:var(--CL2)}
+:where(.gj-c29) .db .sec{color:var(--CT3)}:where(.gj-c29) .db .pri{color:var(--CN1);font-weight:500}:where(.gj-c29) .db .pri.dis{color:var(--CN1);opacity:var(--OP6)}
+:where(.gj-c29) .db.vert{border-top:0;height:292px;padding:var(--SP4) 48px var(--SP9);display:flex;flex-direction:column;gap:var(--SP7)}
+:where(.gj-c29) .xl{height:92px;border-radius:var(--RD9);font-size:var(--S3-CN)!important;line-height:52px!important;font-weight:500;display:flex!important;align-items:center;justify-content:center;flex:none!important}
+:where(.gj-c29) .xl.fill{background:var(--CN1);color:var(--CT6)}:where(.gj-c29) .xl.line{border:1px solid var(--CN1);color:var(--CN1)}
+:where(.gj-c29) .demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}:where(.gj-c29) .demo b{color:var(--CT1);font-weight:500}
+:where(.gj-c29) [class]{font-variant-numeric:tabular-nums}
+:where(.gj-c29) .vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}:where(.gj-c29) .vt th,:where(.gj-c29) .vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP3);text-align:left;vertical-align:top}:where(.gj-c29) .vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}:where(.gj-c29) .vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}:where(.gj-c29) .vtw{padding:0 var(--SP6) var(--SP3)}
+</style></head><body class="gj-c29">
 <div class="demo"><b>弹窗</b> · 插槽框架:标题区 + 内容插槽 + 按钮区;第 2 节常用样式仅作输出参考。</div>
-<h2>1 · 框架(基础弹窗):标题区 + 内容插槽 + 按钮区</h2><div class="stage"><div class="mask"><div class="dlg fw"><div class="zone z1"><span class="tag">① 标题区 · 94 · 可隐藏 · 可带关闭</span><div class="dt"><p>标题</p><span class="close"><svg viewBox="0 0 36 36"><path d="M9 9 27 27M27 9 9 27" stroke-width="3" stroke-linecap="round"/></svg></span></div></div><div class="zone z2"><span class="tag">② 内容插槽 · 放内容组件或自定义内容 · 弹窗总高 ≤ 780</span><div class="slot">内容插槽</div></div><div class="zone z3"><span class="tag">③ 按钮区 · 横向双按钮 / 单按钮 / 竖向双按钮</span><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div></div></div></div><p class="cap">宽 600,圆角 20,高度由插槽内容决定,最高 780;超出时内容区滚动或换交互形式。三块按需组合,插槽内容可随需求替换。</p></div><div class="stage"><div class="mask col"><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div><div class="db one"><span class="pri">主按钮</span></div><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri dis">主按钮</span></div><div class="db vert"><span class="xl fill">主按钮</span><span class="xl line">次按钮</span></div></div><p class="cap">按钮区三种:横向双按钮(含主按钮禁用)/ 单按钮 / 竖向双按钮(C01 XL 主色 + 线框)</p></div><h2>2 · 常用样式(输出参考,都是框架 + 某个内容组件)</h2><div class="vtw"><table class="vt"><tr><th>常用样式</th><th>内容区写法(在下例上改)</th></tr><tr><td>无标题 · 单行</td><td>去标题区;文字上下 76、居中</td></tr><tr><td>无标题 · 多行</td><td>去标题区;上下 52、居中</td></tr><tr><td>有标题 · 单行</td><td>上 16 下 32、居中</td></tr><tr><td>有标题 · 多行</td><td>上 16 下 32、两端对齐(下例)</td></tr><tr><td>有标题 · 分段长文 / 常规长文</td><td>内容区最高 586,上 24 下 36,可滚动;分段长文每段小标题 + 正文</td></tr><tr><td>标题带关闭 · 竖向双按钮 / 主按钮禁用</td><td>标题区与按钮区见第 1 节框架</td></tr></table></div><div class="stage"><div class="mask"><div class="dlg"><div class="dt"><p>标题名称</p></div><div class="c tm"><p>内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案。</p></div><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div></div></div><p class="cap">有标题 · 多行(上 16 下 32,两端对齐)</p></div>
+<h2>1 · 框架(基础弹窗):标题区 + 内容插槽 + 按钮区</h2><div class="stage"><div class="mask"><div class="dlg fw"><div class="zone z1"><span class="tag">① 标题区 · 94 · 可隐藏 · 可带关闭</span><div class="dt"><p>标题</p><span class="close"><svg viewBox="0 0 36 36"><path d="M9 9 27 27M27 9 9 27" stroke-width="3" stroke-linecap="round"/></svg></span></div></div><div class="zone z2"><span class="tag">② 内容插槽 · 放内容组件或自定义内容 · 弹窗总高 ≤ 780</span><div class="slot">内容插槽</div></div><div class="zone z3"><span class="tag">③ 按钮区 · 横向双按钮 / 单按钮 / 竖向双按钮</span><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div></div></div></div><p class="cap">宽 600,圆角 20,高度由插槽内容决定,最高 780;超出时内容区滚动或换交互形式。三块按需组合,插槽内容可随需求替换。</p></div><div class="stage"><div class="mask col"><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div><div class="db one"><span class="pri">主按钮</span></div><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri dis">主按钮</span></div><div class="db vert"><span class="xl fill">主按钮</span><span class="xl line">次按钮</span></div></div><p class="cap">按钮区三种:横向双按钮(含主按钮禁用)/ 单按钮 / 竖向双按钮(C01 XL 主色 + 线框)</p></div><h2>2 · 常用样式(输出参考,都是框架 + 某个内容组件)</h2><div class="vtw"><table class="vt"><tr><th>常用样式</th><th>内容区写法(在下例上改)</th></tr><tr><td>无标题 · 单行</td><td>去标题区;文字上下 76、居中</td></tr><tr><td>无标题 · 多行</td><td>去标题区;上下 52、居中</td></tr><tr><td>有标题 · 单行</td><td>上 16 下 32、居中</td></tr><tr><td>有标题 · 多行</td><td>上 16 下 32、两端对齐(下例)</td></tr><tr><td>有标题 · 分段长文 / 常规长文</td><td>内容区固定 522(上 24 下 40,合 586),区内滚动,底部 40 渐隐、右侧滑动条跟随;分段长文每段小标题 + 正文(下例为常规长文)</td></tr><tr><td>标题带关闭 · 竖向双按钮 / 主按钮禁用</td><td>标题区与按钮区见第 1 节框架</td></tr></table></div><div class="stage"><div class="mask"><div class="dlg"><div class="dt"><p>标题名称</p></div><div class="c tm"><p>内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案内容文案。</p></div><div class="db two"><span class="sec">次按钮</span><i></i><span class="pri">主按钮</span></div></div></div><p class="cap">有标题 · 多行(上 16 下 32,两端对齐)</p></div><div class="stage"><div class="mask"><div class="dlg"><div class="dt"><p>标题名称</p></div><div class="scroll"><div class="long" id="lg"><p class="b">长文示意:这里放需要用户完整阅读的说明文字,内容超出内容区时在区内滚动,标题与按钮区固定不动。长文示意:这里放需要用户完整阅读的说明文字,内容超出内容区时在区内滚动,标题与按钮区固定不动。</p><p class="b">第二段长文示意:滚动到底时渐隐隐去(最后一行不被盖住),右侧滑动条随滚动位置移动,用来提示还有多少没读完。第二段长文示意:滚动到底时渐隐隐去(最后一行不被盖住),右侧滑动条随滚动位置移动,用来提示还有多少没读完。</p><p class="b">第三段长文示意:文案放得下就不要用这个样式,改用随文案撑高的弹窗。第三段长文示意:文案放得下就不要用这个样式,改用随文案撑高的弹窗。第三段长文示意:文案放得下就不要用这个样式,改用随文案撑高的弹窗。</p></div><span class="fade"></span><span class="bar" id="lgbar"></span></div><div class="db one"><span class="pri">主按钮</span></div></div></div><p class="cap">有标题 · 常规长文:弹窗定高 780,内容区 522 内可滚动(可试着滚动),底部 40 渐隐(滚到底时隐去),右侧滑动条 6 × 64 跟随</p></div>
+<script>(function(){var l=document.getElementById("lg"),b=document.getElementById("lgbar");if(!l||!b)return;function u(){var m=l.scrollHeight-l.clientHeight;b.style.top=(24+(m>0?l.scrollTop/m:0)*(522-64))+"px";}l.addEventListener("scroll",u);u();})();
+/* v5.25.0:滚到底时隐去底部 40 渐隐,最后一行不被盖住(所有可滚动内容区通用) */
+document.querySelectorAll(".scroll .seg,.scroll .long").forEach(function(c){var f=c.parentElement.querySelector(":scope > .fade");if(!f)return;function g(){f.style.opacity=(c.scrollTop>=c.scrollHeight-c.clientHeight-1)?"0":"1";}c.addEventListener("scroll",g);g();});</script>
 </body></html>

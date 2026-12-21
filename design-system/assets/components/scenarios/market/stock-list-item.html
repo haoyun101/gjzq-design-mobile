@@ -1,76 +1,78 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>C20 自选列表 · 股类常规数据(曾用名 行情/自选个股列表项)</title>
+<!-- v5.25.0 按 components.md 二十 §8 现行规格重写(原文件是 v5.22 之前的旧规格:高 100、代码 24、名称槽 200、行间线、蓝「持」)。
+     本文件只演示「一行」怎么写;整页自选看 watchlist.html,规格真源是 components.md 二十 §8 与 list.html 的 .wl。 -->
 <style>
-:root{
-  /* SP/RD · 750px */
-  --SP0:0px; --SP1:4px; --SP2:8px; --SP3:12px; --SP4:16px; --SP5:20px; --SP6:24px; --SP7:32px; --SP8:40px; --SP9:60px; --SP10:80px; --RD0:0px; --RD1:4px; --RD2:8px; --RD3:12px; --RD4:16px; --RD5:20px; --RD6:24px; --RD7:32px; --RD8:40px; --RD9:999px; --RD10:6px;
-
-
-  --cb1:var(--H1);--cb4:var(--R1);--cb13:rgba(249,56,56,.08);--cb14:rgba(43,115,255,.08);--cb27:rgba(5,176,99,.08);
-  --ct1:var(--H9);--ct4:var(--H7);--cs1:var(--R6);--cs2:var(--G6);--cs3:var(--H8);
-  --cp0:var(--R6);--cf3:var(--B6);--cl3:var(--R6);--cl5:var(--B6);
-  --pf:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --num:"GJTypeDisplay","PingFang SC",system-ui,sans-serif;
-}
-/* C20 自选列表 · 股类常规数据(曾用名 行情/自选个股列表项)· 高100 · 宽750 · 默认白底;名称区最长 200 · 数据列 148 + 间距 20 */
-.stk-row{position:relative;height:100px;width:750px;background:var(--cb1);overflow:hidden;font-family:var(--pf)}
-/* tick flash:价格刷新时按方向闪一下再消退;给行加 .flash-up / .flash-down 触发 */
-.stk-row.flash-up::before,.stk-row.flash-down::before{content:"";position:absolute;inset:0;pointer-events:none;animation:tick .9s ease-out}
-.stk-row.flash-up::before{background:linear-gradient(90deg,var(--CB26),var(--cb13))}
-.stk-row.flash-down::before{background:linear-gradient(90deg,var(--CB26),var(--cb27))}
-@keyframes tick{0%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.stk-row.flash-up::before,.stk-row.flash-down::before{animation:none;opacity:0}}
-.stk-left{position:absolute;left:var(--SP6);top:50%;transform:translateY(-50%);max-width:200px}
-.stk-nm{font-weight:400;font-size:32px;line-height:48px;color:var(--ct1);white-space:nowrap}
-.stk-meta{display:flex;gap:var(--SP1);align-items:center;margin-top:var(--SP0)}
-.stk-code{font-family:var(--num);font-weight:500;font-size:24px;line-height:36px;color:var(--ct4);letter-spacing:.5px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.gtag{height:32px;display:inline-flex;align-items:center;justify-content:center;padding:var(--SP0) 6px;border:1px solid;border-radius:var(--RD10);font-size:20px;line-height:30px;background:transparent;white-space:nowrap}
-.gtag.red{border-color:var(--cl3);color:var(--cp0)}
-.gtag.red.fill{background:var(--cb4)}
-.gtag.blue{border-color:var(--cl5);color:var(--cf3);background:var(--cb14)}
-.stk-nums{position:absolute;right:var(--SP6);top:50%;transform:translateY(-50%);display:flex;gap:var(--SP5);height:52px;align-items:center}
-.stk-col{width:148px;text-align:right;font-family:var(--num);font-weight:500;font-size:36px;line-height:52px;letter-spacing:.5px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.up{color:var(--cs1)}.down{color:var(--cs2)}.flat{color:var(--cs3)}
-body{margin:var(--SP0);background:var(--CB2)}
-.demo{width:750px;margin:var(--SP5) auto;background:var(--CB1);border-radius:var(--RD3);overflow:hidden;box-shadow:0 4px 16px rgba(20,24,40,.06)}
-.demo .stk-row+.stk-row{border-top:1px solid var(--CL2)}
-</style><style>
-/* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
-:root{--B6:#2B73FF;--CB1:#FFFFFF;--G6:#05B063;--H1:#FFFFFF;--H7:#87878D;--H8:#55555E;--H9:#0F0F1B;--R1:#FFF2F0;--R6:#F93838;}
+/* 本文件引用到的 token(值同 assets/design-tokens.css 白肤) */
+:root{--CB1:#FFFFFF;--CB2:#F2F4F8;--CB26:rgba(255,255,255,0);--CT1:#0F0F1B;--CT4:#87878D;--CS1:#F93838;--CS2:#05B063;--CS3:#55555E;--CL3:#F93838;--CL4:#FF8533;--CP0:#F93838;--CF2:#FF7015;--SP0:0px;--SP1:4px;--SP2:8px;--SP3:12px;--SP4:16px;--SP5:20px;--SP6:24px;--SP7:32px;--SP8:40px;--SP9:60px;--SP10:80px;--RD0:0px;--RD1:4px;--RD2:8px;--RD3:12px;--RD4:16px;--RD5:20px;--RD6:24px;--RD7:32px;--RD8:40px;--RD9:999px;--RD10:6px;--S4-CN:32px;--S4-CN-lh:48px;--S7-CN:24px;--S7-CN-lh-c:28.8px;--S6-NUM:26px;--S6-NUM-lh:39px;--S3-NUM:36px;--S3-NUM-lh:54px;--font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;--font-num:"GJTypeDisplay", var(--font-sans)}
+</style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CB1:#161824;--CB2:#0F0F1B;--CB26:rgba(22,24,36,0);--CT1:#DDDDDD;--CS3:#87878D}
 </style>
 <style>
-/* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
-:root{--CB26:rgba(255,255,255,0);}
+@font-face{font-family:"GJTypeDisplay";font-weight:500;src:url(data:font/ttf;base64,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) format("truetype")}
 </style>
 <style>
-/* 本文件引用到的 token(值同 assets/design-tokens.css 浅色) */
-:root{--CB2:#F2F4F8;--CL2:#EEEEEE;}
+/* C20 自选列表 · 股类常规数据 · 高 103 · 宽 750 · 左右 SP6 · 名称区 206 · 数据列 148 × 3、间距 SP5 · 行与行之间不画分割线 */
+:where(.gj-s-stock-list-item) .stk-row{position:relative;display:flex;align-items:center;height:103px;width:750px;padding:var(--SP2) var(--SP6);box-sizing:border-box;background:var(--CB1);overflow:hidden;font-family:var(--font-sans)}
+:where(.gj-s-stock-list-item) .stk-row.two{height:103px}
+/* 涨跌背景:只在价格实时变动时按方向闪一下再消退(自左向右 0 → 8%);给行加 .flash-up / .flash-down 触发 */
+:where(.gj-s-stock-list-item) .stk-row.flash-up::before,:where(.gj-s-stock-list-item) .stk-row.flash-down::before{content:"";position:absolute;inset:0;pointer-events:none;animation:gj-sli-tick .9s ease-out forwards}
+:where(.gj-s-stock-list-item) .stk-row.flash-up::before{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--CS1) 8%,transparent))}
+:where(.gj-s-stock-list-item) .stk-row.flash-down::before{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--CS2) 8%,transparent))}
+@keyframes gj-sli-tick{0%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){:where(.gj-s-stock-list-item) .stk-row.flash-up::before,:where(.gj-s-stock-list-item) .stk-row.flash-down::before{animation:none;opacity:0}}
+:where(.gj-s-stock-list-item) .stk-left{position:relative;flex:none;width:206px;display:flex;flex-direction:column}
+:where(.gj-s-stock-list-item) .stk-row.two .stk-left{gap:0}
+:where(.gj-s-stock-list-item) .stk-nm{font-weight:400;font-size:var(--S4-CN);line-height:var(--S4-CN-lh);color:var(--CT1);white-space:nowrap}
+:where(.gj-s-stock-list-item) .stk-row.two .stk-nm{font-size:var(--S7-CN);line-height:24px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:where(.gj-s-stock-list-item) .stk-meta{display:flex;gap:var(--SP1);align-items:center;height:39px}
+:where(.gj-s-stock-list-item) .stk-code{font:500 var(--S6-NUM)/var(--S6-NUM-lh) var(--font-num);color:var(--CT4);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+:where(.gj-s-stock-list-item) .gtag{height:32px;display:inline-flex;align-items:center;padding:var(--SP0) 6px;border:1px solid;border-radius:var(--RD10);font-size:20px;line-height:30px;white-space:nowrap}
+:where(.gj-s-stock-list-item) .gtag.red{border-color:var(--CL3);color:var(--CP0)}
+:where(.gj-s-stock-list-item) .gtag.org{border-color:var(--CL4);color:var(--CF2)}
+:where(.gj-s-stock-list-item) .stk-nums{position:relative;margin-left:auto;display:flex;gap:var(--SP5);align-items:center}
+:where(.gj-s-stock-list-item) .stk-col{width:148px;text-align:right;white-space:nowrap;font:500 var(--S3-NUM)/var(--S3-NUM-lh) var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+:where(.gj-s-stock-list-item) .up{color:var(--CS1)}:where(.gj-s-stock-list-item) .down{color:var(--CS2)}:where(.gj-s-stock-list-item) .flat{color:var(--CS3)}
+body:where(.gj-s-stock-list-item){margin:var(--SP0);background:var(--CB2)}
+</style>
+<style data-demo>
+:where(.gj-s-stock-list-item) .demo{width:750px;margin:var(--SP5) auto;background:var(--CB1)}
 </style>
 </head>
-<body>
+<body class="gj-s-stock-list-item">
 <div class="demo">
   <div class="stk-row flash-up">
-    <div class="stk-left"><div class="stk-nm">中京电子</div>
-      <div class="stk-meta"><span class="stk-code">002679</span><span class="gtag red">科</span><span class="gtag red fill">好股</span></div></div>
+    <div class="stk-left"><div class="stk-nm">标的名称</div>
+      <div class="stk-meta"><span class="stk-code">600000</span><span class="gtag red">科</span><span class="gtag org">持</span></div></div>
     <div class="stk-nums"><div class="stk-col up">7.94</div><div class="stk-col up">+1.61%</div><div class="stk-col up">+0.03</div></div>
   </div>
   <div class="stk-row">
-    <div class="stk-left"><div class="stk-nm">天齐锂业</div>
-      <div class="stk-meta"><span class="stk-code">002679</span><span class="gtag red">融</span><span class="gtag blue">持</span></div></div>
-    <div class="stk-nums"><div class="stk-col flat">7.94</div><div class="stk-col flat">0.00%</div><div class="stk-col flat">0.00</div></div>
+    <div class="stk-left"><div class="stk-nm">标的名称</div>
+      <div class="stk-meta"><span class="stk-code">600001</span><span class="gtag red">融</span></div></div>
+    <div class="stk-nums"><div class="stk-col flat">36.20</div><div class="stk-col flat">0.00%</div><div class="stk-col flat">0.00</div></div>
   </div>
   <div class="stk-row flash-down">
-    <div class="stk-left"><div class="stk-nm">中京电子信息技术</div>
-      <div class="stk-meta"><span class="stk-code">002679</span><span class="gtag red">科</span></div></div>
-    <div class="stk-nums"><div class="stk-col down">7.94</div><div class="stk-col down">-1.61%</div><div class="stk-col down">-0.03</div></div>
+    <div class="stk-left"><div class="stk-nm">极长的标的名称用于演示换两行</div>
+      <div class="stk-meta"><span class="stk-code">600002</span></div></div>
+    <div class="stk-nums"><div class="stk-col down">33.12</div><div class="stk-col down">-0.21%</div><div class="stk-col down">-0.07</div></div>
   </div>
 </div>
 <script>
-/* 名称超出 200:逐级缩小字号直至完整显示(不截断) */
-document.querySelectorAll('.stk-nm').forEach(n=>{let f=32;while(n.scrollWidth>200&&f>20){f-=1;n.style.fontSize=f+'px'}});
-/* 演示 tick flash:每 2.4s 重新触发一次闪烁 */
-setInterval(()=>{document.querySelectorAll('.stk-row.flash-up,.stk-row.flash-down').forEach(r=>{
-  const c=[...r.classList].find(x=>x.startsWith('flash-'));r.classList.remove(c);void r.offsetWidth;r.classList.add(c);});},2400);
+/* 名称超长(components.md 二十 §8):32 号放不下 → 逐级缩到 24;24 号仍放不下 → 整行加 .two 换两行(24 / 100%,最多两行「…」,整行仍 103)。只处理本文件的行 */
+document.querySelectorAll('.gj-s-stock-list-item .stk-nm, body.gj-s-stock-list-item .stk-nm').forEach(n=>{let f=32;
+  while(n.scrollWidth>206&&f>24){f-=2;n.style.fontSize=f+'px'}
+  if(n.scrollWidth>206){n.style.fontSize='';n.closest('.stk-row').classList.add('two')}});
+/* 数值超长(components.md 二十 §8,v5.29.0 三处同一函数):文字宽超过列宽 148 → 按数字字号表逐档缩 32 → 28 → 26 → 24,行高不变(整行 103);
+   24 仍放不下由数据方换单位或减小数位。数字字体加载完、数值变了都再量一次,免得按回退字体误判 */
+function gjFitNum(els){const tw=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};
+  els.forEach(([el,box])=>{el.style.fontSize='';const steps=[32,28,26,24];let i=0;
+    while(tw(el)>box.clientWidth+0.5&&i<steps.length){el.style.fontSize=steps[i++]+'px'}});}
+const gjFitSli=()=>gjFitNum([...document.querySelectorAll('.gj-s-stock-list-item .stk-col, body.gj-s-stock-list-item .stk-col')].map(c=>[c,c]));
+gjFitSli();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gjFitSli);
+/* 数值变了(行情推送、改价、排序)再量一次:只看文字与节点变化,缩字改的是 style,不会自己触发自己(v5.30.0) */
+if(window.MutationObserver){let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;gjFitSli()})}).observe(document.body,{childList:true,characterData:true,subtree:true})}
 </script>
 </body></html>

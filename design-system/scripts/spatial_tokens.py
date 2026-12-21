@@ -23,6 +23,7 @@ NUMBER = re.compile(r'(?<![\w.#-])(-?\d+(?:\.\d+)?)(px)?(?![\w.%])')
 GEOMETRY = re.compile(r'(?<![\w-])(?:height|width|min-height|--[\w-]*-(?:h|height|w|width|size))\s*:\s*(\d+(?:\.\d+)?)px')
 
 def family(prop):
+    if not prop.startswith('--'): prop = prop.lower()   # CSS 属性名不区分大小写(PADDING 也要查)
     if prop.startswith('--'):
         if re.search(r'radius|^--r-',prop): return RD
         if re.search(r'gap|pad|space|^--s-',prop): return SP

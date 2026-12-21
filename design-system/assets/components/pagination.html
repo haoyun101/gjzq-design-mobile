@@ -13,52 +13,62 @@
 
     --CP0:var(--R6); --CI4:var(--H6); --CI5:var(--H1); --CI1:var(--H9);
     --CT1:var(--H9); --CT3:var(--H8); --CT4:var(--H7);
-    --bg:#F6F7F9; --line:#E6E8EC;
+    --bg:#F6F7F9; --line:#EEEEEE;
     --grad:linear-gradient(135deg,#FF7067 0%,#F93838 100%);
   }
-  *{box-sizing:border-box}
-  body{margin:var(--SP0);background:var(--bg);color:var(--CT1);
+  :where(.gj-c10), :where(.gj-c10) *{box-sizing:border-box}
+  body:where(.gj-c10){margin:var(--SP0);background:var(--bg);color:var(--CT1);
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     -webkit-font-smoothing:antialiased;padding:var(--SP7) var(--SP5) var(--SP9)}
-  .wrap{max-width:760px;margin:var(--SP0) auto}
-  .top{font-size:13px;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP1)}
-  h1{font-size:var(--S8-CN);font-weight:600;margin:var(--SP0) var(--SP0) 0}
-  .sub{font-size:13px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP6)}
-  .card{background:var(--CB1);border:1px solid var(--line);border-radius:var(--RD3);padding:var(--SP5) var(--SP5) var(--SP5);margin:var(--SP0) var(--SP0) var(--SP5)}
-  .h{font-size:14px;font-weight:600;margin:var(--SP0) var(--SP0) var(--SP1)}
-  .hsub{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP4)}
-  .stage{display:flex;align-items:center;justify-content:center;border-radius:var(--RD3);padding:var(--SP6) var(--SP4);margin:var(--SP0) var(--SP0) var(--SP3)}
-  .stage-white{background:var(--CB1);border:1px dashed var(--line)}
-  .stage-color{background:var(--grad)}
-  .cap{font-size:12px;color:var(--CT3);line-height:1.85;margin:var(--SP2) var(--SP0) var(--SP0)}
-  .cap b{color:var(--CT1);font-weight:600}
-  .tok{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:var(--CB2);color:var(--CT3);padding:0 var(--SP1);border-radius:var(--RD1)}
-  .modes{font-size:12px;color:var(--CT3);line-height:1.85;margin:var(--SP2) var(--SP0) var(--SP0);padding:var(--SP3) var(--SP3);background:#F8F9FB;border:1px solid var(--line);border-radius:var(--RD2)}
-  .modes b{color:var(--CT1)}
-  .pill{display:inline-block;font-size:11px;color:var(--CT6);background:var(--CP0);border-radius:var(--RD9);padding:0 var(--SP2);margin-left:var(--SP1);vertical-align:middle}
-  button{font:inherit;font-size:13px;color:var(--CT3);background:var(--CB1);border:1px solid var(--line);border-radius:var(--RD2);padding:var(--SP2) var(--SP3);cursor:pointer;margin-top:var(--SP3)}
-  button:hover{background:var(--CB2)}
+  :where(.gj-c10) .wrap{max-width:760px;margin:var(--SP0) auto}
+  :where(.gj-c10) .top{font-size:13px;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP1)}
+  
+  :where(.gj-c10) .sub{font-size:13px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP6)}
+  :where(.gj-c10) .card{background:var(--CB1);border:1px solid var(--line);border-radius:var(--RD3);padding:var(--SP5) var(--SP5) var(--SP5);margin:var(--SP0) var(--SP0) var(--SP5)}
+  
+  :where(.gj-c10) .hsub{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP4)}
+  :where(.gj-c10) .stage{display:flex;align-items:center;justify-content:center;border-radius:var(--RD3);padding:var(--SP6) var(--SP4);margin:var(--SP0) var(--SP0) var(--SP3)}
+  :where(.gj-c10) .stage-white{background:var(--CB1);border:1px dashed var(--line)}
+  :where(.gj-c10) .stage-color{background:var(--grad)}
+  :where(.gj-c10) .cap{font-size:12px;color:var(--CT3);line-height:1.85;margin:var(--SP2) var(--SP0) var(--SP0)}
+  
+  :where(.gj-c10) .tok{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:var(--CB2);color:var(--CT3);padding:0 var(--SP1);border-radius:var(--RD1)}
+  :where(.gj-c10) .modes{font-size:12px;color:var(--CT3);line-height:1.85;margin:var(--SP2) var(--SP0) var(--SP0);padding:var(--SP3) var(--SP3);background:#F8F9FB;border:1px solid var(--line);border-radius:var(--RD2)}
+  :where(.gj-c10) .modes b{color:var(--CT1)}
+  :where(.gj-c10) .pill{display:inline-block;font-size:11px;color:var(--CT6);background:var(--CP0);border-radius:var(--RD9);padding:0 var(--SP2);margin-left:var(--SP1);vertical-align:middle}
+  :where(.gj-c10) button{font:inherit;font-size:13px;color:var(--CT3);background:var(--CB1);border:1px solid var(--line);border-radius:var(--RD2);padding:var(--SP2) var(--SP3);cursor:pointer;margin-top:var(--SP3)}
+  :where(.gj-c10) button:hover{background:var(--CB2)}
 
   /* 整页分页符 */
-  .dots{display:flex;align-items:center;gap:6px}
-  .dot{height:6px;width:6px;border-radius:var(--RD9);transition:width .42s cubic-bezier(.4,0,.2,1),background-color .42s ease}
-  .dots-regular .dot{background:rgba(204,204,204,.5)}
-  .dots-regular .dot.on{width:16px;background:var(--CP0)}
-  .dots-inverse .dot{background:rgba(15,15,27,.2)}
-  .dots-inverse .dot.on{width:16px;background:var(--CI5)}
+  :where(.gj-c10) .dots{display:flex;align-items:center;gap:6px}
+  :where(.gj-c10) .dot{height:6px;width:6px;border-radius:var(--RD9);transition:width .42s cubic-bezier(.4,0,.2,1),background-color .42s ease}
+  :where(.gj-c10) .dots-regular .dot{background:color-mix(in srgb,var(--CI4) 50%,transparent)}
+  :where(.gj-c10) .dots-regular .dot.on{width:16px;background:var(--CP0)}
+  :where(.gj-c10) .dots-inverse .dot{background:rgba(15,15,27,.2)}
+  :where(.gj-c10) .dots-inverse .dot.on{width:16px;background:var(--CI5)}
 
   /* 滑动分页符 */
-  .track{height:6px;width:60px;border-radius:var(--RD9);background:rgba(204,204,204,.5);position:relative;overflow:hidden}
-  .bar{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:var(--RD9);background:var(--CP0)}
-  @media (prefers-reduced-motion: no-preference){ .bar.play{animation:slide 2.6s cubic-bezier(.34,1.3,.64,1) infinite alternate} }
+  :where(.gj-c10) .track{height:6px;width:60px;border-radius:var(--RD9);background:color-mix(in srgb,var(--CI4) 50%,transparent);position:relative;overflow:hidden}
+  :where(.gj-c10) .bar{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:var(--RD9);background:var(--CP0)}
+  @media (prefers-reduced-motion: no-preference){ :where(.gj-c10) .bar.play{animation:slide 2.6s cubic-bezier(.34,1.3,.64,1) infinite alternate} }
   @keyframes slide{ from{left:0} to{left:60%} }
 </style>
 <style>
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--CB1:#FFFFFF;--CB2:#F2F4F8;--CT3:#55555E;--CT6:#FFFFFF;--H1:#FFFFFF;--H6:#CCCCCC;--H7:#87878D;--H8:#55555E;--H9:#0F0F1B;--R6:#F93838;}
 </style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CI4:#55555E;--CI1:#DDDDDD;--CT1:#DDDDDD;--CT3:#87878D;--CB1:#161824;--CB2:#0F0F1B;}
+</style>
+<style data-demo>
+/* 只为演示(标注、小标题、开关条),不是组件规格;从参考实现摘样式时不要摘这一块 */
+:where(.gj-c10) h1{font-size:var(--S8-CN);font-weight:600;margin:var(--SP0) var(--SP0) 0}
+:where(.gj-c10) .h{font-size:14px;font-weight:600;margin:var(--SP0) var(--SP0) var(--SP1)}
+:where(.gj-c10) .cap b{color:var(--CT1);font-weight:600}
+</style>
 </head>
-<body>
+<body class="gj-c10">
 <div class="wrap">
   <p class="top">国金证券客户端设计系统 · 组件参考实现</p>
   <h1>分页符 / Pagination</h1>
@@ -98,7 +108,7 @@
     <div class="stage stage-white"><div class="track"><div class="bar play" id="bar"></div></div></div>
     <p class="cap">
       <b>滑动槽固定 60×6</b> r999 · 槽 <span class="tok">CI4 @50%</span> · 条 <span class="tok">CP0</span> ·
-      条长 = 前屏显示长度 / 内容总长度 · <b>到头/到底有回弹</b>(demo 用回弹缓动演示)<br>
+      条长 = 槽宽 60 × 可视宽 ÷ 内容总宽(示例 40% → 24,仅作演示) · <b>到头/到底有回弹</b>(demo 用回弹缓动演示)<br>
       位置:卡片外 距上 16 / 距下 24;卡片内(banner)距下 8。组件特例:C12 图标宫格按页滑时距宫格 12。
     </p>
     <button onclick="document.getElementById('bar').classList.toggle('play')">暂停 / 播放</button>

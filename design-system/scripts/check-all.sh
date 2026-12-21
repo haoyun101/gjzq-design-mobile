@@ -16,29 +16,49 @@ python3 "$SKILL_DIR/scripts/validate.py" "$SKILL_DIR" || fail=1
 echo ""
 echo "[2/2] 页面合规校验 (check-page.py)"
 targets=()
+missing=()
 if [ "$#" -gt 0 ]; then
   for a in "$@"; do
     if [ -d "$a" ]; then
       while IFS= read -r f; do targets+=("$f"); done \
-        < <(find "$a" -name '*.html' -not -path '*/node_modules/*' -not -path "*/$SKILL_BASE/*")
+        < <(find "$a" \( -iname '*.html' -o -iname '*.htm' \) -not -path '*/node_modules/*' -not -path "*/$SKILL_BASE/*")
     elif [ -f "$a" ]; then
       targets+=("$a")
+    else
+      missing+=("$a")
     fi
   done
 else
   while IFS= read -r f; do targets+=("$f"); done \
-    < <(find . -name '*.html' -not -path '*/node_modules/*' -not -path "*/$SKILL_BASE/*")
+    < <(find . \( -iname '*.html' -o -iname '*.htm' \) -not -path '*/node_modules/*' -not -path "*/$SKILL_BASE/*")
 fi
 
+if [ "${#missing[@]}" -gt 0 ]; then
+  for m in "${missing[@]}"; do echo "  ✗ 指定的目标不存在:$m(路径写错?)"; done
+  fail=1
+fi
+page_ran=0
 if [ "${#targets[@]}" -eq 0 ]; then
-  echo "  (无 .html 页面可校验,跳过)"
+  if [ "$#" -gt 0 ]; then
+    echo "  ✗ 指定的目标里没有 .html 页面,页面检查未执行"; fail=1
+  else
+    echo "  (当前目录下没有待检页面,页面检查未执行)"
+  fi
 else
-  python3 "$SKILL_DIR/scripts/check-page.py" "${targets[@]}" || fail=1
+  python3 "$SKILL_DIR/scripts/check-page.py" "${targets[@]}"
+  rc=$?
+  page_ran=1
+  if [ "$rc" -eq 2 ]; then echo "  ✗ check-page.py 执行失败(检查器问题,不是页面违规)"; fail=1
+  elif [ "$rc" -ne 0 ]; then fail=1; fi
 fi
 
 echo ""
 if [ "$fail" -ne 0 ]; then
-  echo "✗ 合规校验未通过(有 P0 或 skill 自检失败)——已阻断。修完再试。"
+  echo "✗ 未通过(有 P0、指定目标不存在、检查器失败,或 skill 自检失败)——已阻断。修完再试。"
   exit 1
 fi
-echo "✓ 合规校验通过。"
+if [ "$page_ran" -eq 1 ]; then
+  echo "✓ skill 自检通过,页面检查未检出 P0(P1 仍需逐条复核)。"
+else
+  echo "✓ skill 自检通过。页面检查未执行(没有待检页面)。"
+fi

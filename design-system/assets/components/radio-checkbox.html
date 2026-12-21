@@ -9,31 +9,41 @@
 :root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S4-CN:32px; --S4-CN-lh:48px; --S7-CN:24px; --S7-CN-lh:36px; --S8-CN:20px; --S8-CN-lh:30px; }
 :root{--SP0:0px;--SP1:4px;--SP2:8px;--SP3:12px;--SP4:16px;--SP5:20px;--SP6:24px;--SP7:32px;--SP8:40px;--SP9:60px;--SP10:80px;--RD0:0px;--RD1:4px;--RD2:8px;--RD3:12px;--RD4:16px;--RD5:20px;--RD6:24px;--RD7:32px;--RD8:40px;--RD9:999px;--RD10:6px;
 --CT1:#0F0F1B;--CT4:#87878D;--CT6:#FFFFFF;--CB1:#FFFFFF;--CB2:#F2F4F8;--CB3:#F2F4F8;--CL2:#EEEEEE;--CL3:#F93838;--CP0:#F93838;--CF1:#F93838;--CF3:#2B73FF;--CI5:#FFFFFF;--CN11:rgba(249,56,56,0.3);
---font-sans:-apple-system,"PingFang SC",system-ui,"Noto Sans SC",sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
-.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
-.blk{background:var(--CB1);padding:var(--SP6);display:grid;grid-template-columns:72px repeat(4,max-content);gap:var(--SP5) var(--SP8);align-items:center}
-.blk .h{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4)}
+--font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif}
+:where(.gj-c08), :where(.gj-c08) *{box-sizing:border-box;margin:0;padding:0}
+body:where(.gj-c08){width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
+:where(.gj-c08) .demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}:where(.gj-c08) .demo b{color:var(--CT1);font-weight:500}
+:where(.gj-c08) .blk{background:var(--CB1);padding:var(--SP6);display:grid;grid-template-columns:72px repeat(4,max-content);gap:var(--SP5) var(--SP8);align-items:center}
+:where(.gj-c08) .blk .h{font-size:var(--S8-CN);line-height:var(--S8-CN-lh);color:var(--CT4)}
 /* 常规单选 / 复选 32 */
-.ck{position:relative;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--CI5);box-shadow:inset 0 0 0 1px var(--CL3)}
-.ck.r{border-radius:50%}.ck.c{border-radius:var(--RD1);box-shadow:inset 0 0 0 1px var(--CP0)}
-.ck svg{display:none}.ck.on{background:var(--CP0);box-shadow:none}.ck.on svg{display:block}
-.ck.dis{cursor:not-allowed}.ck.dis:not(.on){background:var(--CB3);box-shadow:inset 0 0 0 1px var(--CN11)}.ck.dis.on{opacity:.3}
+:where(.gj-c08) .ck{position:relative;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--CI5);box-shadow:inset 0 0 0 1px var(--CL3)}
+:where(.gj-c08) .ck.r{border-radius:50%}:where(.gj-c08) .ck.c{border-radius:var(--RD1);box-shadow:inset 0 0 0 1px var(--CP0)}
+:where(.gj-c08) .ck svg{display:none}:where(.gj-c08) .ck.on{background:var(--CP0);box-shadow:none}:where(.gj-c08) .ck.on svg{display:block}
+:where(.gj-c08) .ck.dis{cursor:not-allowed}:where(.gj-c08) .ck.dis:not(.on){background:var(--CB3);box-shadow:inset 0 0 0 1px var(--CN11)}:where(.gj-c08) .ck.dis.on{opacity:.3}
 /* 列表勾选 40 */
-.lt{width:40px;height:40px;color:var(--CF1);display:inline-flex}.lt.off svg{visibility:hidden}
-.lrow{background:var(--CB1);display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 var(--SP6);font-size:var(--S4-CN);line-height:var(--S4-CN-lh);border-bottom:1px solid var(--CL2);cursor:pointer}
+:where(.gj-c08) .lt{width:40px;height:40px;color:var(--CF1);display:inline-flex}:where(.gj-c08) .lt.off svg{visibility:hidden}
+:where(.gj-c08) .lrow{background:var(--CB1);display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 var(--SP6);font-size:var(--S4-CN);line-height:var(--S4-CN-lh);border-bottom:1px solid var(--CL2);cursor:pointer}
+</style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CT1:#DDDDDD;--CB1:#161824;--CB2:#0F0F1B;--CB3:#1C1E2D;--CL2:#373746;}
 </style>
 </head>
-<body>
-<div class="demo"><b>常规单复选</b> · 32×32 · 单选(圆)/ 复选(圆角 4)× 选中 / 未选中 × 可点击 / 不可点击</div>
+<body class="gj-c08">
+<div class="demo"><b>常规单复选</b> · 32×32 · 单选(圆)/ 复选(圆角 4)× 选中 / 未选中 × 可点击 / 不可点击。<b>矩阵每格独立展示一个状态</b>,点哪格只切哪格;真实页面里同组单选要互斥(见下方列表勾选的写法)</div>
 <div class="blk"><span></span><span class="h">选中</span><span class="h">未选中</span><span class="h">选中·不可点</span><span class="h">未选中·不可点</span><span class="h">单选</span><span class="ck r on" role="radio" aria-checked="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ck r" role="radio" aria-checked="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ck r on dis" role="radio" aria-checked="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ck r dis" role="radio" aria-checked="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="h">复选</span><span class="ck c on" role="checkbox" aria-checked="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ck c" role="checkbox" aria-checked="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ck c on dis" role="checkbox" aria-checked="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ck c dis" role="checkbox" aria-checked="false"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7.5 15.34L13.4302 21.5L24.5 10.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-<div class="demo"><b>列表勾选</b> · 40×40 红勾,列表右侧、与列表垂直居中;未选中不显示。<b>组件只有右侧的勾</b>(<code>.lt</code>);左侧文字属于外层「C20 功能列表-单选」,不属于本组件</div>
-<div class="lrow"><span>半导体</span><span class="lt"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M37.2255 12.1165L16.3751 33.4901L3.27539 21.026L6.72195 17.4036L16.2442 26.4639L33.6465 8.625L37.2255 12.1165Z" fill="currentColor"/></svg></span></div>
-<div class="lrow"><span>白酒</span><span class="lt off"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M37.2255 12.1165L16.3751 33.4901L3.27539 21.026L6.72195 17.4036L16.2442 26.4639L33.6465 8.625L37.2255 12.1165Z" fill="currentColor"/></svg></span></div>
-<div class="lrow"><span>新能源</span><span class="lt"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M37.2255 12.1165L16.3751 33.4901L3.27539 21.026L6.72195 17.4036L16.2442 26.4639L33.6465 8.625L37.2255 12.1165Z" fill="currentColor"/></svg></span></div>
+<div class="demo"><b>列表勾选</b> · 40×40 红勾,列表右侧、与列表垂直居中;未选中不显示。<b>组件只有右侧的勾</b>(<code>.lt</code>);左侧文字属于外层「C20 功能列表-单选」,不属于本组件。下例按单选组演示:同组最多选一项,点另一项会取消上一项</div>
+<div class="lrow" role="radio"><span>选项1</span><span class="lt"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M37.2255 12.1165L16.3751 33.4901L3.27539 21.026L6.72195 17.4036L16.2442 26.4639L33.6465 8.625L37.2255 12.1165Z" fill="currentColor"/></svg></span></div>
+<div class="lrow" role="radio"><span>选项2</span><span class="lt off"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M37.2255 12.1165L16.3751 33.4901L3.27539 21.026L6.72195 17.4036L16.2442 26.4639L33.6465 8.625L37.2255 12.1165Z" fill="currentColor"/></svg></span></div>
+<div class="lrow" role="radio"><span>选项3</span><span class="lt off"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M37.2255 12.1165L16.3751 33.4901L3.27539 21.026L6.72195 17.4036L16.2442 26.4639L33.6465 8.625L37.2255 12.1165Z" fill="currentColor"/></svg></span></div>
 <script>document.querySelectorAll('.ck').forEach(e=>e.addEventListener('click',()=>{if(e.classList.contains('dis'))return;e.classList.toggle('on');e.setAttribute('aria-checked',e.classList.contains('on'))}));
-document.querySelectorAll('.lrow').forEach(r=>r.addEventListener('click',()=>r.querySelector('.lt').classList.toggle('off')));
+// 列表勾选按单选组演示:点一项选中它、其余取消(同组最多一项)
+// v5.25.0:只在同一组里互斥——组 = 这一行的父容器(同页另一组不受影响)
+document.querySelectorAll('.lrow').forEach(r=>r.addEventListener('click',()=>{r.parentElement.querySelectorAll(':scope > .lrow .lt').forEach(x=>x.classList.add('off'));r.querySelector('.lt').classList.remove('off')}));
+
+/* 键盘可用(v5.26):可点的控件能 Tab 聚焦,空格 / 回车切换;禁用的不进 Tab 顺序 */
+document.querySelectorAll('.ck, .lrow').forEach(e=>{const dis=e.classList.contains('dis');e.tabIndex=dis?-1:0;if(dis)e.setAttribute('aria-disabled','true');
+  e.addEventListener('keydown',k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();e.click()}})});
 </script>
 </body>
 </html>

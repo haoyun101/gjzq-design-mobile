@@ -10,25 +10,29 @@
 
 :root{--SP0:0px;--SP1:4px;--SP2:8px;--SP3:12px;--SP4:16px;--SP5:20px;--SP6:24px;--SP7:32px;--SP8:40px;--SP9:60px;--SP10:80px;--RD0:0px;--RD1:4px;--RD2:8px;--RD3:12px;--RD4:16px;--RD5:20px;--RD6:24px;--RD7:32px;--RD8:40px;--RD9:999px;--RD10:6px;
 --CT1:#0F0F1B;--CT4:#87878D;--CB1:#FFFFFF;--CB2:#F2F4F8;--CL2:#EEEEEE;--CI3:#87878D;--CF3:#2B73FF;
---font-sans:-apple-system,"PingFang SC",system-ui,"Noto Sans SC",sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
-.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}.demo b{color:var(--CT1);font-weight:500}
+--font-sans:-apple-system, "PingFang SC", system-ui, "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif}
+:where(.gj-c22), :where(.gj-c22) *{box-sizing:border-box;margin:0;padding:0}
+body:where(.gj-c22){width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
+:where(.gj-c22) .demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}:where(.gj-c22) .demo b{color:var(--CT1);font-weight:500}
 /* ===== 页脚 ===== */
-.ft-i{display:inline-flex;align-items:center;justify-content:center;gap:var(--SP3);font-size:var(--S5-CN);line-height:44px;color:var(--CT4);white-space:nowrap}
-.ft-i .ic{width:40px;height:40px;color:var(--CI3);flex:none}.ft-i .ic svg{display:block}
-.ft{display:flex;align-items:center;padding:var(--SP8) var(--SP6)}
-.ft .ft-i{flex:1}.ft .dv{width:1px;height:32px;background:var(--CL2);flex:none}
-.basic{display:flex;flex-wrap:wrap;gap:var(--SP5) var(--SP8);padding:var(--SP6)}
+:where(.gj-c22) .ft-i{display:inline-flex;align-items:center;justify-content:center;gap:var(--SP3);font-size:var(--S5-CN);line-height:44px;color:var(--CT4);white-space:nowrap}
+:where(.gj-c22) .ft-i .ic{width:40px;height:40px;color:var(--CI3);flex:none}:where(.gj-c22) .ft-i .ic svg{display:block}
+:where(.gj-c22) .ft{display:flex;align-items:center;padding:var(--SP8) var(--SP6)}
+:where(.gj-c22) .ft .ft-i{flex:1}:where(.gj-c22) .ft .dv{width:1px;height:32px;background:var(--CL2);flex:none}
+:where(.gj-c22) .basic{display:flex;flex-wrap:wrap;gap:var(--SP5) var(--SP8);padding:var(--SP6)}
 /* 免责声明 */
-.dc{padding:0 var(--SP6);font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4)}
-.dc a{color:var(--CF3);text-decoration:none}
-.dc .tg{color:var(--CF3);cursor:pointer}
-.dc.fold .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.dc .row{display:flex;justify-content:flex-end}
+:where(.gj-c22) .dc{padding:0 var(--SP6);font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4)}
+:where(.gj-c22) .dc a{color:var(--CF3);text-decoration:none}
+:where(.gj-c22) .dc .tg{color:var(--CF3);cursor:pointer}
+:where(.gj-c22) .dc.fold .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+:where(.gj-c22) .dc .row{display:flex;justify-content:flex-end}
+</style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CT1:#DDDDDD;--CB1:#161824;--CB2:#0F0F1B;--CL2:#373746;}
 </style>
 </head>
-<body>
+<body class="gj-c22">
 <div class="demo"><b>页脚-基础样式</b> · 图标 40 + 文字 28 / 44 R --CT4,间距 12,水平居中;6 种类型</div>
 <div class="basic" style="background:var(--CB2)"><span class="ft-i"><span class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="20" cy="20" r="20" fill="currentColor" fill-opacity="0.05"/>
@@ -128,11 +132,11 @@ body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-famil
 </svg>
 </span>客服热线</span></div>
 <div class="demo"><b>免责声明</b> · 24 / 36 --CT4,左右 24;高度随内容</div>
-<div class="dc"><div class="tx">免责声明:本页面所展示的信息仅供参考,不构成任何投资建议。投资者应根据自身情况独立判断并自行承担风险。市场有风险,投资需谨慎。页面中的数据可能存在延迟,以实际成交为准。本平台对信息的准确性、完整性不作保证,对因使用本信息而产生的任何损失不承担责任。</div></div>
+<div class="dc"><div class="tx">免责声明:免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开。</div></div>
 <div class="demo">带展开收起(收起时 3 行;「展开」跟在文案末尾,放不下就移到底部右侧)</div>
-<div class="dc fold" id="dc"><div class="tx">免责声明:本页面所展示的信息仅供参考,不构成任何投资建议。投资者应根据自身情况独立判断并自行承担风险。市场有风险,投资需谨慎。页面中的数据可能存在延迟,以实际成交为准。本平台对信息的准确性、完整性不作保证,对因使用本信息而产生的任何损失不承担责任。</div><div class="row"><span class="tg" id="tg">展开</span></div></div>
+<div class="dc fold" id="dc"><div class="tx">免责声明:免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开。</div><div class="row"><span class="tg" id="tg">展开</span></div></div>
 <div class="demo">带文字链接(链接色 --CF3,可点击跳转)</div>
-<div class="dc"><div class="tx"><a href="#">免责声明</a>:本页面所展示的信息仅供参考,不构成任何投资建议。投资者应根据自身情况独立判断并自行承担风险。市场有风险,投资需谨慎。页面中的数据可能存在延迟,以实际成交为准。本平台对信息的准确性、完整性不作保证,对因使用本信息而产生的任何损失不承担责任。</div></div>
+<div class="dc"><div class="tx"><a href="#">免责声明</a>:免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开;免责声明正文文案,演示三行收起与展开。</div></div>
 <script>document.getElementById('tg').onclick=()=>{const d=document.getElementById('dc');d.classList.toggle('fold');document.getElementById('tg').textContent=d.classList.contains('fold')?'展开':'收起'};</script>
 </body>
 </html>

@@ -11,6 +11,9 @@
   -webkit-font-smoothing: antialiased;
 }
 .icf_func_adv-opin:before { content: "\e665"; } /* 投顾观点 */
+.icf_func_result-icon-fail:before { content: "\e65e"; } /* 结果页·失败(实心圆 + !) */
+.icf_func_result-icon-proc:before { content: "\e65f"; } /* 结果页·处理中(实心圆 + 沙漏) */
+.icf_func_result-icon-suc:before { content: "\e65b"; } /* 结果页·成功(实心圆 + 勾) */
 .icf_func_sort-asc:before { content: "\e65d"; } /* 表头排序·升序 */
 .icf_func_sort-def:before { content: "\e660"; } /* 表头排序·默认 */
 .icf_func_sort-desc:before { content: "\e663"; } /* 表头排序·降序 */

@@ -12,29 +12,33 @@
   --CT1:#0F0F1B;--CT4:#87878D;--CT5:#CCCCCC;--CB1:#FFFFFF;--CB2:#F2F4F8;--CL1:#DDDDDD;--CL2:#EEEEEE;
   --font-sans:-apple-system,"PingFang SC",system-ui,"HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
-.demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}
-.demo b{color:var(--CT1);font-weight:500}
-.mod{width:702px;margin:0 auto;background:var(--CB1);border-radius:var(--RD6);padding:var(--SP6)}
-.item{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);padding:var(--SP6) 0}
+:where(.gj-c18), :where(.gj-c18) *{box-sizing:border-box;margin:0;padding:0}
+body:where(.gj-c18){width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans);padding-bottom:var(--SP9)}
+:where(.gj-c18) .demo{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);color:var(--CT4);padding:var(--SP7) var(--SP6) var(--SP3)}
+:where(.gj-c18) .demo b{color:var(--CT1);font-weight:500}
+:where(.gj-c18) .mod{width:702px;margin:0 auto;background:var(--CB1);border-radius:var(--RD6);padding:var(--SP6)}
+:where(.gj-c18) .item{font-size:var(--S4-CN);line-height:var(--S4-CN-lh);padding:var(--SP6) 0}
 
 /* ===== 分割线 =====
-   线色 --CL1 或 --CL2 均可,按页面统一;用 --divider 切换 */
+   线色 --CL1 或 --CL2 均可,按 Figma → 所在组件 → 场景 → 页面统一 的顺序选;用 --divider 切换 */
 :root{--divider:var(--CL2)}
-.hr{height:0;border-top:1px solid var(--divider)}                         /* 横向分割线-常规:宽随场景 */
-.hr-text{display:flex;align-items:center;gap:var(--SP5)}                     /* 横向分割线-文字:文字与线间距 20 */
-.hr-text::before,.hr-text::after{content:"";flex:1;height:0;border-top:1px solid var(--divider)}
-.hr-text span{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);font-weight:400;color:var(--CT5);white-space:nowrap}
-.vr{width:0;align-self:center;height:50%;border-left:1px solid var(--divider)}  /* 竖向分割线:不占满时取 50% 高 */
-.cols{display:flex;align-items:stretch;height:120px}
-.cols .c{flex:1;display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN)}
-.edge-top{box-shadow:inset 0 1px 0 var(--divider)}                         /* 与容器等宽:容器内描边 */
-.bar{width:750px;height:120px;background:var(--CB1);display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN);color:var(--CT4)}
-.sw{padding:0 var(--SP6);font-size:22px;color:var(--CT4)}
+:where(.gj-c18) .hr{height:0;border-top:1px solid var(--divider)}                         /* 横向分割线-常规:宽随场景 */
+:where(.gj-c18) .hr-text{display:flex;align-items:center;gap:var(--SP5)}                     /* 横向分割线-文字:文字与线间距 20 */
+:where(.gj-c18) .hr-text::before,:where(.gj-c18) .hr-text::after{content:"";flex:1;height:0;border-top:1px solid var(--divider)}
+:where(.gj-c18) .hr-text span{font-size:var(--S7-CN);line-height:var(--S7-CN-lh);font-weight:400;color:var(--CT5);white-space:nowrap}
+:where(.gj-c18) .vr{width:0;align-self:center;height:50%;border-left:1px solid var(--divider)}  /* 竖向分割线:不占满时取 50% 高 */
+:where(.gj-c18) .cols{display:flex;align-items:stretch;height:120px}
+:where(.gj-c18) .cols .c{flex:1;display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN)}
+:where(.gj-c18) .edge-top{box-shadow:inset 0 1px 0 var(--divider)}                         /* 与容器等宽:容器内描边 */
+:where(.gj-c18) .bar{width:750px;height:120px;background:var(--CB1);display:flex;align-items:center;justify-content:center;font-size:var(--S5-CN);color:var(--CT4)}
+:where(.gj-c18) .sw{padding:0 var(--SP6);font-size:22px;color:var(--CT4)}
+</style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CT1:#DDDDDD;--CT5:#55555E;--CB1:#161824;--CB2:#0F0F1B;--CL1:#55555E;--CL2:#373746;}
 </style>
 </head>
-<body>
+<body class="gj-c18">
 <div class="demo"><b>线色</b>:CL1 或 CL2 均可</div>
 <div class="sw"><label><input type="radio" name="c" value="CL2" checked> CL2 #EEEEEE</label>　<label><input type="radio" name="c" value="CL1"> CL1 #DDDDDD</label></div>
 <div class="demo"><b>横向分割线-常规</b>(宽随场景)</div>
@@ -43,8 +47,8 @@ body{width:750px;margin:0 auto;background:var(--CB2);color:var(--CT1);font-famil
 <div class="mod"><div class="hr-text"><span>说明文案</span></div></div>
 <div class="demo"><b>竖向分割线</b>(不占满模块时取 50% 高)</div>
 <div class="mod" style="padding:0"><div class="cols"><div class="c">内容一</div><div class="vr"></div><div class="c">内容二</div><div class="vr"></div><div class="c">内容三</div></div></div>
-<div class="demo"><b>与容器等宽</b>:不另放分割线,给容器加 1px 内描边(例:底部操作条顶边)</div>
-<div class="bar edge-top">底部操作条</div>
+<div class="demo"><b>与容器等宽</b>:不另放分割线,给容器加 1px 内描边(例:普通卡片的顶边;C19 底部操作栏的顶边线是它自带的开关、默认关,按 C19 用)</div>
+<div class="bar edge-top">容器</div>
 <script>
 document.querySelectorAll('input[name=c]').forEach(r=>r.addEventListener('change',()=>document.documentElement.style.setProperty('--divider','var(--'+r.value+')')));
 </script>

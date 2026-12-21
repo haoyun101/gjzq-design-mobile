@@ -39,77 +39,76 @@
   --CB3:#1C1E2D;
   --CL1:#55555E;
 }
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans)}
-body{width:100%;max-width:750px;margin:0 auto;padding:var(--SP6)}
-button,select{font:inherit}
-.demo-main{display:flex;flex-direction:column;gap:var(--SP6)}
-.demo-head,.demo-section{background:var(--CB1);border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6)}
-.demo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--SP6)}
-.demo-title{margin:0;font-size:var(--S3-CN);line-height:1.5;font-weight:500}
-.demo-subtitle,.demo-note{margin:0;color:var(--CT3);font-size:var(--S8-CN);line-height:1.5}
-.demo-kicker{font-size:var(--S8-CN);line-height:1.5;color:var(--CN1);font-weight:500}
-.demo-section{display:flex;flex-direction:column;gap:var(--SP6)}
-.demo-section h2{margin:0;font-size:var(--S4-CN);line-height:1.5;font-weight:500}
-.theme-toggle{height:56px;border:1px solid var(--CL1);border-radius:var(--RD4);background:var(--CB1);color:var(--CT1);padding:0 var(--SP6);font-size:var(--S7-CN);white-space:nowrap}
-.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--SP4)}
-.spec-card{min-width:0;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP4)}
-.spec-card.is-wide{grid-column:1/-1;align-items:stretch}
-.spec-label{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3)}
-.stage{width:100%;border-radius:var(--RD4);background:var(--CB1);border:1px dashed var(--CL1);padding:var(--SP6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP4)}
-.tag-pending{display:inline-block;font-size:var(--S8-CN);line-height:1.5;color:var(--CN1);font-weight:500}
-.choice-row{display:flex;gap:var(--SP6);flex-wrap:wrap}
-.choice{display:flex;flex-direction:column;gap:var(--SP2);font-size:var(--S8-CN);line-height:1.5}
-.code-box{width:100%;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP4);display:grid;grid-template-columns:auto 1fr;gap:var(--SP2) var(--SP4);font-size:var(--S8-CN);line-height:1.5}
-.code-box dt{color:var(--CT3)}
-.code-box dd{margin:0;font-family:var(--font-mono);word-break:break-all;color:var(--CT1)}
-.code-table-wrap{width:100%;overflow-x:auto}
-.code-table{width:100%;border-collapse:collapse;font-size:var(--S8-CN);line-height:1.5}
-.code-table th,.code-table td{border-bottom:1px solid var(--CL1);padding:var(--SP2);text-align:left;vertical-align:top}
-.code-table th{color:var(--CT3);font-weight:500}
-.code-table td.mono{font-family:var(--font-mono);word-break:break-all}
+:where(.gj-c17), :where(.gj-c17) *{box-sizing:border-box}
+html:has(> body.gj-c17),body:where(.gj-c17){margin:0;min-height:100%;background:var(--CB2);color:var(--CT1);font-family:var(--font-sans)}
+body:where(.gj-c17){width:100%;max-width:750px;margin:0 auto;padding:var(--SP6)}
+:where(.gj-c17) button,:where(.gj-c17) select{font:inherit}
+:where(.gj-c17) .demo-main{display:flex;flex-direction:column;gap:var(--SP6)}
+:where(.gj-c17) .demo-head,:where(.gj-c17) .demo-section{background:var(--CB1);border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6)}
+:where(.gj-c17) .demo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--SP6)}
+:where(.gj-c17) .demo-title{margin:0;font-size:var(--S3-CN);line-height:1.5;font-weight:500}
+:where(.gj-c17) .demo-subtitle,:where(.gj-c17) .demo-note{margin:0;color:var(--CT3);font-size:var(--S8-CN);line-height:1.5}
+:where(.gj-c17) .demo-kicker{font-size:var(--S8-CN);line-height:1.5;color:var(--CN1);font-weight:500}
+:where(.gj-c17) .demo-section{display:flex;flex-direction:column;gap:var(--SP6)}
+:where(.gj-c17) .demo-section h2{margin:0;font-size:var(--S4-CN);line-height:1.5;font-weight:500}
+:where(.gj-c17) .theme-toggle{height:56px;border:1px solid var(--CL1);border-radius:var(--RD4);background:var(--CB1);color:var(--CT1);padding:0 var(--SP6);font-size:var(--S7-CN);white-space:nowrap}
+:where(.gj-c17) .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--SP4)}
+:where(.gj-c17) .spec-card{min-width:0;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP4)}
+:where(.gj-c17) .spec-card.is-wide{grid-column:1/-1;align-items:stretch}
+:where(.gj-c17) .spec-label{font-size:var(--S8-CN);line-height:1.5;color:var(--CT3)}
+:where(.gj-c17) .stage{width:100%;border-radius:var(--RD4);background:var(--CB1);border:1px dashed var(--CL1);padding:var(--SP6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--SP4)}
+:where(.gj-c17) .tag-pending{display:inline-block;font-size:var(--S8-CN);line-height:1.5;color:var(--CN1);font-weight:500}
+:where(.gj-c17) .choice-row{display:flex;gap:var(--SP6);flex-wrap:wrap}
+:where(.gj-c17) .choice{display:flex;flex-direction:column;gap:var(--SP2);font-size:var(--S8-CN);line-height:1.5}
+:where(.gj-c17) .code-box{width:100%;border:1px solid var(--CL1);border-radius:var(--RD4);padding:var(--SP4);display:grid;grid-template-columns:auto 1fr;gap:var(--SP2) var(--SP4);font-size:var(--S8-CN);line-height:1.5}
+:where(.gj-c17) .code-box dt{color:var(--CT3)}
+:where(.gj-c17) .code-box dd{margin:0;font-family:var(--font-mono);word-break:break-all;color:var(--CT1)}
+:where(.gj-c17) .code-table-wrap{width:100%;overflow-x:auto}
+:where(.gj-c17) .code-table{width:100%;border-collapse:collapse;font-size:var(--S8-CN);line-height:1.5}
+:where(.gj-c17) .code-table th,:where(.gj-c17) .code-table td{border-bottom:1px solid var(--CL1);padding:var(--SP2);text-align:left;vertical-align:top}
+:where(.gj-c17) .code-table th{color:var(--CT3);font-weight:500}
+:where(.gj-c17) .code-table td.mono{font-family:var(--font-mono);word-break:break-all}
 
 /* ===== C17 链接 · Figma 25268:4090 ===== */
 /* 1. 个股链接 · 小号(44):宽随内容;只有一种底色 CB3 */
-.gj-stocklink{display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;text-decoration:none;cursor:pointer}
-.gj-stocklink--s{height:44px;gap:var(--SP4);padding:var(--SP1) var(--SP2);border-radius:var(--RD2);background:var(--CB3)}
-.gj-stocklink--s .gj-stocklink__name{color:var(--CT3);font-size:var(--S7-CN);line-height:var(--S7-CN-lh);font-weight:400}
-.gj-stocklink--s .gj-stocklink__num{font-size:var(--S7-CN);line-height:var(--S7-CN-lh)}
+:where(.gj-c17) .gj-stocklink{display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;text-decoration:none;cursor:pointer}
+:where(.gj-c17) .gj-stocklink--s{height:44px;gap:var(--SP4);padding:var(--SP1) var(--SP2);border-radius:var(--RD2);background:var(--CB3)}
+:where(.gj-c17) .gj-stocklink--s .gj-stocklink__name{color:var(--CT3);font-size:var(--S7-CN);line-height:var(--S7-CN-lh);font-weight:400}
+:where(.gj-c17) .gj-stocklink--s .gj-stocklink__num{font-size:var(--S7-CN);line-height:var(--S7-CN-lh)}
 /* 2. 个股链接 · 大号(56):宽按场景拉伸;底色随涨跌平 */
-.gj-stocklink--l{display:flex;width:100%;height:56px;justify-content:space-between;padding:6px var(--SP4);border-radius:var(--RD4)}
-.gj-stocklink--l .gj-stocklink__name{color:var(--CT1);font-size:var(--S5-CN);line-height:44px;font-weight:400}
-.gj-stocklink--l .gj-stocklink__num{font-size:var(--S5-CN);line-height:44px}
-.gj-stocklink--l.is-up{background:var(--CB13)}
-.gj-stocklink--l.is-down{background:var(--CB27)}
-.gj-stocklink--l.is-flat{background:var(--CB54)}
-.gj-stocklink__num{font-family:var(--font-num);font-weight:500;font-variant-numeric:tabular-nums}
-.is-up .gj-stocklink__num,.gj-stocklink__num.is-up{color:var(--CS1)}
-.is-down .gj-stocklink__num,.gj-stocklink__num.is-down{color:var(--CS2)}
-.is-flat .gj-stocklink__num,.gj-stocklink__num.is-flat{color:var(--CS3)}
+:where(.gj-c17) .gj-stocklink--l{display:flex;width:100%;height:56px;justify-content:space-between;padding:6px var(--SP4);border-radius:var(--RD4)}
+:where(.gj-c17) .gj-stocklink--l .gj-stocklink__name{color:var(--CT1);font-size:var(--S5-CN);line-height:44px;font-weight:400}
+:where(.gj-c17) .gj-stocklink--l .gj-stocklink__num{font-size:var(--S5-CN);line-height:44px}
+:where(.gj-c17) .gj-stocklink--l.is-up{background:var(--CB13)}
+:where(.gj-c17) .gj-stocklink--l.is-down{background:var(--CB27)}
+:where(.gj-c17) .gj-stocklink--l.is-flat{background:var(--CB54)}
+:where(.gj-c17) .gj-stocklink__num{font-family:var(--font-num);font-weight:500;font-variant-numeric:tabular-nums}
+:where(.gj-c17) .is-up .gj-stocklink__num,:where(.gj-c17) .gj-stocklink__num.is-up{color:var(--CS1)}
+:where(.gj-c17) .is-down .gj-stocklink__num,:where(.gj-c17) .gj-stocklink__num.is-down{color:var(--CS2)}
+:where(.gj-c17) .is-flat .gj-stocklink__num,:where(.gj-c17) .gj-stocklink__num.is-flat{color:var(--CS3)}
 
 /* 3. 文字链接:无底、无描边、无图标 */
-.gj-textlink{color:var(--CF3);font-weight:400;text-decoration:none;white-space:nowrap;cursor:pointer}
-.gj-textlink--24{font-size:var(--S7-CN);line-height:var(--S7-CN-lh)}
-.gj-textlink--26{font-size:var(--S6-CN);line-height:40px}
+:where(.gj-c17) .gj-textlink{color:var(--CF3);font-weight:400;text-decoration:none;white-space:nowrap;cursor:pointer}
+:where(.gj-c17) .gj-textlink--24{font-size:var(--S7-CN);line-height:var(--S7-CN-lh)}
+:where(.gj-c17) .gj-textlink--26{font-size:var(--S6-CN);line-height:40px}
 /* 文案加链接:正文宽 600 自动换行;链接压在正文最后一行的右端。
    最后一行放不下链接时,链接整体移到正文下方一行、仍右对齐(不拆字)。 */
-.gj-linkpara{display:flex;flex-direction:column;align-items:flex-end;width:600px;max-width:100%}
-.gj-linkpara__text{align-self:stretch;margin:0;color:var(--CT3);font-weight:400}
-.gj-linkpara--24 .gj-linkpara__text{font-size:var(--S7-CN);line-height:var(--S7-CN-lh)}
-.gj-linkpara--26 .gj-linkpara__text{font-size:var(--S6-CN);line-height:40px}
-.gj-linkpara--24 .gj-textlink{margin-top:-36px}
-.gj-linkpara--26 .gj-textlink{margin-top:-40px}
-.gj-linkpara.is-wrapped .gj-textlink{margin-top:0}
+:where(.gj-c17) .gj-linkpara{display:flex;flex-direction:column;align-items:flex-end;width:600px;max-width:100%}
+:where(.gj-c17) .gj-linkpara__text{align-self:stretch;margin:0;color:var(--CT3);font-weight:400}
+:where(.gj-c17) .gj-linkpara--24 .gj-linkpara__text{font-size:var(--S7-CN);line-height:var(--S7-CN-lh)}
+:where(.gj-c17) .gj-linkpara--26 .gj-linkpara__text{font-size:var(--S6-CN);line-height:40px}
+:where(.gj-c17) .gj-linkpara--24 .gj-textlink{margin-top:-36px}
+:where(.gj-c17) .gj-linkpara--26 .gj-textlink{margin-top:-40px}
+:where(.gj-c17) .gj-linkpara.is-wrapped .gj-textlink{margin-top:0}
 
 @media (max-width:620px){
-  body{padding:var(--SP4)}
-  .demo-head{flex-direction:column}
-  .theme-toggle{width:100%}
-  .spec-grid{grid-template-columns:1fr}
+  body:where(.gj-c17){padding:var(--SP4)}
+  :where(.gj-c17) .demo-head{flex-direction:column}
+  :where(.gj-c17) .theme-toggle{width:100%}
+  :where(.gj-c17) .spec-grid{grid-template-columns:1fr}
 }
-</style>
-</head>
-<body>
+</style></head>
+<body class="gj-c17">
 <main class="demo-main" data-figma-file="zCOxOb0INHc9QnSrmWVVx7" data-figma-node="25268:4090">
 <section class="demo-head">
   <div>
@@ -123,9 +122,9 @@ button,select{font:inherit}
 <section class="demo-section">
   <h2>1 · 个股链接 · 小号(44)</h2>
   <div class="spec-grid">
-    <div class="spec-card"><span class="spec-label">涨 · 显示涨跌数据</span><div class="stage"><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">中文在线</span><span class="gj-stocklink__num is-up">+7.38%</span></a></div></div>
-    <div class="spec-card"><span class="spec-label">跌 / 平</span><div class="stage"><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">人工智能</span><span class="gj-stocklink__num is-down">-7.97%</span></a><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">宁德时代</span><span class="gj-stocklink__num is-flat">+0.00%</span></a></div></div>
-    <div class="spec-card"><span class="spec-label">隐藏涨跌数据</span><div class="stage"><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">中文在线</span></a></div></div>
+    <div class="spec-card"><span class="spec-label">涨 · 显示涨跌数据</span><div class="stage"><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">标的名称</span><span class="gj-stocklink__num is-up">+7.38%</span></a></div></div>
+    <div class="spec-card"><span class="spec-label">跌 / 平</span><div class="stage"><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">标的名称</span><span class="gj-stocklink__num is-down">-7.97%</span></a><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">标的名称</span><span class="gj-stocklink__num is-flat">+0.00%</span></a></div></div>
+    <div class="spec-card"><span class="spec-label">隐藏涨跌数据</span><div class="stage"><a class="gj-stocklink gj-stocklink--s"><span class="gj-stocklink__name">标的名称</span></a></div></div>
   </div>
   <p class="demo-note">高 44 · 宽随内容 · 上下 SP1 / 左右 SP2 · 名称与数字间距 SP4 · 圆角 RD2 · 底 CB3(只有这一种)· 名称 CT3 24/36 Regular · 数字 24/36 Medium,涨 CS1 / 跌 CS2 / 平 CS3。涨跌数据可隐藏。</p>
 </section>
@@ -133,10 +132,10 @@ button,select{font:inherit}
 <section class="demo-section">
   <h2>2 · 个股链接 · 大号(56)</h2>
   <div class="spec-grid">
-    <div class="spec-card is-wide"><span class="spec-label">状态=红(涨)</span><div class="stage"><a class="gj-stocklink gj-stocklink--l is-up"><span class="gj-stocklink__name">第四范式</span><span class="gj-stocklink__num">+27.97%</span></a></div></div>
-    <div class="spec-card is-wide"><span class="spec-label">状态=绿(跌)</span><div class="stage"><a class="gj-stocklink gj-stocklink--l is-down"><span class="gj-stocklink__name">人工智能</span><span class="gj-stocklink__num">-7.97%</span></a></div></div>
-    <div class="spec-card is-wide"><span class="spec-label">状态=灰(平)</span><div class="stage"><a class="gj-stocklink gj-stocklink--l is-flat"><span class="gj-stocklink__name">宁德时代</span><span class="gj-stocklink__num">+0.00%</span></a></div></div>
-    <div class="spec-card is-wide"><span class="spec-label">放进 2 列卡片(宽 = 容器宽)</span><div class="stage" style="max-width:340px"><a class="gj-stocklink gj-stocklink--l is-up"><span class="gj-stocklink__name">第四范式</span><span class="gj-stocklink__num">+27.97%</span></a></div></div>
+    <div class="spec-card is-wide"><span class="spec-label">状态=红(涨)</span><div class="stage"><a class="gj-stocklink gj-stocklink--l is-up"><span class="gj-stocklink__name">标的名称</span><span class="gj-stocklink__num">+27.97%</span></a></div></div>
+    <div class="spec-card is-wide"><span class="spec-label">状态=绿(跌)</span><div class="stage"><a class="gj-stocklink gj-stocklink--l is-down"><span class="gj-stocklink__name">标的名称</span><span class="gj-stocklink__num">-7.97%</span></a></div></div>
+    <div class="spec-card is-wide"><span class="spec-label">状态=灰(平)</span><div class="stage"><a class="gj-stocklink gj-stocklink--l is-flat"><span class="gj-stocklink__name">标的名称</span><span class="gj-stocklink__num">+0.00%</span></a></div></div>
+    <div class="spec-card is-wide"><span class="spec-label">放进 2 列卡片(宽 = 容器宽)</span><div class="stage" style="max-width:340px"><a class="gj-stocklink gj-stocklink--l is-up"><span class="gj-stocklink__name">标的名称</span><span class="gj-stocklink__num">+27.97%</span></a></div></div>
   </div>
   <p class="demo-note">高 56 · 宽按场景拉伸 · 上下 6 / 左右 SP4 · 名称左、数字右(两端对齐)· 圆角 RD4 · 底 涨 CB13 / 跌 CB27 / 平 CB54 · 名称 CT1 28/44 Regular · 数字 28/44 Medium 随涨跌平。</p>
 </section>

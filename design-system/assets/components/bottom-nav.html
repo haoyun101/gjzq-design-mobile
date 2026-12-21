@@ -1,3 +1,4 @@
+<div class="gj-c03-bn">
 <!-- 底部导航栏 bottom-nav —— 规则集(非固定样式)· 对应 components.md 三-2「导航栏-底部」
      这是一套规则,不是某个固定的几入口样式。可变参数:
        · tab 数 N:2–6(最多 6),每格宽 = 屏宽 ÷ N,等宽;N 变化只改格宽,图标 / 文字 / 间距不变
@@ -7,7 +8,7 @@
      固定规格(750 基准,标注值即实现值,不÷2):整体高 166 = 内容条 98 + Home 区 68;图标 48×48;
        图标-文字垂直间距 4;背景 --CB1;顶部分割线 1px --CL2。
      下面只画 5 Tab 常规一个实例,其余 tab 数与默认选中按差异表改;图标仅为示意。图标定义在顶部 <svg class="gj-bn-defs"> 雪碧图,
-       复制任一底导实例时,连同该雪碧图块 + <style>
+       复制任一底导实例时,连同外层 div.gj-c03-bn(样式作用域)、该雪碧图块 + <style>
 :root{
   /* SP/RD · 750px */
   --SP0:0px; --SP1:4px; --SP2:8px; --SP3:12px; --SP4:16px; --SP5:20px; --SP6:24px; --SP7:32px; --SP8:40px; --SP9:60px; --SP10:80px; --RD0:0px; --RD1:4px; --RD2:8px; --RD3:12px; --RD4:16px; --RD5:20px; --RD6:24px; --RD7:32px; --RD8:40px; --RD9:999px; --RD10:6px;
@@ -32,27 +33,37 @@
 </style>
 <style>
 /* ---- 组件本体(750 基准)---- */
-.gj-bottomnav{width:100%;background:var(--CB1,#fff);border-top:1px solid var(--CL2,#EEEEEE);box-sizing:border-box}
-.gj-bn-row{display:flex;width:100%}
-.gj-bn-home{height:68px}
-.gj-bn-item{flex:1;height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--SP1);color:var(--CT3,#55555E);text-decoration:none;cursor:pointer}
-.gj-bn-item.is-active{color:var(--CP0,#F93838)}
-.gj-bn-ico{display:block;width:48px;height:48px}
-.gj-bn-ico svg{width:48px;height:48px}
+:where(.gj-c03-bn) .gj-bottomnav{width:100%;background:var(--CB1,#fff);border-top:1px solid var(--CL2,#EEEEEE);box-sizing:border-box}
+:where(.gj-c03-bn) .gj-bn-row{display:flex;width:100%}
+:where(.gj-c03-bn) .gj-bn-home{height:68px}
+:where(.gj-c03-bn) .gj-bn-item{flex:1;height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--SP1);color:var(--CT3,#55555E);text-decoration:none;cursor:pointer}
+:where(.gj-c03-bn) .gj-bn-item.is-active{color:var(--CP0,#F93838)}
+:where(.gj-c03-bn) .gj-bn-ico{display:block;width:48px;height:48px}
+:where(.gj-c03-bn) .gj-bn-ico svg{width:48px;height:48px}
 /* 两态切换:选择器带 .gj-bn-ico 前缀(特异性高于 .gj-bn-ico svg),否则 svg 的 display 会盖掉 display:none */
-.gj-bn-ico .gj-bn-ico-active{display:none}
-.gj-bn-ico .gj-bn-ico-inactive{display:block}
-.gj-bn-item.is-active .gj-bn-ico-active{display:block}
-.gj-bn-item.is-active .gj-bn-ico-inactive{display:none}
-.gj-bn-label{font-size:var(--S7-CN);font-weight:400;line-height:1}
+:where(.gj-c03-bn) .gj-bn-ico .gj-bn-ico-active{display:none}
+:where(.gj-c03-bn) .gj-bn-ico .gj-bn-ico-inactive{display:block}
+:where(.gj-c03-bn) .gj-bn-item.is-active .gj-bn-ico-active{display:block}
+:where(.gj-c03-bn) .gj-bn-item.is-active .gj-bn-ico-inactive{display:none}
+:where(.gj-c03-bn) .gj-bn-label{font-size:var(--S7-CN);font-weight:400;line-height:1}
 /* ---- 演示脚手架(非组件,仅本预览页用)---- */
-.gj-bn-doc{width:750px;font-family:var(--font-sans,"PingFang SC"),system-ui,sans-serif;color:var(--CT1)}
-.gj-bn-demo{margin:var(--SP0) var(--SP0) var(--SP7)}
-.gj-bn-vlabel{font-size:13px;font-weight:600;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP2);display:flex;gap:var(--SP2);align-items:center}
-.gj-bn-vlabel .n{font-size:11px;font-weight:700;color:var(--CT6);background:var(--H9);border-radius:var(--RD1);padding:0 var(--SP2)}
-.gj-bn-frame{border:1px solid var(--CL2);border-radius:var(--RD6);overflow:hidden}
-.vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}.vt th,.vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP2);text-align:left;vertical-align:top}.vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}.vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}.vtw{padding:0 var(--SP7) var(--SP2)}
+:where(.gj-c03-bn) .gj-bn-doc{width:750px;font-family:var(--font-sans,"PingFang SC"),system-ui,sans-serif;color:var(--CT1)}
+:where(.gj-c03-bn) .gj-bn-demo{margin:var(--SP0) var(--SP0) var(--SP7)}
+
+
+:where(.gj-c03-bn) .gj-bn-frame{border:1px solid var(--CL2);border-radius:var(--RD6);overflow:hidden}
+:where(.gj-c03-bn) .vt{width:100%;border-collapse:collapse;font-size:22px;line-height:34px;color:var(--CT2,#555555);background:var(--CB1,#FFFFFF)}:where(.gj-c03-bn) .vt th,:where(.gj-c03-bn) .vt td{border:1px solid var(--CL2,#EEEEEE);padding:var(--SP2) var(--SP2);text-align:left;vertical-align:top}:where(.gj-c03-bn) .vt th{color:var(--CT1,#2B2B2B);font-weight:500;background:var(--CB2,#F5F5F5)}:where(.gj-c03-bn) .vt code{font-size:var(--S8-CN);background:var(--CB2,#F5F5F5);padding:0 var(--SP1);border-radius:var(--RD1)}:where(.gj-c03-bn) .vtw{padding:0 var(--SP7) var(--SP2)}
 </style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CL2:#373746;--CT1:#DDDDDD;--CT3:#87878D;}
+</style>
+<style data-demo>
+/* 只为演示(标注、小标题、开关条),不是组件规格;从参考实现摘样式时不要摘这一块 */
+:where(.gj-c03-bn) .gj-bn-vlabel{font-size:13px;font-weight:600;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP2);display:flex;gap:var(--SP2);align-items:center}
+:where(.gj-c03-bn) .gj-bn-vlabel .n{font-size:11px;font-weight:700;color:var(--CT6);background:var(--H9);border-radius:var(--RD1);padding:0 var(--SP2)}
+</style>
+
 <script>
 /* 每个底导实例内部:点击 tab 切换选中(仅在本 row 内互斥) */
 (function(){
@@ -67,3 +78,4 @@
   });
 })();
 </script>
+</div>

@@ -7,7 +7,7 @@
 做一级页面底部导航时使用:首页 / 自选 / 交易 / 理财 / 我的。
 
 不要把它和通用底导混用:
-- 有悬浮智能体球 + 底部信息栏 = 用 `bottom-info-bar.html`
+- 一级页面、有悬浮智能体球(信息栏可隐藏,交易 / 理财没有信息栏)= 用 `bottom-info-bar.html`
 - 纯 N 等分白底条、无智能体球 = 用 `bottom-nav.html`
 
 ## 状态映射
@@ -25,14 +25,16 @@ Figma 原子「原子-底部公告栏」(编码见 `figma-codes.json` → C03 �
 
 ## 复用方式
 
+摘样式时(v5.24.0 起):`bottom-info-bar.html` 的样式包在 `:where(.gj-c03-ib)` 作用域里,页面上要保留外层 `<div class="gj-c03-ib">`(或给容器加这个类),否则样式不生效。
+
 整包 / 本地 HTML 交付:
 - 在 BOM 中引用 `assets/components/bottom-info-bar.html`
-- 资产走相对路径,不要把字体 base64 贴进上下文;智能体球从发布仓库拉取(`avatar-agent-orb.png`)
+- 资产走相对路径,不要把字体 base64 贴进上下文;智能体球用包内 `assets/avatars/avatar-agent-orb.png`
 
 单文件 / widget:
 - 优先判断是否真的需要高保真底导
 - 需要时用 `sandbox-header.html` 提供字体、tokens 和 sprite
-- 智能体球用发布仓库外链 `https://raw.githubusercontent.com/haoyun101/gjzq-design-mobile/main/resources/avatars/avatar-agent-orb.png`,不要 base64 内联
+- 智能体球优先用包内 `assets/avatars/avatar-agent-orb.png`(整包交付);单文件交付且能联网时用发布仓外链 `https://raw.githubusercontent.com/haoyun101/gjzq-design-mobile/main/resources/avatars/avatar-agent-orb.png`;不要 base64 内联。**取不到(离线 / 内网 / 画布不能引用外链)时如实标「智能体球未加载,无法验收」**,⛔ 不能用顶部小宝 `#gj-xb` 顶替(`ICONS.md` 禁止两者互换)
 
 ## 常用类名
 
@@ -55,4 +57,4 @@ Figma 原子「原子-底部公告栏」(编码见 `figma-codes.json` → C03 �
 - 本文件、`component-quickcards.md`、`library-index.json` 都无法回答具体结构问题
 - 需要像素级自检且必须确认内部实现细节
 
-生成页面时只要能识别“一级页面底导 = bottom-info-bar”,并在 BOM 中钉到该文件即可。
+选型阶段读本说明即可;装配时复用 `bottom-info-bar.html` 的结构、组件样式和所需交互,保留外层 `gj-c03-ib` 及依赖,按需定位片段,不必默认通读全文。BOM 钉到该文件只是第一步,不等于已经复用。

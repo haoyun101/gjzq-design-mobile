@@ -9,59 +9,77 @@
   /* SP/RD · 750px */
   --SP0:0px; --SP1:4px; --SP2:8px; --SP3:12px; --SP4:16px; --SP5:20px; --SP6:24px; --SP7:32px; --SP8:40px; --SP9:60px; --SP10:80px; --RD0:0px; --RD1:4px; --RD2:8px; --RD3:12px; --RD4:16px; --RD5:20px; --RD6:24px; --RD7:32px; --RD8:40px; --RD9:999px; --RD10:6px;
 
- --line:#E6E8EC; --CT1:var(--H9); --CT3:var(--H8); --CT4:var(--H7); --bg:#F6F7F9; --CP0:var(--R6); --CI4:var(--H6); }
-  *{box-sizing:border-box}
-  body{margin:var(--SP0);background:var(--bg);color:var(--CT1);
+ --line:#EEEEEE; --CT1:var(--H9); --CT3:var(--H8); --CT4:var(--H7); --bg:#F6F7F9; --CP0:var(--R6); --CI4:var(--H6); }
+  :where(.gj-c12), :where(.gj-c12) *{box-sizing:border-box}
+  body:where(.gj-c12){margin:var(--SP0);background:var(--bg);color:var(--CT1);
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased;padding:var(--SP7) var(--SP5) var(--SP9)}
-  .wrap{max-width:760px;margin:var(--SP0) auto}
-  .top{font-size:13px;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP1)}
-  h1{font-size:var(--S8-CN);font-weight:600;margin:var(--SP0) var(--SP0) 0}
-  .sub{font-size:13px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP1)}
-  .onenote{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP6)}
+  :where(.gj-c12) .wrap{max-width:760px;margin:var(--SP0) auto}
+  :where(.gj-c12) .top{font-size:13px;color:var(--CT3);margin:var(--SP0) var(--SP0) var(--SP1)}
+  
+  :where(.gj-c12) .sub{font-size:13px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP1)}
+  :where(.gj-c12) .onenote{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP6)}
   /* 一级:章 */
-  .sec{margin:var(--SP0) var(--SP0) var(--SP7)}
-  .sech{display:flex;align-items:baseline;gap:var(--SP2);margin:var(--SP0) var(--SP0) var(--SP1);padding-left:var(--SP3);border-left:4px solid var(--CP0)}
-  .sech b{font-size:16px;font-weight:600;color:var(--CT1)}
-  .sech span{font-size:12px;color:var(--CT4)}
-  .secsub{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP3);padding-left:var(--SP4)}
+  :where(.gj-c12) .sec{margin:var(--SP0) var(--SP0) var(--SP7)}
+  :where(.gj-c12) .sech{display:flex;align-items:baseline;gap:var(--SP2);margin:var(--SP0) var(--SP0) var(--SP1);padding-left:var(--SP3);border-left:4px solid var(--CP0)}
+  
+  :where(.gj-c12) .sech span{font-size:12px;color:var(--CT4)}
+  :where(.gj-c12) .secsub{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP3);padding-left:var(--SP4)}
   /* 二级:卡 */
-  .card{background:var(--CB1);border:1px solid var(--line);border-radius:var(--RD3);padding:var(--SP4) var(--SP5) var(--SP3);margin:var(--SP0) var(--SP0) var(--SP3)}
-  .h{font-size:13px;font-weight:600;margin:var(--SP0) var(--SP0) var(--SP1);color:var(--CT1)}
-  .hsub{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP3)}
-  .cap{font-size:12px;color:var(--CT3);line-height:1.8;margin:var(--SP2) var(--SP0) var(--SP0)}
-  .cap b{color:var(--CT1)}
-  .tok{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:var(--CB2);color:var(--CT3);padding:0 var(--SP1);border-radius:var(--RD1)}
-  .badge{display:inline-block;font-size:11px;color:var(--CT6);background:var(--R6);border-radius:var(--RD9);padding:0 var(--SP2);margin-left:var(--SP1);vertical-align:middle}
-  .badge.g{background:var(--H6)}
-  .rule{font-size:12px;color:var(--CT3);line-height:1.9;margin:var(--SP0)}
-  .rule b{color:var(--CT1)}
-  .rule li{margin:0 var(--SP0)}
-  .cell{display:flex;flex-direction:column;align-items:center}
-  .lab{font-family:"PingFang SC",sans-serif;color:var(--CT3);text-align:center;line-height:var(--S7-CN-lh);font-size:var(--S7-CN);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:var(--SP2)}
-  .row{display:flex;align-items:flex-start}
-  .sb{position:relative;overflow:hidden;background:var(--CB1);border:1px dashed var(--line);border-radius:var(--RD2)}
-  .si{transform-origin:top left}
-  .static750{display:flex;flex-direction:column;gap:var(--SP6);padding:var(--SP4) var(--SP0);zoom:.9}
-  .static750>div{width:750px;flex:none}
-  .scroller{display:flex;gap:14px;overflow-x:auto;padding:var(--SP1) 2px 2px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
-  .scroller::-webkit-scrollbar{height:0}
-  .ccell{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:84px;scroll-snap-align:start}
-  .clab{font-size:14px;color:var(--CT3);margin-top:var(--SP1);text-align:center;white-space:nowrap}
-  .track{height:6px;width:60px;border-radius:var(--RD9);background:rgba(204,204,204,.5);position:relative;margin:var(--SP3) auto 0}
-  .bar{position:absolute;top:0;bottom:0;left:0;width:42%;border-radius:var(--RD9);background:var(--CP0);transition:left .1s linear}
-  .bar.rb{transition:left .34s cubic-bezier(.34,1.3,.64,1)}
+  :where(.gj-c12) .card{background:var(--CB1);border:1px solid var(--line);border-radius:var(--RD3);padding:var(--SP4) var(--SP5) var(--SP3);margin:var(--SP0) var(--SP0) var(--SP3)}
+  
+  :where(.gj-c12) .hsub{font-size:12px;color:var(--CT4);margin:var(--SP0) var(--SP0) var(--SP3)}
+  :where(.gj-c12) .cap{font-size:12px;color:var(--CT3);line-height:1.8;margin:var(--SP2) var(--SP0) var(--SP0)}
+  :where(.gj-c12) .cap b{color:var(--CT1)}
+  :where(.gj-c12) .tok{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:var(--CB2);color:var(--CT3);padding:0 var(--SP1);border-radius:var(--RD1)}
+  :where(.gj-c12) .badge{display:inline-block;font-size:11px;color:var(--CT6);background:var(--R6);border-radius:var(--RD9);padding:0 var(--SP2);margin-left:var(--SP1);vertical-align:middle}
+  :where(.gj-c12) .badge.g{background:var(--H6)}
+  :where(.gj-c12) .rule{font-size:12px;color:var(--CT3);line-height:1.9;margin:var(--SP0)}
+  :where(.gj-c12) .rule b{color:var(--CT1)}
+  :where(.gj-c12) .rule li{margin:0 var(--SP0)}
+  :where(.gj-c12) .cell{display:flex;flex-direction:column;align-items:center}
+  :where(.gj-c12) .lab{font-family:"PingFang SC",sans-serif;color:var(--CT3);text-align:center;line-height:var(--S7-CN-lh);font-size:var(--S7-CN);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:var(--SP2)}
+  :where(.gj-c12) .row{display:flex;align-items:flex-start}
+  :where(.gj-c12) .sb{position:relative;overflow:hidden;background:var(--CB1);border:1px dashed var(--line);border-radius:var(--RD2)}
+  :where(.gj-c12) .si{transform-origin:top left}
+  :where(.gj-c12) .static750{display:flex;flex-direction:column;gap:var(--SP6);padding:var(--SP4) var(--SP0);zoom:.9}
+  :where(.gj-c12) .static750>div{width:750px;flex:none}
+  :where(.gj-c12) .scroller{display:flex;gap:14px;overflow-x:auto;padding:var(--SP1) 2px 2px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  :where(.gj-c12) .scroller::-webkit-scrollbar{height:0}
+  :where(.gj-c12) .ccell{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:84px;scroll-snap-align:start}
+  :where(.gj-c12) .clab{font-size:14px;color:var(--CT3);margin-top:var(--SP1);text-align:center;white-space:nowrap}
+  :where(.gj-c12) .track{height:6px;width:60px;border-radius:var(--RD9);background:rgba(204,204,204,.5);position:relative;margin:var(--SP3) auto 0}
+  :where(.gj-c12) .bar{position:absolute;top:0;bottom:0;left:0;width:42%;border-radius:var(--RD9);background:var(--CP0);transition:left .1s linear}
+  :where(.gj-c12) .bar.rb{transition:left .34s cubic-bezier(.34,1.3,.64,1)}
+  /* C11 兜底 logo:白肤白色;黑肤 #373746(--CL2 黑肤值)带一层淡投影,同 slice_*_fallback-img-b.svg(v5.39.0) */
+  :where(.gj-c12){--gj-fb-logo:var(--CT6);--gj-fb-shadow:none}
+  [data-theme="dark"]:where(.gj-c12),[data-theme="dark"] :where(.gj-c12){--gj-fb-logo:var(--CL2);--gj-fb-shadow:drop-shadow(0 0 1px color-mix(in srgb,var(--H9) 8%,transparent))}
+  :where(.gj-c12) .fb-logo{display:block;filter:var(--gj-fb-shadow)}
+  /* 静态写法:白肤 / 黑肤各放一张 C11 兜底切图(-w / -b),按皮肤显示其一 */
+  :where(.gj-c12) .fb-b{display:none}
+  [data-theme="dark"]:where(.gj-c12) .fb-w,[data-theme="dark"] :where(.gj-c12) .fb-w{display:none}
+  [data-theme="dark"]:where(.gj-c12) .fb-b,[data-theme="dark"] :where(.gj-c12) .fb-b{display:inline}
 </style>
 <style>
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--CB1:#FFFFFF;--CB2:#F2F4F8;--CT3:#55555E;--CT6:#FFFFFF;--H6:#CCCCCC;--H7:#87878D;--H8:#55555E;--H9:#0F0F1B;--R6:#F93838;}
 </style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CT1:#DDDDDD;--CT3:#87878D;--CI4:#55555E;--CB1:#161824;--CB2:#0F0F1B;--CL2:#373746;}
+</style>
+<style data-demo>
+/* 只为演示(标注、小标题、开关条),不是组件规格;从参考实现摘样式时不要摘这一块 */
+:where(.gj-c12) h1{font-size:var(--S8-CN);font-weight:600;margin:var(--SP0) var(--SP0) 0}
+:where(.gj-c12) .sech b{font-size:16px;font-weight:600;color:var(--CT1)}
+:where(.gj-c12) .h{font-size:13px;font-weight:600;margin:var(--SP0) var(--SP0) var(--SP1);color:var(--CT1)}
+</style>
 </head>
-<body>
+<body class="gj-c12">
 <div class="wrap">
   <p class="top">国金证券客户端设计系统 · 组件参考实现</p>
   <h1>图标宫格 / Icon Grid（金刚区）</h1>
-  <p class="sub">来源:佣金宝组件库 V2.0 · 直读真值重建 · 通用组件层 · C12 · 嵌套 C10 / C11 · 设计系统 v3.9.0</p>
+  <p class="sub">来源:佣金宝组件库 V2.0 · 直读真值重建 · 通用组件层 · C12 · 嵌套 C10 / C11</p>
   <p class="onenote">规范模板:演示 icon 槽统一用 C11 图标兜底(64 用 slice_all-func_fallback-img、88 用 slice_vip-serv_fallback-img,白肤)、文案统一用占位代称「名称」;真实使用时替换为渐变 SVG 图标与实际入口名。</p>
 
   <!-- 一、构件 -->
@@ -78,7 +96,7 @@
           <div style="font-size:12px;color:var(--CT3);margin-top:var(--SP2)"><b style="color:var(--CT1)">88px 档</b> · 盒 145×132 · icon 88 · 文案≤6字</div>
         </div>
       </div>
-      <p class="cap">icon = <b>固定正方形槽位</b>(圆角随上传图标自带)· icon↔文案 <span class="tok">8 / s-1</span> · 文案 <span class="tok">CT3 #55555E · S7 24/36</span> 居中单行 · <b>无点击/按压态</b>。</p>
+      <p class="cap">icon = <b>固定正方形槽位</b>(圆角随上传图标自带)· icon↔文案 <span class="tok">8 / SP2</span> · 文案 <span class="tok">CT3 #55555E · S7 24/36</span> 居中单行 · <b>无点击/按压态</b>。</p>
     </div>
   </div>
 
@@ -90,10 +108,10 @@
       <p class="h">2.0 静态写法 · 复制用(不依赖脚本)</p>
       <p class="hsub">下面四种是可直接复制的 DOM,750 原尺寸(本页外层为放进卡片缩到 0.9 显示,复制时只取内层);其余排布按本节数值替换列数 / 列间距 / 行数。图标位放业务图标(此处用 C11 图标兜底 <code>slice_all-func_fallback-img</code>)。本页其它示例由页尾脚本按同一套数值缩放生成,仅作演示。</p>
       <div class="static750">
-        <div style="padding:var(--SP0) var(--SP6)" data-gj-name="图标宫格-通栏-5列-1行" data-figma-key="fe7c73ad29632d067416cc80f603995cf798f09b"><div class="row" style="gap:3px"><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div>
-        <div style="padding:var(--SP0) var(--SP6)" data-gj-name="图标宫格-通栏-4列-1行" data-figma-key="69b4ace527cac34090a2815b4ddbf5781af3f4ce"><div class="row" style="gap:50px"><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div>
-        <div class="scroller" style="gap:var(--SP5);padding:var(--SP0) var(--SP6)" data-gj-name="图标宫格-侧滑" data-figma-key="20da2982e93efb954e77e7d033ecafb6d5261594"><div class="cell" style="flex:0 0 auto;width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div>
-        <div data-gj-name="图标宫格-通栏-5列-按页滑" data-figma-key="fe7c73ad29632d067416cc80f603995cf798f09b"><div class="scroller" style="gap:var(--SP0);padding:var(--SP0);scroll-snap-type:x mandatory"><div style="flex:0 0 750px;scroll-snap-align:start;padding:var(--SP0) var(--SP6)"><div class="row" style="gap:3px"><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div><div style="flex:0 0 750px;scroll-snap-align:start;padding:var(--SP0) var(--SP6)"><div class="row" style="gap:3px"><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div></div><div class="track"><div class="bar" style="width:50%"></div></div></div>
+        <div style="padding:var(--SP0) var(--SP6)" data-gj-name="图标宫格-标准5列" data-figma-key="fe7c73ad29632d067416cc80f603995cf798f09b"><div class="row" style="gap:3px"><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div>
+        <div style="padding:var(--SP0) var(--SP6)" data-gj-name="图标宫格-4列" data-figma-key="69b4ace527cac34090a2815b4ddbf5781af3f4ce"><div class="row" style="gap:50px"><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div>
+        <div class="scroller" style="gap:var(--SP5);padding:var(--SP0) var(--SP6)" data-gj-name="图标宫格-侧滑" data-figma-key="20da2982e93efb954e77e7d033ecafb6d5261594"><div class="cell" style="flex:0 0 auto;width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="flex:0 0 auto;width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div>
+        <div data-gj-name="图标宫格-标准5列" data-gj-note="同一变体,打开「显示分页符」" data-figma-key="fe7c73ad29632d067416cc80f603995cf798f09b"><div class="scroller" style="gap:var(--SP0);padding:var(--SP0);scroll-snap-type:x mandatory"><div style="flex:0 0 750px;scroll-snap-align:start;padding:var(--SP0) var(--SP6)"><div class="row" style="gap:3px"><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div><div style="flex:0 0 750px;scroll-snap-align:start;padding:var(--SP0) var(--SP6)"><div class="row" style="gap:3px"><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div><div class="cell" style="width:138px"><img class="fb-w" src="../icons/common/slice_all-func_fallback-img-w.svg" width="64" height="64" alt=""><img class="fb-b" src="../icons/common/slice_all-func_fallback-img-b.svg" width="64" height="64" alt=""><div class="lab" style="width:138px">名称</div></div></div></div></div><div class="track"><div class="bar" style="width:50%"></div></div></div>
       </div>
     </div>
 
@@ -149,7 +167,7 @@
       <p class="h">2.7 按页滑 · 多个图标整块翻页<span class="badge">带分页符 · 可滑动</span></p>
       <p class="hsub">以 5 列 × 1 行为例,一页 5 个整块翻 · 嵌套 C10 滑动分页符(宫格下方居中,间距 12)· <b>左右拖动试试</b></p>
       <div class="sb" id="sb-page"></div>
-      <p class="cap">滑动槽固定 60×6 r999 · 槽 <span class="tok">CI4 @50%</span> · 条 <span class="tok">CP0</span> · 条长 = 前屏 / 总长 · 到头/到底<b>回弹</b>。入口一屏放得下时不带分页符。</p>
+      <p class="cap">滑动槽固定 60×6 r999 · 槽 <span class="tok">CI4 @50%</span> · 条 <span class="tok">CP0</span> · 条长 = 槽宽 60 × 可视宽 ÷ 内容总宽(C10 公式) · 到头/到底<b>回弹</b>。入口一屏放得下时不带分页符。</p>
     </div>
   </div>
 
@@ -173,8 +191,8 @@
     <div class="card">
       <div style="display:flex;gap:var(--SP5);flex-wrap:wrap;font-size:12px;color:var(--CT3);line-height:1.6">
         <div>文案 <span class="tok">CT3 #55555E · S7 24/36</span></div>
-        <div>icon 底 <span class="tok">CB3 #F2F4F8</span></div>
-        <div>icon↔文案 <span class="tok">8 (s-1)</span></div>
+        <div>icon 兜底底块 <span class="tok">CB2 #F2F4F8</span>(同 C11 图标兜底)</div>
+        <div>icon↔文案 <span class="tok">8 (SP2)</span></div>
         <div>列间距 <span class="tok">5列 3 · 4列 50 · 侧滑 20</span></div>
         <div>边距 <span class="tok">24</span></div>
         <div>行距 <span class="tok">24</span></div>
@@ -195,8 +213,8 @@ function gjSpatial(value,kind){var map=kind==='RD'?{"0": "RD0", "4": "RD1", "8":
     var gid='p'+Math.random().toString(36).slice(2,8);
     var vip=size===88, inner=vip?size:Math.round(size*54/64), r=vip?999:Math.round(12*size/64), lg=Math.round(inner*0.625*100)/100;
     return '<div style="width:'+size+'px;height:'+size+'px;display:flex;align-items:center;justify-content:center"><div style="width:'+inner+'px;height:'+inner+'px;border-radius:'+gjSpatial(r,'RD')+';background:var(--CB2);display:flex;align-items:center;justify-content:center">'
-      +'<svg width="'+lg+'" height="'+lg+'" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="display:block">'
-      +'<defs><linearGradient id="'+gid+'" x1="30" y1="0" x2="30" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.3"/></linearGradient></defs>'
+      +'<svg class="fb-logo" width="'+lg+'" height="'+lg+'" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">'
+      +'<defs><linearGradient id="'+gid+'" x1="30" y1="0" x2="30" y2="60" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--gj-fb-logo)" stop-opacity="1"/><stop offset="1" style="stop-color:var(--gj-fb-logo)" stop-opacity="0.3"/></linearGradient></defs>'
       + LP.replace(/\{F\}/g,'url(#'+gid+')') + '</svg></div></div>';
   }
   function cell(label,w){var ico=w===88?88:64,box=w===88?145:138;
@@ -233,7 +251,7 @@ function gjSpatial(value,kind){var map=kind==='RD'?{"0": "RD0", "4": "RD1", "8":
     +'<div class="track" style="margin:var(--SP3) auto var(--SP0)"><div class="bar" id="bar"></div></div>',126,S);
   var sc=document.getElementById('scroller'), bar=document.getElementById('bar');
   function updateBar(){var max=sc.scrollWidth-sc.clientWidth;var ratio=sc.clientWidth/sc.scrollWidth;
-    var w=Math.max(ratio*100,18);var pos=max>0?sc.scrollLeft/max:0;
+    var w=ratio*100;   /* 按 C10 公式,不另设下限 */var pos=max>0?sc.scrollLeft/max:0;
     bar.style.width=w+'%';bar.style.left=(pos*(100-w))+'%';}
   var rb;
   sc.addEventListener('scroll',function(){bar.classList.remove('rb');updateBar();

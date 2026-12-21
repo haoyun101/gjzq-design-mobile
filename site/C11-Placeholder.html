@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>占位图 · 国金证券客户端设计系统</title>
-<meta name="generator" content="国金 DS 可视化站 v4.0.2">
+<meta name="generator" content="国金 DS 可视化站 v4.1.0">
 
 <style>
 @font-face{font-family:"GJTypeDisplay";src:url(assets/fonts/GJTypeDisplay-Regular.ttf) format("truetype");font-weight:400}
@@ -130,6 +130,9 @@ a{color:#2B73FF;text-decoration:none}a:hover{color:#1F5BD6}
   -webkit-font-smoothing: antialiased;
 }
 .icf_func_adv-opin:before { content: "\e665"; } 
+.icf_func_result-icon-fail:before { content: "\e65e"; } 
+.icf_func_result-icon-proc:before { content: "\e65f"; } 
+.icf_func_result-icon-suc:before { content: "\e65b"; } 
 .icf_func_sort-asc:before { content: "\e65d"; } 
 .icf_func_sort-def:before { content: "\e660"; } 
 .icf_func_sort-desc:before { content: "\e663"; } 
@@ -214,6 +217,7 @@ a{color:#2B73FF;text-decoration:none}a:hover{color:#1F5BD6}
 .dk{background-color:#121215!important;color:#F0F0F3!important;color-scheme:dark}
 .dk .sel-st{background-color:#202026!important;border-color:#3A3A42!important;color:#F0F0F3!important}
 .dk select,.dk input{color-scheme:dark}
+.sk-w{display:inline-flex}.sk-b{display:none!important}.dk .sk-w{display:none!important}.dk .sk-b{display:inline-flex!important}
 .dk [style*="box-shadow: 0 "]:not(.keep):not(.dsx *){box-shadow:none!important}
 </style>
 
@@ -279,10 +283,10 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <h2 style="margin: 0; font: 500 26px/36px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9)">比例 <span style="color: var(--g-ink5); font-weight: 400">/ Ratio</span></h2>
 <span style="font: 400 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5)">5 种比例 · 按场景等比缩放 · 取整</span>
 </div>
-<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.21.0</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.39.0</span></div>
 </div>
 
-<p style="margin: 0; font: 400 15px/26px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); max-width: 900px"><b style='font-weight:500;color:var(--g-ink9)'>16:9</b> 资讯缩略图、视频 / 直播封面;<b style='font-weight:500;color:var(--g-ink9)'>16:11</b> 资讯缩略图;<b style='font-weight:500;color:var(--g-ink9)'>1:1</b> 板块 / 行业小图位;<b style='font-weight:500;color:var(--g-ink9)'>3:4</b> 课程、栏目竖版封面;<b style='font-weight:500;color:var(--g-ink9)'>2.03:1</b> 运营横幅。基准宽 240,比例固定,算出小数时四舍五入取整。</p>
+<p style="margin: 0; font: 400 15px/26px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); max-width: 900px"><b style='font-weight:500;color:var(--g-ink9)'>16:9</b> 视频 / 直播封面、大图资讯;<b style='font-weight:500;color:var(--g-ink9)'>16:11</b> 资讯列表缩略图(C20 常规资讯固定用它);<b style='font-weight:500;color:var(--g-ink9)'>1:1</b> 板块 / 行业小图位;<b style='font-weight:500;color:var(--g-ink9)'>3:4</b> 课程、栏目竖版封面;<b style='font-weight:500;color:var(--g-ink9)'>2.03:1</b> 运营横幅。基准宽 240,比例固定,算出小数时四舍五入取整。</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px"><div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--g-bline); border-radius: 16px; overflow: hidden; background: var(--g-card)">
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">默认图片 · 基准尺寸(真实图片就绪时显示,这里用斜纹示意)</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1);  align-items: flex-end; gap: var(--SP8); zoom: 0.5"><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 135px; background: repeating-linear-gradient(45deg, #E2E6EE 0 12px, #ECEFF4 12px 24px); flex: none"></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">16:9 · 240×135</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 165px; background: repeating-linear-gradient(45deg, #E2E6EE 0 12px, #ECEFF4 12px 24px); flex: none"></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">16:11 · 240×165</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 240px; background: repeating-linear-gradient(45deg, #E2E6EE 0 12px, #ECEFF4 12px 24px); flex: none"></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">1:1 · 240×240</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 320px; background: repeating-linear-gradient(45deg, #E2E6EE 0 12px, #ECEFF4 12px 24px); flex: none"></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">3:4 · 240×320</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 118px; background: repeating-linear-gradient(45deg, #E2E6EE 0 12px, #ECEFF4 12px 24px); flex: none"></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">2.03:1 · 240×118</span></div></div></div></div>
@@ -290,70 +294,70 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">兜底-白 · 基准尺寸</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1);  align-items: flex-end; gap: var(--SP8); zoom: 0.5"><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 135px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u85_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u85_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u1_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u1_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u85_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u1_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u85_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u1_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">16:9 · 240×135</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 165px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u86_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u86_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u2_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u2_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u86_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u2_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u86_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u2_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">16:11 · 240×165</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 240px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u87_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u87_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u3_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u3_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u87_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u3_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u87_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u3_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">1:1 · 240×240</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 320px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u88_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u88_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u4_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u4_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u88_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u4_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u88_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u4_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div><span style="font: 400 22px/32px SF Mono, Menlo, Consolas, monospace; color: var(--g-ink5)">3:4 · 240×320</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP3)"><div style="width: 240px; height: 118px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u89_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u89_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u5_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u5_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u89_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u5_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u89_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u5_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
@@ -366,7 +370,7 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <h2 style="margin: 0; font: 500 26px/36px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9)">样式与兜底 logo <span style="color: var(--g-ink5); font-weight: 400">/ Style & Logo</span></h2>
 <span style="font: 400 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5)">兜底-白 · 兜底-黑 · 标准版 / 放大版</span>
 </div>
-<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.21.0</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.39.0</span></div>
 </div>
 
 <p style="margin: 0; font: 400 15px/26px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); max-width: 900px">加载中或失败时用兜底:浅色页面用<b style='font-weight:500;color:var(--g-ink9)'>兜底-白</b>(#FFFFFF → #F2F4F8 渐变),深色页面用<b style='font-weight:500;color:var(--g-ink9)'>兜底-黑</b>(#161824 → #0F0F1B);底色是切图固定色,<b style='font-weight:500;color:var(--g-ink9)'>不随页面主题翻转</b>。logo 在显示区正中:最短边 ≤ 240 用标准版(圆盘 100 / logo 62.5),> 240 用放大版(圆盘 160 / logo 100);最短边 < 100(如 96 的活动入口)时圆盘 = 最短边 × 62.5%,logo 同比缩放。logo 资产本身就是圆盘,直接放,不用再裁。</p>
@@ -374,40 +378,40 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">兜底logo-白肤 / 黑肤 · 标准版(圆盘 100)/ 放大版(圆盘 160)· 资产本身就是圆盘,直接放</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1); min-height: 220px; gap: 48px; zoom: 0.5"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u90_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u90_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u6_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u6_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u90_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u6_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u90_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u6_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span><span style="width: 160px; height: 160px; display: block; flex: none"><svg style="width: 160px; height: 160px; display: block; flex: none;" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="80" cy="80" r="80" fill="#F2F4F8"/>
-<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u91_paint0_linear_21431_1763)"/>
-<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u91_paint1_linear_21431_1763)"/>
+<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u7_paint0_linear_21431_1763)"/>
+<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u7_paint1_linear_21431_1763)"/>
 <defs>
-<linearGradient id="u91_paint0_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u7_paint0_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u91_paint1_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u7_paint1_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#0F0F1B"/>
-<g filter="url(#u92_filter0_d_21808_13347)">
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u92_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u92_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
+<g filter="url(#u8_filter0_d_21808_13347)">
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u8_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u8_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u92_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u8_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -417,23 +421,23 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21808_13347"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21808_13347" result="shape"/>
 </filter>
-<linearGradient id="u92_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u8_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u92_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u8_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span><span style="width: 160px; height: 160px; display: block; flex: none"><svg style="width: 160px; height: 160px; display: block; flex: none;" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="80" cy="80" r="80" fill="#0F0F1B"/>
-<g filter="url(#u93_filter0_d_21431_1765)">
-<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u93_paint0_linear_21431_1765)" shape-rendering="crispEdges"/>
-<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u93_paint1_linear_21431_1765)" shape-rendering="crispEdges"/>
+<g filter="url(#u9_filter0_d_21431_1765)">
+<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u9_paint0_linear_21431_1765)" shape-rendering="crispEdges"/>
+<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u9_paint1_linear_21431_1765)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u93_filter0_d_21431_1765" x="25.9677" y="25.9677" width="108.065" height="108.065" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u9_filter0_d_21431_1765" x="25.9677" y="25.9677" width="108.065" height="108.065" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -443,11 +447,11 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21431_1765"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21431_1765" result="shape"/>
 </filter>
-<linearGradient id="u93_paint0_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u9_paint0_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u93_paint1_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u9_paint1_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
@@ -457,28 +461,28 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">兜底-白 · 标准版(最短边 ≤ 240)</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1); zoom: 0.5"><div style="width: 240px; height: 135px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u94_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u94_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u10_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u10_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u94_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u10_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u94_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u10_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div><div style="width: 240px; height: 240px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u95_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u95_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u11_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u11_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u95_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u11_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u95_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u11_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
@@ -487,12 +491,12 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">兜底-黑 · 标准版</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1); zoom: 0.5"><div style="width: 240px; height: 135px; background: linear-gradient(180deg, #161824, #0F0F1B);  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#0F0F1B"/>
-<g filter="url(#u96_filter0_d_21808_13347)">
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u96_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u96_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
+<g filter="url(#u12_filter0_d_21808_13347)">
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u12_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u12_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u96_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u12_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -502,23 +506,23 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21808_13347"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21808_13347" result="shape"/>
 </filter>
-<linearGradient id="u96_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u12_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u96_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u12_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div><div style="width: 240px; height: 240px; background: linear-gradient(180deg, #161824, #0F0F1B);  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#0F0F1B"/>
-<g filter="url(#u97_filter0_d_21808_13347)">
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u97_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u97_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
+<g filter="url(#u13_filter0_d_21808_13347)">
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u13_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u13_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u97_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u13_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -528,11 +532,11 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21808_13347"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21808_13347" result="shape"/>
 </filter>
-<linearGradient id="u97_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u13_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u97_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u13_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
@@ -542,14 +546,14 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">放大版 · 最短边 > 240(702×395)</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1); zoom: 0.5"><div style="width: 702px; height: 395px; background: linear-gradient(180deg, var(--g-card), var(--g-chip));  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 160px; height: 160px; display: block; flex: none"><svg style="width: 160px; height: 160px; display: block; flex: none;" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="80" cy="80" r="80" fill="#F2F4F8"/>
-<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u98_paint0_linear_21431_1763)"/>
-<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u98_paint1_linear_21431_1763)"/>
+<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u14_paint0_linear_21431_1763)"/>
+<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u14_paint1_linear_21431_1763)"/>
 <defs>
-<linearGradient id="u98_paint0_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u14_paint0_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u98_paint1_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u14_paint1_linear_21431_1763" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
@@ -558,12 +562,12 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">放大版 · 兜底-黑</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1); zoom: 0.5"><div style="width: 702px; height: 395px; background: linear-gradient(180deg, #161824, #0F0F1B);  overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 160px; height: 160px; display: block; flex: none"><svg style="width: 160px; height: 160px; display: block; flex: none;" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="80" cy="80" r="80" fill="#0F0F1B"/>
-<g filter="url(#u99_filter0_d_21431_1765)">
-<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u99_paint0_linear_21431_1765)" shape-rendering="crispEdges"/>
-<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u99_paint1_linear_21431_1765)" shape-rendering="crispEdges"/>
+<g filter="url(#u15_filter0_d_21431_1765)">
+<path d="M104.983 70.0088C113.27 70.0088 119.989 63.2914 119.989 55.0052C119.989 46.7189 113.27 40.0016 104.983 40.0016C96.6959 40.0016 89.9778 46.7189 89.9778 55.0052C89.9778 63.2914 96.6959 70.0088 104.983 70.0088Z" fill="url(#u15_paint0_linear_21431_1765)" shape-rendering="crispEdges"/>
+<path d="M99.9818 72.7316V93.7686C99.9818 97.2196 97.1804 100.021 93.729 100.026H66.2122C62.7607 100.021 59.9594 97.2196 59.9594 93.7686V66.261C59.9594 62.81 62.7607 60.009 66.2122 60.0031H87.2517L97.0859 33.0214C71.1352 23.5902 42.4541 36.9747 33.0217 62.9222C23.5894 88.8698 36.9755 117.547 62.9262 126.979C88.8769 136.41 117.558 123.025 126.99 97.0778C131.003 86.0452 131.003 73.9548 126.99 62.9222L99.9818 72.7316Z" fill="url(#u15_paint1_linear_21431_1765)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u99_filter0_d_21431_1765" x="25.9677" y="25.9677" width="108.065" height="108.065" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u15_filter0_d_21431_1765" x="25.9677" y="25.9677" width="108.065" height="108.065" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -573,11 +577,11 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21431_1765"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21431_1765" result="shape"/>
 </filter>
-<linearGradient id="u99_paint0_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u15_paint0_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u99_paint1_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
+<linearGradient id="u15_paint1_linear_21431_1765" x1="80" y1="30" x2="80" y2="130" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
@@ -590,7 +594,7 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <h2 style="margin: 0; font: 500 26px/36px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9)">图标兜底 <span style="color: var(--g-ink5); font-weight: 400">/ Icon Fallback</span></h2>
 <span style="font: 400 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5)">图标位先用图标库里对应的兜底</span>
 </div>
-<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.21.0</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.39.0</span></div>
 </div>
 
 <p style="margin: 0; font: 400 15px/26px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); max-width: 900px">每个图标兜底 = 一个缩小的兜底 logo:底块居中在外框里,logo 占底块 62.5%。白肤底 CB2,黑肤 #0F0F1B。VIP 服务 88 白肤沿用旧名,黑肤用 -b 版;黑肤放在 CB1 深卡(#161824)上看。图标位按尺寸和类型找对应兜底,都对不上时才用 图片-1:1 兜底并由图标位裁切。头像位优先用头像组件(C34)自带的占位。</p>
@@ -598,70 +602,70 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">白肤</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1);  align-items: flex-start; zoom: 0.5"><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 64px; height: 64px; display: block; flex: none;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="5" y="5" width="54" height="54" rx="12" fill="#F2F4F8"/>
-<path d="M40.4318 28.628C43.2288 28.628 45.4962 26.3609 45.4962 23.5642C45.4962 20.7676 43.2288 18.5005 40.4318 18.5005C37.6349 18.5005 35.3675 20.7676 35.3675 23.5642C35.3675 26.3609 37.6349 28.628 40.4318 28.628Z" fill="url(#u100_paint0_linear_17834_53052)"/>
-<path d="M38.7438 29.5469V36.6469C38.7438 37.8116 37.7984 38.7569 36.6335 38.7589H27.3466C26.1817 38.7569 25.2363 37.8116 25.2363 36.6469V27.3631C25.2363 26.1984 26.1817 25.253 27.3466 25.251H34.4474L37.7665 16.1447C29.0081 12.9617 19.3282 17.4789 16.1448 26.2363C12.9614 34.9936 17.4792 44.6723 26.2376 47.8553C34.996 51.0383 44.6758 46.521 47.8592 37.7637C49.2136 34.0402 49.2136 29.9598 47.8592 26.2363L38.7438 29.5469Z" fill="url(#u100_paint1_linear_17834_53052)"/>
+<path d="M40.4318 28.628C43.2288 28.628 45.4962 26.3609 45.4962 23.5642C45.4962 20.7676 43.2288 18.5005 40.4318 18.5005C37.6349 18.5005 35.3675 20.7676 35.3675 23.5642C35.3675 26.3609 37.6349 28.628 40.4318 28.628Z" fill="url(#u16_paint0_linear_17834_53052)"/>
+<path d="M38.7438 29.5469V36.6469C38.7438 37.8116 37.7984 38.7569 36.6335 38.7589H27.3466C26.1817 38.7569 25.2363 37.8116 25.2363 36.6469V27.3631C25.2363 26.1984 26.1817 25.253 27.3466 25.251H34.4474L37.7665 16.1447C29.0081 12.9617 19.3282 17.4789 16.1448 26.2363C12.9614 34.9936 17.4792 44.6723 26.2376 47.8553C34.996 51.0383 44.6758 46.521 47.8592 37.7637C49.2136 34.0402 49.2136 29.9598 47.8592 26.2363L38.7438 29.5469Z" fill="url(#u16_paint1_linear_17834_53052)"/>
 <defs>
-<linearGradient id="u100_paint0_linear_17834_53052" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
+<linearGradient id="u16_paint0_linear_17834_53052" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u100_paint1_linear_17834_53052" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
+<linearGradient id="u16_paint1_linear_17834_53052" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg><span style="font: 400 22px/32px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5); text-align: center">64 图标 · 宫格 / 一级 icon / 列表</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 88px; height: 88px; display: block; flex: none;" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 44C0 19.6995 19.6995 0 44 0C68.3005 0 88 19.6995 88 44C88 68.3005 68.3005 88 44 88C19.6995 88 0 68.3005 0 44Z" fill="#F2F4F8"/>
-<path d="M57.7408 38.5048C62.2988 38.5048 65.9938 34.8103 65.9938 30.2528C65.9938 25.6954 62.2988 22.0009 57.7408 22.0009C53.1828 22.0009 49.4878 25.6954 49.4878 30.2528C49.4878 34.8103 53.1828 38.5048 57.7408 38.5048Z" fill="url(#u101_paint0_linear_17834_52993)"/>
-<path d="M54.99 40.0024V51.5727C54.99 53.4708 53.4492 55.0113 51.551 55.0146H36.4167C34.5184 55.0113 32.9777 53.4708 32.9777 51.5727V36.4435C32.9777 34.5455 34.5184 33.0049 36.4167 33.0017H47.9884L53.3972 18.1618C39.1243 12.9746 23.3497 20.3361 18.162 34.6072C12.9742 48.8784 20.3365 64.6511 34.6094 69.8382C48.8823 75.0254 64.6569 67.6639 69.8447 53.3928C72.0518 47.3248 72.0518 40.6752 69.8447 34.6072L54.99 40.0024Z" fill="url(#u101_paint1_linear_17834_52993)"/>
+<path d="M57.7408 38.5048C62.2988 38.5048 65.9938 34.8103 65.9938 30.2528C65.9938 25.6954 62.2988 22.0009 57.7408 22.0009C53.1828 22.0009 49.4878 25.6954 49.4878 30.2528C49.4878 34.8103 53.1828 38.5048 57.7408 38.5048Z" fill="url(#u17_paint0_linear_17834_52993)"/>
+<path d="M54.99 40.0024V51.5727C54.99 53.4708 53.4492 55.0113 51.551 55.0146H36.4167C34.5184 55.0113 32.9777 53.4708 32.9777 51.5727V36.4435C32.9777 34.5455 34.5184 33.0049 36.4167 33.0017H47.9884L53.3972 18.1618C39.1243 12.9746 23.3497 20.3361 18.162 34.6072C12.9742 48.8784 20.3365 64.6511 34.6094 69.8382C48.8823 75.0254 64.6569 67.6639 69.8447 53.3928C72.0518 47.3248 72.0518 40.6752 69.8447 34.6072L54.99 40.0024Z" fill="url(#u17_paint1_linear_17834_52993)"/>
 <defs>
-<linearGradient id="u101_paint0_linear_17834_52993" x1="44" y1="16.5" x2="44" y2="71.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u17_paint0_linear_17834_52993" x1="44" y1="16.5" x2="44" y2="71.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u101_paint1_linear_17834_52993" x1="44" y1="16.5" x2="44" y2="71.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u17_paint1_linear_17834_52993" x1="44" y1="16.5" x2="44" y2="71.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg><span style="font: 400 22px/32px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5); text-align: center">88 图标 · 增值 icon</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 48px; height: 48px; display: block; flex: none;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="4" y="4" width="40" height="40" rx="8" fill="#F2F4F8"/>
-<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u102_paint0_linear_17834_53020)"/>
-<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2174 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u102_paint1_linear_17834_53020)"/>
+<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u18_paint0_linear_17834_53020)"/>
+<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2174 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u18_paint1_linear_17834_53020)"/>
 <defs>
-<linearGradient id="u102_paint0_linear_17834_53020" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u18_paint0_linear_17834_53020" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u102_paint1_linear_17834_53020" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u18_paint1_linear_17834_53020" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg><span style="font: 400 22px/32px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5); text-align: center">48 切图 · 导航 icon</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 48px; height: 48px; display: block; flex: none;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="4" y="4" width="40" height="40" rx="8" fill="#F2F4F8"/>
-<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u103_paint0_linear_26767_5090)"/>
-<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2174 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u103_paint1_linear_26767_5090)"/>
+<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u19_paint0_linear_26767_5090)"/>
+<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2174 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u19_paint1_linear_26767_5090)"/>
 <defs>
-<linearGradient id="u103_paint0_linear_26767_5090" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u19_paint0_linear_26767_5090" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u103_paint1_linear_26767_5090" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u19_paint1_linear_26767_5090" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg><span style="font: 400 22px/32px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5); text-align: center">导航栏 icf</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 48px; height: 48px; display: block; flex: none;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="4" y="4" width="40" height="40" rx="8" fill="#F2F4F8"/>
-<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u104_paint0_linear_26767_5093)"/>
-<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2174 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u104_paint1_linear_26767_5093)"/>
+<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u20_paint0_linear_26767_5093)"/>
+<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2174 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u20_paint1_linear_26767_5093)"/>
 <defs>
-<linearGradient id="u104_paint0_linear_26767_5093" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u20_paint0_linear_26767_5093" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u104_paint1_linear_26767_5093" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u20_paint1_linear_26767_5093" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
@@ -670,12 +674,12 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">黑肤 · 放在深色卡片(#161824)上</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: #161824;  align-items: flex-start; zoom: 0.5"><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 64px; height: 64px; display: block; flex: none;" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="5" y="5" width="54" height="54" rx="12" fill="#0F0F1B"/>
-<g filter="url(#u105_filter0_d_17973_18958)">
-<path d="M40.4318 28.628C43.2288 28.628 45.4962 26.3609 45.4962 23.5642C45.4962 20.7676 43.2288 18.5005 40.4318 18.5005C37.6349 18.5005 35.3675 20.7676 35.3675 23.5642C35.3675 26.3609 37.6349 28.628 40.4318 28.628Z" fill="url(#u105_paint0_linear_17973_18958)" shape-rendering="crispEdges"/>
-<path d="M38.7438 29.5469V36.6469C38.7438 37.8116 37.7984 38.7569 36.6335 38.7589H27.3466C26.1817 38.7569 25.2363 37.8116 25.2363 36.6469V27.3631C25.2363 26.1984 26.1817 25.253 27.3466 25.251H34.4474L37.7665 16.1447C29.0081 12.9617 19.3282 17.4789 16.1448 26.2363C12.9614 34.9936 17.4792 44.6723 26.2376 47.8553C34.996 51.0383 44.6758 46.5211 47.8592 37.7637C49.2136 34.0402 49.2136 29.9598 47.8592 26.2363L38.7438 29.5469Z" fill="url(#u105_paint1_linear_17973_18958)" shape-rendering="crispEdges"/>
+<g filter="url(#u21_filter0_d_17973_18958)">
+<path d="M40.4318 28.628C43.2288 28.628 45.4962 26.3609 45.4962 23.5642C45.4962 20.7676 43.2288 18.5005 40.4318 18.5005C37.6349 18.5005 35.3675 20.7676 35.3675 23.5642C35.3675 26.3609 37.6349 28.628 40.4318 28.628Z" fill="url(#u21_paint0_linear_17973_18958)" shape-rendering="crispEdges"/>
+<path d="M38.7438 29.5469V36.6469C38.7438 37.8116 37.7984 38.7569 36.6335 38.7589H27.3466C26.1817 38.7569 25.2363 37.8116 25.2363 36.6469V27.3631C25.2363 26.1984 26.1817 25.253 27.3466 25.251H34.4474L37.7665 16.1447C29.0081 12.9617 19.3282 17.4789 16.1448 26.2363C12.9614 34.9936 17.4792 44.6723 26.2376 47.8553C34.996 51.0383 44.6758 46.5211 47.8592 37.7637C49.2136 34.0402 49.2136 29.9598 47.8592 26.2363L38.7438 29.5469Z" fill="url(#u21_paint1_linear_17973_18958)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u105_filter0_d_17973_18958" x="13.7641" y="13.7641" width="36.4718" height="36.4718" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u21_filter0_d_17973_18958" x="13.7641" y="13.7641" width="36.4718" height="36.4718" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -685,23 +689,23 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_17973_18958"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_17973_18958" result="shape"/>
 </filter>
-<linearGradient id="u105_paint0_linear_17973_18958" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
+<linearGradient id="u21_paint0_linear_17973_18958" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u105_paint1_linear_17973_18958" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
+<linearGradient id="u21_paint1_linear_17973_18958" x1="32" y1="15.125" x2="32" y2="48.875" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 88px; height: 88px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#0F0F1B"/>
-<g filter="url(#u106_filter0_d_21808_13347)">
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u106_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u106_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
+<g filter="url(#u22_filter0_d_21808_13347)">
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u22_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u22_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u106_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u22_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -711,23 +715,23 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21808_13347"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21808_13347" result="shape"/>
 </filter>
-<linearGradient id="u106_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u22_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u106_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u22_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 48px; height: 48px; display: block; flex: none;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="4" y="4" width="40" height="40" rx="8" fill="#0F0F1B"/>
-<g filter="url(#u107_filter0_d_17834_53031)">
-<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u107_paint0_linear_17834_53031)" shape-rendering="crispEdges"/>
-<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2175 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u107_paint1_linear_17834_53031)" shape-rendering="crispEdges"/>
+<g filter="url(#u23_filter0_d_17834_53031)">
+<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u23_paint0_linear_17834_53031)" shape-rendering="crispEdges"/>
+<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2175 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u23_paint1_linear_17834_53031)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u107_filter0_d_17834_53031" x="10.4919" y="10.4919" width="27.0161" height="27.0161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u23_filter0_d_17834_53031" x="10.4919" y="10.4919" width="27.0161" height="27.0161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -737,23 +741,23 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_17834_53031"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_17834_53031" result="shape"/>
 </filter>
-<linearGradient id="u107_paint0_linear_17834_53031" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u23_paint0_linear_17834_53031" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u107_paint1_linear_17834_53031" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u23_paint1_linear_17834_53031" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 48px; height: 48px; display: block; flex: none;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="4" y="4" width="40" height="40" rx="8" fill="#0F0F1B"/>
-<g filter="url(#u108_filter0_d_26767_5091)">
-<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u108_paint0_linear_26767_5091)" shape-rendering="crispEdges"/>
-<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2175 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u108_paint1_linear_26767_5091)" shape-rendering="crispEdges"/>
+<g filter="url(#u24_filter0_d_26767_5091)">
+<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u24_paint0_linear_26767_5091)" shape-rendering="crispEdges"/>
+<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2175 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u24_paint1_linear_26767_5091)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u108_filter0_d_26767_5091" x="10.4919" y="10.4919" width="27.0161" height="27.0161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u24_filter0_d_26767_5091" x="10.4919" y="10.4919" width="27.0161" height="27.0161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -763,23 +767,23 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_26767_5091"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_26767_5091" result="shape"/>
 </filter>
-<linearGradient id="u108_paint0_linear_26767_5091" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u24_paint0_linear_26767_5091" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u108_paint1_linear_26767_5091" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u24_paint1_linear_26767_5091" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></div><div style="display: flex; flex-direction: column; align-items: center; gap: var(--SP4); width: 240px"><svg style="width: 48px; height: 48px; display: block; flex: none;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="4" y="4" width="40" height="40" rx="8" fill="#0F0F1B"/>
-<g filter="url(#u109_filter0_d_26767_5094)">
-<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u109_paint0_linear_26767_5094)" shape-rendering="crispEdges"/>
-<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2175 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u109_paint1_linear_26767_5094)" shape-rendering="crispEdges"/>
+<g filter="url(#u25_filter0_d_26767_5094)">
+<path d="M30.2458 21.5022C32.3176 21.5022 33.9972 19.8229 33.9972 17.7513C33.9972 15.6797 32.3176 14.0004 30.2458 14.0004C28.174 14.0004 26.4944 15.6797 26.4944 17.7513C26.4944 19.8229 28.174 21.5022 30.2458 21.5022Z" fill="url(#u25_paint0_linear_26767_5094)" shape-rendering="crispEdges"/>
+<path d="M28.9954 22.1829V27.4421C28.9954 28.3049 28.2951 29.0051 27.4323 29.0066H20.553C19.6902 29.0051 18.9899 28.3049 18.9899 27.4421V20.5652C18.9899 19.7025 19.6902 19.0022 20.553 19.0008H25.8129L28.2715 12.2553C21.7838 9.89755 14.6135 13.2437 12.2554 19.7306C9.89735 26.2175 13.2439 33.3869 19.7316 35.7447C26.2192 38.1025 33.3895 34.7563 35.7476 28.2694C36.7508 25.5113 36.7508 22.4887 35.7476 19.7306L28.9954 22.1829Z" fill="url(#u25_paint1_linear_26767_5094)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u109_filter0_d_26767_5094" x="10.4919" y="10.4919" width="27.0161" height="27.0161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u25_filter0_d_26767_5094" x="10.4919" y="10.4919" width="27.0161" height="27.0161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -789,11 +793,11 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_26767_5094"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_26767_5094" result="shape"/>
 </filter>
-<linearGradient id="u109_paint0_linear_26767_5094" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u25_paint0_linear_26767_5094" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u109_paint1_linear_26767_5094" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
+<linearGradient id="u25_paint1_linear_26767_5094" x1="24" y1="11.5" x2="24" y2="36.5" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
@@ -806,7 +810,7 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <h2 style="margin: 0; font: 500 26px/36px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9)">形状适配与组合 <span style="color: var(--g-ink5); font-weight: 400">/ Composition</span></h2>
 <span style="font: 400 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5)">兜底图本身直角,圆角由区域裁切</span>
 </div>
-<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.21.0</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.39.0</span></div>
 </div>
 
 <p style="margin: 0; font: 400 15px/26px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); max-width: 900px">兜底图本身是<b style='font-weight:500;color:var(--g-ink9)'>直角矩形</b>。放进圆角或圆形区域时由区域裁切(overflow hidden + 区域圆角),logo 仍在正中;不给兜底图本身加圆角。</p>
@@ -814,28 +818,28 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">资讯列表缩略图 · 16:11 · 区域圆角 RD3 裁切</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1); zoom: 0.5"><div style="width: 750px; max-width: 100%; box-sizing: border-box; background: var(--CB2); padding: var(--SP4); display: flex; flex-direction: column; gap: 0px; border-radius: var(--RD6); "><div style="background: var(--CB1); border-radius: var(--RD6); padding: var(--SP6); display: flex; flex-direction: column; gap: var(--SP6); "><div style="display: flex; gap: var(--SP6); "><div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between"><span style="font: 400 30px/46px var(--font-sans); color: var(--CT1); ">标题名称标题名称标题名称</span><span style="font: 400 var(--S7-CN, 24px)/var(--S7-CN-lh, 36px) var(--font-sans); color: var(--CT4); ">副标题</span></div><div style="width: 240px; height: 165px; background: linear-gradient(180deg, var(--g-card), var(--g-chip)); border-radius: var(--RD3); overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u110_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u110_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u26_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u26_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u110_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u26_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u110_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u26_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div></div><div style="display: flex; gap: var(--SP6); border-top: 1px solid var(--CL2); padding-top: var(--SP6);"><div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between"><span style="font: 400 30px/46px var(--font-sans); color: var(--CT1); ">标题名称标题名称标题名称</span><span style="font: 400 var(--S7-CN, 24px)/var(--S7-CN-lh, 36px) var(--font-sans); color: var(--CT4); ">副标题</span></div><div style="width: 240px; height: 165px; background: linear-gradient(180deg, var(--g-card), var(--g-chip)); border-radius: var(--RD3); overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u111_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u111_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u27_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u27_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u111_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u27_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u111_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u27_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
@@ -844,26 +848,26 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <div style="padding: 12px 16px; font: 400 12px/18px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline)">圆形区域裁切 · 1:1</div>
 <div class="dsx keep" style="flex: 1; display: flex; flex-wrap: wrap; gap: var(--SP5); align-items: center; justify-content: center; padding: var(--SP7); background: var(--CB1); zoom: 0.5"><div style="width: 160px; height: 160px; background: linear-gradient(180deg, var(--g-card), var(--g-chip)); border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#F2F4F8"/>
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u112_paint0_linear_21808_13345)"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u112_paint1_linear_21808_13345)"/>
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5571 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5571 60.435 43.7555 65.6145 43.7555Z" fill="url(#u28_paint0_linear_21808_13345)"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u28_paint1_linear_21808_13345)"/>
 <defs>
-<linearGradient id="u112_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u28_paint0_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u112_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u28_paint1_linear_21808_13345" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="white"/>
 <stop offset="1" stop-color="white" stop-opacity="0.3"/>
 </linearGradient>
 </defs>
 </svg></span></div><div style="width: 160px; height: 160px; background: linear-gradient(180deg, #161824, #0F0F1B); border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: none"><span style="width: 100px; height: 100px; display: block; flex: none"><svg style="width: 100px; height: 100px; display: block; flex: none;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="50" cy="50" r="50" fill="#0F0F1B"/>
-<g filter="url(#u113_filter0_d_21808_13347)">
-<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u113_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
-<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u113_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
+<g filter="url(#u29_filter0_d_21808_13347)">
+<path d="M65.6145 43.7555C70.7941 43.7555 74.9929 39.5572 74.9929 34.3782C74.9929 29.1993 70.7941 25.001 65.6145 25.001C60.435 25.001 56.2361 29.1993 56.2361 34.3782C56.2361 39.5572 60.435 43.7555 65.6145 43.7555Z" fill="url(#u29_paint0_linear_21808_13347)" shape-rendering="crispEdges"/>
+<path d="M62.4886 45.4573V58.6054C62.4886 60.7622 60.7378 62.5129 58.5806 62.5166H41.3826C39.2255 62.5129 37.4746 60.7622 37.4746 58.6054V41.4131C37.4746 39.2562 39.2255 37.5056 41.3826 37.5019H54.5323L60.6787 20.6384C44.4595 14.7439 26.5338 23.1092 20.6386 39.3264C14.7434 55.5436 23.1097 73.4672 39.3289 79.3616C55.5481 85.2561 73.4738 76.8908 79.369 60.6736C81.877 53.7782 81.877 46.2218 79.369 39.3264L62.4886 45.4573Z" fill="url(#u29_paint1_linear_21808_13347)" shape-rendering="crispEdges"/>
 </g>
 <defs>
-<filter id="u113_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="u29_filter0_d_21808_13347" x="16.2298" y="16.2298" width="67.5403" height="67.5403" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -873,11 +877,11 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_21808_13347"/>
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_21808_13347" result="shape"/>
 </filter>
-<linearGradient id="u113_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u29_paint0_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
-<linearGradient id="u113_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
+<linearGradient id="u29_paint1_linear_21808_13347" x1="50" y1="18.75" x2="50" y2="81.25" gradientUnits="userSpaceOnUse">
 <stop stop-color="#373746"/>
 <stop offset="1" stop-color="#373746" stop-opacity="0.3"/>
 </linearGradient>
@@ -890,7 +894,7 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <h2 style="margin: 0; font: 500 26px/36px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9)">选用规则 <span style="color: var(--g-ink5); font-weight: 400">/ Usage</span></h2>
 <span style="font: 400 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink5)">推荐做法 · 边界与避免</span>
 </div>
-<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.21.0</span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font: 500 12px/20px SF Mono, Menlo, Consolas, monospace; color: var(--g-acc); background: var(--g-cur); border: 1px solid var(--g-bcur); padding: 1px 10px; border-radius: 999px; white-space: nowrap">据 DS v5.39.0</span></div>
 </div>
 <div style="overflow-x: auto; border: 1px solid var(--g-bline); border-radius: 16px"><table style="width: 100%; border-collapse: collapse; min-width: 720px"><thead><tr><th style="text-align: left; padding: 12px 16px; font: 500 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); background: var(--g-panel); border-bottom: 1px solid var(--g-bline); white-space: nowrap">主题</th><th style="text-align: left; padding: 12px 16px; font: 500 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); background: var(--g-panel); border-bottom: 1px solid var(--g-bline); white-space: nowrap">推荐做法</th><th style="text-align: left; padding: 12px 16px; font: 500 13px/20px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); background: var(--g-panel); border-bottom: 1px solid var(--g-bline); white-space: nowrap">边界与避免</th></tr></thead><tbody><tr><td style="padding: 14px 16px; font: 500 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top; white-space: nowrap">比例</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top">只用 16:9 / 16:11 / 1:1 / 3:4 / 2.03:1,缩放后取整。</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline); vertical-align: top">不自创比例。</td></tr><tr><td style="padding: 14px 16px; font: 500 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top; white-space: nowrap">样式</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top">图片就绪用默认图片;加载中或失败按页面背景用兜底-白 / 兜底-黑。</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline); vertical-align: top">兜底底色不随页面主题翻转。</td></tr><tr><td style="padding: 14px 16px; font: 500 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top; white-space: nowrap">logo</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top">最短边 ≤ 240 标准版,> 240 放大版,始终居中。</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline); vertical-align: top"></td></tr><tr><td style="padding: 14px 16px; font: 500 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top; white-space: nowrap">形状</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top">圆角 / 圆形由所在区域裁切。</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline); vertical-align: top">兜底图本身不加圆角。</td></tr><tr><td style="padding: 14px 16px; font: 500 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top; white-space: nowrap">图标位 / 头像位</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9); border-bottom: 1px solid var(--g-bline); vertical-align: top">图标位先用图标库对应兜底,头像位先用头像组件占位。</td><td style="padding: 14px 16px; font: 400 14px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink7); border-bottom: 1px solid var(--g-bline); vertical-align: top">都没有才用 图片-1:1 兜底。</td></tr></tbody></table></div>
 </section>
@@ -902,7 +906,7 @@ html.gj-col #gj-navbtn{left:24px;top:11px}
 <span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #F93838; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 16px; height: 16px; border-radius: 999px; border: 4px solid #FFFFFF"></span></span>
 <span style="font: 500 15px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif">国金证券<br>客户端设计系统</span>
 </a>
-<span style="padding: 0 12px 16px; font: 400 11px/18px SF Mono, Menlo, Consolas, monospace; letter-spacing: 1px; color: var(--g-ink5); border-bottom: 1px solid var(--g-bline); margin-bottom: 12px">站点 v4.0.2 · 据 DS v5.21.0</span>
+<span style="padding: 0 12px 16px; font: 400 11px/18px SF Mono, Menlo, Consolas, monospace; letter-spacing: 1px; color: var(--g-ink5); border-bottom: 1px solid var(--g-bline); margin-bottom: 12px">站点 v4.1.0 · 据 DS v5.39.0</span>
 <sc-if value="{{ home }}" hint-placeholder-val="{{ false }}"><a href="index.html" style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; font: 500 15px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; background: var(--g-cur); color: var(--g-acc)"><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #F93838; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8.5L9 3.5l6 5V15H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></span>总览</a></sc-if><sc-if value="{{ not_home }}" hint-placeholder-val="{{ true }}"><a href="index.html" style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; font: 500 15px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9)"><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--g-panel); border: 1px solid var(--g-bline); box-sizing: border-box; color: var(--g-ink7)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8.5L9 3.5l6 5V15H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></span>总览</a></sc-if>
 <sc-if value="{{ found }}" hint-placeholder-val="{{ false }}"><div role="button" title="展开 / 收起" onClick="{{ tg_f }}" style="cursor: pointer; user-select: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; font: 500 15px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; background: var(--g-cur); color: var(--g-acc)"><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #F93838; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="6" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M10 3.5h4.5v4.5M3.5 10v4.5H8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>基础规范<span style="margin-left: auto; display: flex"><sc-if value="{{ op_f }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex: none; color: var(--g-ink5)"><path d="M3.5 5.25L7 8.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ cl_f }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex: none; color: var(--g-ink5)"><path d="M5.25 3.5L8.75 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span></div></sc-if><sc-if value="{{ not_found }}" hint-placeholder-val="{{ true }}"><div role="button" title="展开 / 收起" onClick="{{ tg_f }}" style="cursor: pointer; user-select: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; font: 500 15px/22px -apple-system, PingFang SC, system-ui, HarmonyOS Sans SC, Noto Sans SC, Microsoft YaHei, sans-serif; color: var(--g-ink9)"><span style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--g-panel); border: 1px solid var(--g-bline); box-sizing: border-box; color: var(--g-ink7)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="6" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M10 3.5h4.5v4.5M3.5 10v4.5H8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="text-decoration-line: none">基础规范</span><span style="margin-left: auto; display: flex"><sc-if value="{{ op_f }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex: none; color: var(--g-ink5)"><path d="M3.5 5.25L7 8.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ cl_f }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex: none; color: var(--g-ink5)"><path d="M5.25 3.5L8.75 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></span></div></sc-if>
 <sc-if value="{{ op_f }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 0 8px 28px">
@@ -1009,7 +1013,7 @@ try { window.addEventListener('storage', this._skin); } catch (e) {}
 componentWillUnmount() { try { window.removeEventListener('storage', this._skin); } catch (e) {} }
 renderVals() {
 const dark = !!(this.state && this.state.dark);
-const IDX = [{"n": "图标", "g": "通用组件", "h": "C00-Icons.html", "k": "图标 c00 icons 图标规范 图标清单 选用规则", "s": ["图标规范", "图标清单", "选用规则"]}, {"n": "常规按钮", "g": "通用组件", "h": "C01-Button.html", "k": "常规按钮 c01 button 操作层级 状态 尺寸与图标 组合使用 交互演示 选用规则", "s": ["操作层级", "状态", "尺寸与图标", "组合使用", "交互演示", "选用规则"]}, {"n": "文字按钮", "g": "通用组件", "h": "C02-TextButton.html", "k": "文字按钮 c02 textbutton 五种类型 四档字号与热区 图标与文字显隐 组合使用 交互演示 选用规则", "s": ["五种类型", "四档字号与热区", "图标与文字显隐", "组合使用", "交互演示", "选用规则"]}, {"n": "导航栏", "g": "通用组件", "h": "C03-Nav.html", "k": "导航栏 c03 nav 结构与通则 顶部导航 · 一级页面 顶部导航 · 二级页面 底部导航 · 通用 底部导航 · 一级页面 组合使用 交互演示 选用规则", "s": ["结构与通则", "顶部导航 · 一级页面", "顶部导航 · 二级页面", "底部导航 · 通用", "底部导航 · 一级页面", "组合使用", "交互演示", "选用规则"]}, {"n": "标题栏 & tab 栏", "g": "通用组件", "h": "C04-TitleTab.html", "k": "标题栏 & tab 栏 c04 titletab 标题栏 原子-tab 标签栏 标签选项卡与分段控制器 组合使用 交互演示 选用规则", "s": ["标题栏", "原子-tab", "标签栏", "标签选项卡与分段控制器", "组合使用", "交互演示", "选用规则"]}, {"n": "开关", "g": "通用组件", "h": "C05-Switch.html", "k": "开关 c05 switch 尺寸 状态 文案 组合使用 交互演示 选用规则", "s": ["尺寸", "状态", "文案", "组合使用", "交互演示", "选用规则"]}, {"n": "Toast", "g": "通用组件", "h": "C06-Toast.html", "k": "toast c06 toast 信息权重 皮肤 状态 可选元素 组合使用 交互演示 选用规则", "s": ["信息权重", "皮肤", "状态", "可选元素", "组合使用", "交互演示", "选用规则"]}, {"n": "时间轴", "g": "通用组件", "h": "C07-Timeline.html", "k": "时间轴 c07 timeline 三种竖版样式 资讯时间轴 · 状态 常规时间轴 · 状态 横版时间轴 组合使用 交互演示 选用规则", "s": ["三种竖版样式", "资讯时间轴 · 状态", "常规时间轴 · 状态", "横版时间轴", "组合使用", "交互演示", "选用规则"]}, {"n": "单复选框", "g": "通用组件", "h": "C08-RadioCheck.html", "k": "单复选框 c08 radiocheck 三种子型 状态 组合使用 交互演示 选用规则", "s": ["三种子型", "状态", "组合使用", "交互演示", "选用规则"]}, {"n": "进度条", "g": "通用组件", "h": "C09-Progress.html", "k": "进度条 c09 progress 规格 进度值位置 组合使用 交互演示 选用规则", "s": ["规格", "进度值位置", "组合使用", "交互演示", "选用规则"]}, {"n": "分页符", "g": "通用组件", "h": "C10-Pagination.html", "k": "分页符 c10 pagination 两种分页符 切换与位置 交互演示 选用规则", "s": ["两种分页符", "切换与位置", "交互演示", "选用规则"]}, {"n": "占位图", "g": "通用组件", "h": "C11-Placeholder.html", "k": "占位图 c11 placeholder 比例 样式与兜底 logo 图标兜底 形状适配与组合 选用规则", "s": ["比例", "样式与兜底 logo", "图标兜底", "形状适配与组合", "选用规则"]}, {"n": "图标宫格", "g": "通用组件", "h": "C12-IconGrid.html", "k": "图标宫格 c12 icongrid 单元格 排布 滑动与分页符 选用规则", "s": ["单元格", "排布", "滑动与分页符", "选用规则"]}, {"n": "标签", "g": "通用组件", "h": "C13-Tag.html", "k": "标签 c13 tag 颜色含义 小标签与大标签 功能型标签 线性标签 组合使用 选用规则", "s": ["颜色含义", "小标签与大标签", "功能型标签", "线性标签", "组合使用", "选用规则"]}, {"n": "列表表头", "g": "通用组件", "h": "C14-ListHeader.html", "k": "列表表头 c14 listheader 表头原子 排序与说明 对齐与组合 交互演示 选用规则", "s": ["表头原子", "排序与说明", "对齐与组合", "交互演示", "选用规则"]}, {"n": "行情卡片", "g": "通用组件", "h": "C15-MarketCard.html", "k": "行情卡片 c15 marketcard 三状态 内容 宽度规则 选用规则", "s": ["三状态", "内容", "宽度规则", "选用规则"]}, {"n": "红点与气泡", "g": "通用组件", "h": "C16-Badge.html", "k": "红点与气泡 c16 badge 五类提示件 图标挂载 引导气泡 按钮气泡 组合使用 选用规则", "s": ["五类提示件", "图标挂载", "引导气泡", "按钮气泡", "组合使用", "选用规则"]}, {"n": "链接", "g": "通用组件", "h": "C17-Link.html", "k": "链接 c17 link 个股链接 文字链接 组合使用 选用规则", "s": ["个股链接", "文字链接", "组合使用", "选用规则"]}, {"n": "分割线", "g": "通用组件", "h": "C18-Divider.html", "k": "分割线 c18 divider 三种分割线 组合使用 选用规则", "s": ["三种分割线", "组合使用", "选用规则"]}, {"n": "底部操作栏", "g": "通用组件", "h": "C19-BottomOp.html", "k": "底部操作栏 c19 bottomop 七种样式 图标小按钮 可选元素 组合使用 选用规则", "s": ["七种样式", "图标小按钮", "可选元素", "组合使用", "选用规则"]}, {"n": "列表", "g": "通用组件", "h": "C20-List.html", "k": "列表 c20 list 功能列表 信息列表 列表元素 数据列表 资讯列表 自选列表与搜索列表 选用规则", "s": ["功能列表", "信息列表", "列表元素", "数据列表", "资讯列表", "自选列表与搜索列表", "选用规则"]}, {"n": "页脚", "g": "通用组件", "h": "C22-Footer.html", "k": "页脚 c22 footer 基础样式 组合样式 免责声明 组合使用 选用规则", "s": ["基础样式", "组合样式", "免责声明", "组合使用", "选用规则"]}, {"n": "搜索框", "g": "通用组件", "h": "C23-Search.html", "k": "搜索框 c23 search 结构与规格 状态 组合使用 交互演示 选用规则", "s": ["结构与规格", "状态", "组合使用", "交互演示", "选用规则"]}, {"n": "输入框", "g": "通用组件", "h": "C24-Input.html", "k": "输入框 c24 input 通用部件 交易场景输入框与快捷输入 左右结构输入框 交易买卖输入框 其它交易与表单输入框 组合使用 选用规则", "s": ["通用部件", "交易场景输入框与快捷输入", "左右结构输入框", "交易买卖输入框", "其它交易与表单输入框", "组合使用", "选用规则"]}, {"n": "时间选择", "g": "通用组件", "h": "C25-TimePicker.html", "k": "时间选择 c25 timepicker 时间选择器 初始日期选框 选用规则", "s": ["时间选择器", "初始日期选框", "选用规则"]}, {"n": "通知条", "g": "通用组件", "h": "C26-Notification.html", "k": "通知条 c26 notification 通栏通知 公告卡 注意事项与运营提示 组合使用 选用规则", "s": ["通栏通知", "公告卡", "注意事项与运营提示", "组合使用", "选用规则"]}, {"n": "空状态", "g": "通用组件", "h": "C27-Empty.html", "k": "空状态 c27 empty 大与小 可选元素与降级 缺省图与位置 选用规则", "s": ["大与小", "可选元素与降级", "缺省图与位置", "选用规则"]}, {"n": "贴边控件", "g": "通用组件", "h": "C28-Welt.html", "k": "贴边控件 c28 welt 规格 组合使用 选用规则", "s": ["规格", "组合使用", "选用规则"]}, {"n": "弹窗", "g": "通用组件", "h": "C29-Dialog.html", "k": "弹窗 c29 dialog 框架 内容规则 选用规则", "s": ["框架", "内容规则", "选用规则"]}, {"n": "半浮层", "g": "通用组件", "h": "C30-Sheet.html", "k": "半浮层 c30 sheet 框架 顶部标题 列表选择器 选用规则", "s": ["框架", "顶部标题", "列表选择器", "选用规则"]}, {"n": "刷新与加载", "g": "通用组件", "h": "C31-Refresh.html", "k": "刷新与加载 c31 refresh 下拉刷新 刷新 toast 与全局加载 刷新时机 选用规则", "s": ["下拉刷新", "刷新 toast 与全局加载", "刷新时机", "选用规则"]}, {"n": "悬浮入口", "g": "通用组件", "h": "C32-Floating.html", "k": "悬浮入口 c32 floating 三种入口 位置 选用规则", "s": ["三种入口", "位置", "选用规则"]}, {"n": "安全键盘", "g": "通用组件", "h": "C33-Keyboard.html", "k": "安全键盘 c33 keyboard 框架与按键 按场景选键区与头部 选用规则", "s": ["框架与按键", "按场景选键区与头部", "选用规则"]}, {"n": "头像", "g": "通用组件", "h": "C34-Avatar.html", "k": "头像 c34 avatar 头像与选用 尺寸与形象 组合使用 选用规则", "s": ["头像与选用", "尺寸与形象", "组合使用", "选用规则"]}, {"n": "颜色", "g": "基础规范", "h": "F-Color.html", "k": "颜色  color 颜色", "s": ["颜色"]}, {"n": "时间", "g": "基础规范", "h": "F-Content.html", "k": "时间  content 绝对时间与相对时间 展示格式 格式定义 使用参考 · 倒计时 交互演示", "s": ["绝对时间与相对时间", "展示格式", "格式定义", "使用参考 · 倒计时", "交互演示"]}, {"n": "布局与间距", "g": "基础规范", "h": "F-Layout.html", "k": "布局与间距  layout 间距 token 页面级间距 卡片内与图标间距 安全区 页面布局类型 响应式与触达", "s": ["间距 token", "页面级间距", "卡片内与图标间距", "安全区", "页面布局类型", "响应式与触达"]}, {"n": "圆角与不透明度", "g": "基础规范", "h": "F-Shape.html", "k": "圆角与不透明度  shape 圆角 token 卡片默认圆角与嵌套 不透明度", "s": ["圆角 token", "卡片默认圆角与嵌套", "不透明度"]}, {"n": "色值对应表 · 上", "g": "基础规范", "h": "F-Color.html#semantic", "k": "色值对应表 · 上  tokens-1 色值对应表", "s": ["色值对应表"]}, {"n": "色值对应表 · 下 / 全局色盘", "g": "基础规范", "h": "F-Color.html#semantic2", "k": "色值对应表 · 下 / 全局色盘  tokens-2 色值对应表(续) 全局色盘", "s": ["色值对应表(续)", "全局色盘"]}, {"n": "字体与字号", "g": "基础规范", "h": "F-Type.html", "k": "字体与字号  type 字体族 字重 字号 行高、混排与缩放", "s": ["字体族", "字重", "字号", "行高、混排与缩放"]}, {"n": "使用指南", "g": "使用指南", "h": "G-Guide.html", "k": "使用指南  guide 这是什么 三种接入方式 标准开场白 验收要点 合规校验接入 分发提醒 从 3.x 迁移", "s": ["这是什么", "三种接入方式", "标准开场白", "验收要点", "合规校验接入", "分发提醒", "从 3.x 迁移"]}, {"n": "国金证券客户端设计系统", "g": "总览", "h": "index.html", "k": "国金证券客户端设计系统  main 规范分册 设计系统 skill 更新日志", "s": ["规范分册", "设计系统 Skill", "更新日志"]}, {"n": "账户", "g": "业务场景", "h": "S-Account.html", "k": "账户  account 场景定位与取用 取用方式 暂未定义的部分", "s": ["场景定位与取用", "取用方式", "暂未定义的部分"]}, {"n": "基础", "g": "业务场景", "h": "S-Basic.html", "k": "基础  basic 场景定位与取用 首页 · 底部导航刷新交互 智能体 · 导航栏 暂未定义的部分 选用规则", "s": ["场景定位与取用", "首页 · 底部导航刷新交互", "智能体 · 导航栏", "暂未定义的部分", "选用规则"]}, {"n": "行情", "g": "业务场景", "h": "S-Market.html", "k": "行情  market 场景定位与取用 自选页组成 指数行情卡片 自选个股列表 暂未定义的部分 选用规则", "s": ["场景定位与取用", "自选页组成", "指数行情卡片", "自选个股列表", "暂未定义的部分", "选用规则"]}, {"n": "资讯", "g": "业务场景", "h": "S-News.html", "k": "资讯  news 场景定位与取用 取用方式 暂未定义的部分", "s": ["场景定位与取用", "取用方式", "暂未定义的部分"]}, {"n": "端外", "g": "业务场景", "h": "S-OffApp.html", "k": "端外  offapp 场景定位与取用 微信小程序 · 导航栏 浏览器 · 导航栏 暂未定义的部分 选用规则", "s": ["场景定位与取用", "微信小程序 · 导航栏", "浏览器 · 导航栏", "暂未定义的部分", "选用规则"]}, {"n": "交易", "g": "业务场景", "h": "S-Trade.html", "k": "交易  trade 场景定位与取用 取用方式 暂未定义的部分", "s": ["场景定位与取用", "取用方式", "暂未定义的部分"]}, {"n": "增值", "g": "业务场景", "h": "S-Value.html", "k": "增值  value 场景定位与取用 取用方式 暂未定义的部分", "s": ["场景定位与取用", "取用方式", "暂未定义的部分"]}, {"n": "理财", "g": "业务场景", "h": "S-Wealth.html", "k": "理财  wealth 场景定位与取用 取用方式 暂未定义的部分", "s": ["场景定位与取用", "取用方式", "暂未定义的部分"]}];
+const IDX = [{"n": "图标", "g": "通用组件", "h": "C00-Icons.html", "k": "图标 c00 icons 图标规范 图标清单 选用规则", "s": ["图标规范", "图标清单", "选用规则"]}, {"n": "常规按钮", "g": "通用组件", "h": "C01-Button.html", "k": "常规按钮 c01 button 操作层级 状态 尺寸与图标 组合使用 交互演示 选用规则", "s": ["操作层级", "状态", "尺寸与图标", "组合使用", "交互演示", "选用规则"]}, {"n": "文字按钮", "g": "通用组件", "h": "C02-TextButton.html", "k": "文字按钮 c02 textbutton 五种类型 四档字号与热区 图标与文字显隐 组合使用 交互演示 选用规则", "s": ["五种类型", "四档字号与热区", "图标与文字显隐", "组合使用", "交互演示", "选用规则"]}, {"n": "导航栏", "g": "通用组件", "h": "C03-Nav.html", "k": "导航栏 c03 nav 结构与通则 顶部导航 · 一级页面 顶部导航 · 二级页面 底部导航 · 通用 底部导航 · 一级页面 组合使用 交互演示 选用规则", "s": ["结构与通则", "顶部导航 · 一级页面", "顶部导航 · 二级页面", "底部导航 · 通用", "底部导航 · 一级页面", "组合使用", "交互演示", "选用规则"]}, {"n": "标题栏 & tab 栏", "g": "通用组件", "h": "C04-TitleTab.html", "k": "标题栏 & tab 栏 c04 titletab 标题栏 原子-tab 标签栏 标签选项卡与分段控制器 组合使用 交互演示 选用规则", "s": ["标题栏", "原子-tab", "标签栏", "标签选项卡与分段控制器", "组合使用", "交互演示", "选用规则"]}, {"n": "开关", "g": "通用组件", "h": "C05-Switch.html", "k": "开关 c05 switch 尺寸 状态 文案 组合使用 交互演示 选用规则", "s": ["尺寸", "状态", "文案", "组合使用", "交互演示", "选用规则"]}, {"n": "Toast", "g": "通用组件", "h": "C06-Toast.html", "k": "toast c06 toast 信息权重 皮肤 状态 可选元素 组合使用 交互演示 选用规则", "s": ["信息权重", "皮肤", "状态", "可选元素", "组合使用", "交互演示", "选用规则"]}, {"n": "时间轴", "g": "通用组件", "h": "C07-Timeline.html", "k": "时间轴 c07 timeline 三种竖版样式 资讯时间轴 · 状态 常规时间轴 · 状态 横版时间轴 组合使用 交互演示 选用规则", "s": ["三种竖版样式", "资讯时间轴 · 状态", "常规时间轴 · 状态", "横版时间轴", "组合使用", "交互演示", "选用规则"]}, {"n": "单复选框", "g": "通用组件", "h": "C08-RadioCheck.html", "k": "单复选框 c08 radiocheck 三种子型 状态 组合使用 交互演示 选用规则", "s": ["三种子型", "状态", "组合使用", "交互演示", "选用规则"]}, {"n": "进度条", "g": "通用组件", "h": "C09-Progress.html", "k": "进度条 c09 progress 规格 进度值位置 组合使用 交互演示 选用规则", "s": ["规格", "进度值位置", "组合使用", "交互演示", "选用规则"]}, {"n": "分页符", "g": "通用组件", "h": "C10-Pagination.html", "k": "分页符 c10 pagination 两种分页符 切换与位置 交互演示 选用规则", "s": ["两种分页符", "切换与位置", "交互演示", "选用规则"]}, {"n": "占位图", "g": "通用组件", "h": "C11-Placeholder.html", "k": "占位图 c11 placeholder 比例 样式与兜底 logo 图标兜底 形状适配与组合 选用规则", "s": ["比例", "样式与兜底 logo", "图标兜底", "形状适配与组合", "选用规则"]}, {"n": "图标宫格", "g": "通用组件", "h": "C12-IconGrid.html", "k": "图标宫格 c12 icongrid 单元格 排布 滑动与分页符 选用规则", "s": ["单元格", "排布", "滑动与分页符", "选用规则"]}, {"n": "标签", "g": "通用组件", "h": "C13-Tag.html", "k": "标签 c13 tag 颜色含义 小标签与大标签 功能型标签 线性标签 组合使用 选用规则", "s": ["颜色含义", "小标签与大标签", "功能型标签", "线性标签", "组合使用", "选用规则"]}, {"n": "列表表头", "g": "通用组件", "h": "C14-ListHeader.html", "k": "列表表头 c14 listheader 表头原子 排序与说明 对齐与组合 交互演示 选用规则", "s": ["表头原子", "排序与说明", "对齐与组合", "交互演示", "选用规则"]}, {"n": "行情卡片", "g": "通用组件", "h": "C15-MarketCard.html", "k": "行情卡片 c15 marketcard 三状态 内容 宽度规则 选用规则", "s": ["三状态", "内容", "宽度规则", "选用规则"]}, {"n": "红点与气泡", "g": "通用组件", "h": "C16-Badge.html", "k": "红点与气泡 c16 badge 五类提示件 图标挂载 引导气泡 按钮气泡 组合使用 选用规则", "s": ["五类提示件", "图标挂载", "引导气泡", "按钮气泡", "组合使用", "选用规则"]}, {"n": "链接", "g": "通用组件", "h": "C17-Link.html", "k": "链接 c17 link 个股链接 文字链接 组合使用 选用规则", "s": ["个股链接", "文字链接", "组合使用", "选用规则"]}, {"n": "分割线", "g": "通用组件", "h": "C18-Divider.html", "k": "分割线 c18 divider 三种分割线 组合使用 选用规则", "s": ["三种分割线", "组合使用", "选用规则"]}, {"n": "底部操作栏", "g": "通用组件", "h": "C19-BottomOp.html", "k": "底部操作栏 c19 bottomop 七种样式 图标小按钮 可选元素 组合使用 选用规则", "s": ["七种样式", "图标小按钮", "可选元素", "组合使用", "选用规则"]}, {"n": "列表", "g": "通用组件", "h": "C20-List.html", "k": "列表 c20 list 功能列表 信息列表 列表元素 数据列表 资讯列表 自选列表与搜索列表 选用规则", "s": ["功能列表", "信息列表", "列表元素", "数据列表", "资讯列表", "自选列表与搜索列表", "选用规则"]}, {"n": "页脚", "g": "通用组件", "h": "C22-Footer.html", "k": "页脚 c22 footer 基础样式 组合样式 免责声明 组合使用 选用规则", "s": ["基础样式", "组合样式", "免责声明", "组合使用", "选用规则"]}, {"n": "搜索框", "g": "通用组件", "h": "C23-Search.html", "k": "搜索框 c23 search 结构与规格 状态 组合使用 交互演示 选用规则", "s": ["结构与规格", "状态", "组合使用", "交互演示", "选用规则"]}, {"n": "输入框", "g": "通用组件", "h": "C24-Input.html", "k": "输入框 c24 input 通用部件 交易场景输入框与快捷输入 左右结构输入框 交易买卖输入框 其它交易与表单输入框 组合使用 选用规则", "s": ["通用部件", "交易场景输入框与快捷输入", "左右结构输入框", "交易买卖输入框", "其它交易与表单输入框", "组合使用", "选用规则"]}, {"n": "时间选择", "g": "通用组件", "h": "C25-TimePicker.html", "k": "时间选择 c25 timepicker 时间选择器 初始日期选框 选用规则", "s": ["时间选择器", "初始日期选框", "选用规则"]}, {"n": "通知条", "g": "通用组件", "h": "C26-Notification.html", "k": "通知条 c26 notification 通栏通知 公告卡 注意事项与运营提示 组合使用 选用规则", "s": ["通栏通知", "公告卡", "注意事项与运营提示", "组合使用", "选用规则"]}, {"n": "空状态", "g": "通用组件", "h": "C27-Empty.html", "k": "空状态 c27 empty 大与小 可选元素与降级 缺省图与位置 选用规则", "s": ["大与小", "可选元素与降级", "缺省图与位置", "选用规则"]}, {"n": "贴边控件", "g": "通用组件", "h": "C28-Welt.html", "k": "贴边控件 c28 welt 规格 组合使用 选用规则", "s": ["规格", "组合使用", "选用规则"]}, {"n": "弹窗", "g": "通用组件", "h": "C29-Dialog.html", "k": "弹窗 c29 dialog 框架 内容规则 选用规则", "s": ["框架", "内容规则", "选用规则"]}, {"n": "半浮层", "g": "通用组件", "h": "C30-Sheet.html", "k": "半浮层 c30 sheet 框架 顶部标题 列表选择器 选用规则", "s": ["框架", "顶部标题", "列表选择器", "选用规则"]}, {"n": "刷新与加载", "g": "通用组件", "h": "C31-Refresh.html", "k": "刷新与加载 c31 refresh 下拉刷新 刷新 toast 与全局加载 刷新时机 选用规则", "s": ["下拉刷新", "刷新 toast 与全局加载", "刷新时机", "选用规则"]}, {"n": "悬浮入口", "g": "通用组件", "h": "C32-Floating.html", "k": "悬浮入口 c32 floating 三种入口 位置 选用规则", "s": ["三种入口", "位置", "选用规则"]}, {"n": "安全键盘", "g": "通用组件", "h": "C33-Keyboard.html", "k": "安全键盘 c33 keyboard 框架与按键 按场景选键区与头部 选用规则", "s": ["框架与按键", "按场景选键区与头部", "选用规则"]}, {"n": "头像", "g": "通用组件", "h": "C34-Avatar.html", "k": "头像 c34 avatar 头像与选用 尺寸与形象 组合使用 选用规则", "s": ["头像与选用", "尺寸与形象", "组合使用", "选用规则"]}, {"n": "颜色", "g": "基础规范", "h": "F-Color.html", "k": "颜色  color 颜色", "s": ["颜色"]}, {"n": "时间", "g": "基础规范", "h": "F-Content.html", "k": "时间  content 绝对时间与相对时间 展示格式 格式定义 使用参考 · 倒计时 交互演示", "s": ["绝对时间与相对时间", "展示格式", "格式定义", "使用参考 · 倒计时", "交互演示"]}, {"n": "布局与间距", "g": "基础规范", "h": "F-Layout.html", "k": "布局与间距  layout 间距 token 页面级间距 卡片内与图标间距 安全区 页面布局类型 响应式与触达", "s": ["间距 token", "页面级间距", "卡片内与图标间距", "安全区", "页面布局类型", "响应式与触达"]}, {"n": "圆角与不透明度", "g": "基础规范", "h": "F-Shape.html", "k": "圆角与不透明度  shape 圆角 token 卡片默认圆角与嵌套 不透明度", "s": ["圆角 token", "卡片默认圆角与嵌套", "不透明度"]}, {"n": "色值对应表 · 上", "g": "基础规范", "h": "F-Color.html#semantic", "k": "色值对应表 · 上  tokens-1 色值对应表", "s": ["色值对应表"]}, {"n": "色值对应表 · 下 / 全局色盘", "g": "基础规范", "h": "F-Color.html#semantic2", "k": "色值对应表 · 下 / 全局色盘  tokens-2 色值对应表(续) 全局色盘", "s": ["色值对应表(续)", "全局色盘"]}, {"n": "字体与字号", "g": "基础规范", "h": "F-Type.html", "k": "字体与字号  type 字体族 字重 字号 行高、混排与缩放", "s": ["字体族", "字重", "字号", "行高、混排与缩放"]}, {"n": "使用指南", "g": "使用指南", "h": "G-Guide.html", "k": "使用指南  guide 这是什么 三种接入方式 三档能力 标准开场白 操作顺序要点 验收要点 合规校验接入 分发提醒 从 3.x 迁移", "s": ["这是什么", "三种接入方式", "三档能力", "标准开场白", "操作顺序要点", "验收要点", "合规校验接入", "分发提醒", "从 3.x 迁移"]}, {"n": "国金证券客户端设计系统", "g": "总览", "h": "index.html", "k": "国金证券客户端设计系统  main 规范分册 设计系统 skill 更新日志", "s": ["规范分册", "设计系统 Skill", "更新日志"]}, {"n": "账户", "g": "业务场景", "h": "S-Account.html", "k": "账户  account 场景定位与取用 当前可用范围 暂未定义的部分", "s": ["场景定位与取用", "当前可用范围", "暂未定义的部分"]}, {"n": "基础", "g": "业务场景", "h": "S-Basic.html", "k": "基础  basic 场景定位与取用 首页 · 底部导航刷新交互 智能体 · 导航栏 暂未定义的部分 选用规则", "s": ["场景定位与取用", "首页 · 底部导航刷新交互", "智能体 · 导航栏", "暂未定义的部分", "选用规则"]}, {"n": "行情", "g": "业务场景", "h": "S-Market.html", "k": "行情  market 场景定位与取用 自选页组成 指数行情卡片 自选个股列表 暂未定义的部分 选用规则", "s": ["场景定位与取用", "自选页组成", "指数行情卡片", "自选个股列表", "暂未定义的部分", "选用规则"]}, {"n": "资讯", "g": "业务场景", "h": "S-News.html", "k": "资讯  news 场景定位与取用 当前可用范围 暂未定义的部分", "s": ["场景定位与取用", "当前可用范围", "暂未定义的部分"]}, {"n": "端外", "g": "业务场景", "h": "S-OffApp.html", "k": "端外  offapp 场景定位与取用 微信小程序 · 导航栏 浏览器 · 导航栏 暂未定义的部分 选用规则", "s": ["场景定位与取用", "微信小程序 · 导航栏", "浏览器 · 导航栏", "暂未定义的部分", "选用规则"]}, {"n": "交易", "g": "业务场景", "h": "S-Trade.html", "k": "交易  trade 场景定位与取用 当前可用范围 暂未定义的部分", "s": ["场景定位与取用", "当前可用范围", "暂未定义的部分"]}, {"n": "增值", "g": "业务场景", "h": "S-Value.html", "k": "增值  value 场景定位与取用 当前可用范围 暂未定义的部分", "s": ["场景定位与取用", "当前可用范围", "暂未定义的部分"]}, {"n": "理财", "g": "业务场景", "h": "S-Wealth.html", "k": "理财  wealth 场景定位与取用 当前可用范围 暂未定义的部分", "s": ["场景定位与取用", "当前可用范围", "暂未定义的部分"]}];
 const qq = ((this.state && this.state.q) || '').trim().toLowerCase();
 const hits = qq ? IDX.filter(x => x.k.indexOf(qq) >= 0).slice(0, 12).map(x => { const s = x.s.find(t => t.toLowerCase().indexOf(qq) >= 0); return { n: x.n, g: x.g, h: x.h, sub: s ? '章节 · ' + s : '' }; }) : [];
 return { dark: dark, darkStr: dark ? "true" : "false", rootCls: dark ? "dk" : "", q: (this.state && this.state.q) || "", hits: hits, hasQ: !!qq, noHit: !!qq && hits.length === 0, onQ: (e) => this.setState({ q: e.target.value }), refTheme: dark ? "dark" : "light", toggleDark: () => { const v = !dark; try { localStorage.setItem('gj-doc-theme', v ? 'dark' : 'light'); } catch (e) {} this.setState({ dark: v }); }, notDark: !dark };

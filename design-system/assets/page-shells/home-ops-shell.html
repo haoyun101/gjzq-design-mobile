@@ -14,10 +14,10 @@
 --sb:88px;--nav:88px;--tab:98px;--home:68px;
 --pad1:var(--SP4);--gap1:var(--SP4)}
 *{box-sizing:border-box;margin:var(--SP0)}body{background:var(--H14);font-family:"PingFang SC",sans-serif}
-.shell{width:750px;margin:var(--SP5) auto;background:var(--CB2);position:relative;overflow:hidden}
+.shell{width:750px;color:var(--CT1);--nav-h:calc(var(--tab) + var(--home));margin:var(--SP5) auto;background:var(--CB2);position:relative;overflow:hidden}
 .statusbar{height:var(--sb);background:var(--CB2)}
 .navbar{height:var(--nav);background:var(--CB2);display:flex;align-items:center;padding:var(--SP0) var(--SP4);font-size:var(--S3-CN);color:var(--CT1);font-weight:600}
-main{display:flex;flex-direction:column;gap:var(--gap1);padding:var(--SP0) var(--pad1) calc(var(--tab) + var(--home) + var(--SP6))}
+main{display:flex;flex-direction:column;gap:var(--gap1);padding:var(--SP0) var(--pad1) calc(var(--nav-h) + var(--SP6))}
 .gj-module{background:var(--CB1);border-radius:var(--RD6);padding:var(--SP5);color:var(--CT3);font-size:var(--S6-CN);display:flex;align-items:center}
 .gj-module .tag{font-size:var(--S8-CN);color:var(--CT4);margin-left:auto}
 .m-greet{background:linear-gradient(180deg,var(--R1),var(--H1));height:120px;font-size:var(--S4-CN);color:var(--CT1)}
@@ -32,6 +32,10 @@ main{display:flex;flex-direction:column;gap:var(--gap1);padding:var(--SP0) var(-
 /* 本文件引用到的 token(值同 assets/design-tokens.css 浅色) */
 :root{--H14:#373746;--R1:#FFF2F0;}
 </style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CB1:#161824;--CB2:#0F0F1B;--CT1:#DDDDDD;--CT3:#87878D;--CL2:#373746;}
+</style>
 </head><body>
 <div class="shell" data-level="1">
 <div class="statusbar"></div><div class="navbar">首页</div>
@@ -45,7 +49,7 @@ main{display:flex;flex-direction:column;gap:var(--gap1);padding:var(--SP0) var(-
 <section class="gj-module">抓热点 <span class="tag">标签 C13</span></section>
 <section class="gj-module">求稳健 <span class="tag">C09</span></section>
 <section class="gj-module m-live">看直播 <span class="tag">[待] K线底纹待上传</span></section>
-<section class="gj-module">跟策略 <span class="tag">列表 C14</span></section>
+<section class="gj-module">跟策略 <span class="tag">列表 C20 · 表头 C14</span></section>
 <section class="gj-module">聚好玩 <span class="tag">分页符 C10</span></section>
 <section class="gj-module">自定义按钮 <span class="tag">C01 通栏</span></section>
 </main>

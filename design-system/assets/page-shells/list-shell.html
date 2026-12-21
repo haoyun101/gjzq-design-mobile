@@ -3,7 +3,7 @@
      排序表头规范见 C14 列表表头(references/components.md 十四):容器高 60、列头右对齐、无分割线;
      排序图标一律用库内 sort-triangle 三态(默认 common/icf_func_sort-def.svg 灰 / 升序 icf_func_sort-asc.svg 红 / 降序 icf_func_sort-desc.svg 红;激活列加 .active 列名转 --CS1),
      禁止手敲排序箭头字符(双向箭头 / 上下三角符号)或用 CSS 拼三角(违反图标规则,会被 check-page.py 拦)。
-     AI 只填 .row 内容;外壳数值禁改(P0);涨跌色必用 --CS1/--CS2。 -->
+     列表区包在 <main><section class="gj-module" data-strip> 里(与 base-mobile 同一结构);AI 只填 .row 内容;外壳数值禁改(P0);涨跌色必用 --CS1/--CS2。 -->
 <style>
 :root{ /* 本文件引用到的字号 / 行高 token(值同 assets/design-tokens.css) */ --S3-CN:36px; --S5-CN:28px; --S7-CN:24px; }
 :root{
@@ -12,7 +12,7 @@
 
 --CB1:#FFF;--CB2:#F2F4F8;--CT1:#0F0F1B;--CT3:#55555E;--CS1:#F93838;--CS2:#05B063;--CL2:#EEEEEE;--sb:88px;--nav:88px}
 *{box-sizing:border-box;margin:var(--SP0)}body{background:var(--H14);font-family:"PingFang SC",sans-serif}
-.shell{width:750px;margin:var(--SP5) auto;background:var(--CB2);min-height:1334px;position:relative}
+.shell{width:750px;color:var(--CT1);margin:var(--SP5) auto;background:var(--CB2);min-height:1334px;position:relative}
 .statusbar{height:var(--sb)}.navbar{height:var(--nav);display:flex;align-items:center;justify-content:center;font-size:var(--S3-CN);font-weight:500;color:var(--CT1)}
 .thead{position:sticky;top:0;display:flex;align-items:center;height:60px;background:var(--CB2);padding:var(--SP0) var(--SP6);font-size:var(--S7-CN);color:var(--CT3)}
 .thead .col{flex:1}
@@ -29,10 +29,14 @@
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--H14:#373746;}
 </style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CB1:#161824;--CB2:#0F0F1B;--CT1:#DDDDDD;--CT3:#87878D;--CL2:#373746;}
+</style>
 </head><body>
-<div class="shell"><div class="statusbar"></div><div class="navbar">列表标题</div>
+<div class="shell" data-level="2"><div class="statusbar"></div><div class="navbar">列表标题</div>
 <div class="thead"><span class="col name">名称</span><span class="col sortable active">最新价<img class="sort-ic" src="../icons/common/icf_func_sort-desc.svg" alt="降序"></span><span class="col sortable">涨跌幅<img class="sort-ic" src="../icons/common/icf_func_sort-def.svg" alt="可排序"></span></div>
-<div class="list">
+<main><section class="gj-module" data-strip><div class="list">
 <div class="row"><span style="flex:1">示例项</span><span class="num">12.34</span><span class="num up">+1.23%</span></div>
 <div class="row"><span style="flex:1">示例项</span><span class="num">56.78</span><span class="num down">-0.45%</span></div>
-</div></div></body></html>
+</div></section></main></div></body></html>

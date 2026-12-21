@@ -15,7 +15,7 @@
 --sb:88px;--nav:88px;--tab:98px;--home:68px;
 --pad2:var(--SP6);--gap2:var(--SP6)}
 *{box-sizing:border-box;margin:var(--SP0)}body{background:var(--H14);font-family:"PingFang SC",sans-serif}
-.shell{width:750px;margin:var(--SP5) auto;background:var(--CB2);position:relative;overflow:auto;max-height:1334px}
+.shell{width:750px;color:var(--CT1);--nav-h:calc(var(--tab) + var(--home));margin:var(--SP5) auto;background:var(--CB2);position:relative;overflow:auto;max-height:1334px}
 .statusbar{height:var(--sb);background:var(--CB1)}
 .navbar{height:var(--nav);background:var(--CB1);display:flex;align-items:center;padding:var(--SP0) var(--SP6);font-size:var(--S3-CN);color:var(--CT1);font-weight:500;gap:var(--SP4)}
 .navbar .back{width:48px;height:48px;display:flex;align-items:center;color:var(--CT1);font-size:var(--S2-CN)}
@@ -28,13 +28,17 @@
 .tab.un .x{color:var(--CT3);font-weight:400;padding-bottom:var(--SP2)}
 .ul{width:24px;height:6px;border-radius:var(--RD9);background:var(--CP0);margin-top:2px}
 /* ★ 模块间距单点:main gap(二级24) */
-main{display:flex;flex-direction:column;gap:var(--gap2);padding:var(--gap2) var(--pad2) calc(var(--tab) + var(--home) + var(--SP6))}
+main{display:flex;flex-direction:column;gap:var(--gap2);padding:var(--gap2) var(--pad2) calc(var(--nav-h) + var(--SP6))}
 .gj-module{background:var(--CB1);border-radius:var(--RD6);padding:var(--SP5);color:var(--CT3);font-size:var(--S6-CN);display:flex;align-items:center}
 .gj-module .tag{font-size:var(--S8-CN);color:var(--CT4);margin-left:auto}
 .m-tall{height:240px}.m-mid{height:160px}
 </style><style>
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--H14:#373746;}
+</style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CB1:#161824;--CB2:#0F0F1B;--CT1:#DDDDDD;--CT3:#87878D;--CL2:#373746;}
 </style>
 </head><body>
 <div class="shell" data-level="2">

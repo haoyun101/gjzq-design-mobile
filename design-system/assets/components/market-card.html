@@ -16,18 +16,18 @@
   --pf:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --num:"GJTypeDisplay","PingFang SC",system-ui,sans-serif;
 }
-*{box-sizing:border-box}
+:where(.gj-c15), :where(.gj-c15) *{box-sizing:border-box}
 /* C15 行情卡片 · 单卡 · 高134固定 · 圆角16 · 三状态(涨/跌/平)
-   宽度=横排 flex:1 等分填充容器(撑满、右侧不留白、不写死固定宽);此 demo 容器 750、3 卡 → 各约 218 填满。
-   注:扣"资金资讯144"只发生在指数组合 §3.2(那里 3 卡→170);通用卡单独展示无固定区可扣、直接填满 */
-.card{position:relative;height:134px;border-radius:var(--RD4);flex:1 1 0;min-width:0;font-family:var(--pf)}
-.card .nm{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:400;font-size:var(--S5-CN);line-height:var(--S5-CN-lh);color:var(--CT1);white-space:nowrap}
-.card .val{position:absolute;left:0;right:0;top:58px;text-align:center;font-family:var(--num);font-weight:500;font-size:var(--S3-CN);line-height:36px;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.card .chg{position:absolute;left:50%;transform:translateX(-50%);top:98px;font-family:var(--num);font-weight:400;font-size:var(--S7-CN);line-height:24px;display:flex;gap:var(--SP4);white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.up{color:var(--CS1)}.down{color:var(--CS2)}.flat{color:var(--CS3)}
-.c-red{background:var(--CB10)}.c-green{background:var(--CB11)}.c-grey{background:var(--CB12)}
-body{margin:var(--SP0);background:var(--CB2)}
-.demo{display:flex;gap:var(--SP4);width:750px;max-width:100%;margin:var(--SP5) auto;background:var(--CB1);padding:var(--SP6);border-radius:var(--RD3);box-shadow:0 4px 16px rgba(20,24,40,.06)}
+   宽度=横排 flex:1 等分填充容器(撑满、右侧不留白、不写死固定宽);此 demo 容器 750、左右各 24、卡间距 16、3 卡 →(750 − 48 − 32)÷ 3 ≈ 223.3。
+   注:扣"资金资讯144"只发生在指数组合 §3.2(那里多一道间隙:(750 − 48 − 144 − 48)÷ 3 = 170);通用卡单独展示无固定区可扣、直接填满 */
+:where(.gj-c15) .card{position:relative;height:134px;border-radius:var(--RD4);flex:1 1 0;min-width:0;font-family:var(--pf)}
+:where(.gj-c15) .card .nm{position:absolute;left:0;right:0;top:12px;text-align:center;font-weight:400;font-size:var(--S5-CN);line-height:var(--S5-CN-lh);color:var(--CT1);white-space:nowrap}
+:where(.gj-c15) .card .val{position:absolute;left:0;right:0;top:58px;text-align:center;font-family:var(--num);font-weight:500;font-size:var(--S3-CN);line-height:36px;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+:where(.gj-c15) .card .chg{position:absolute;left:50%;transform:translateX(-50%);top:98px;font-family:var(--num);font-weight:400;font-size:var(--S7-CN);line-height:24px;display:flex;gap:var(--SP4);white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+:where(.gj-c15) .up{color:var(--CS1)}:where(.gj-c15) .down{color:var(--CS2)}:where(.gj-c15) .flat{color:var(--CS3)}
+:where(.gj-c15) .c-red{background:var(--CB10)}:where(.gj-c15) .c-green{background:var(--CB11)}:where(.gj-c15) .c-grey{background:var(--CB12)}
+body:where(.gj-c15){margin:var(--SP0);background:var(--CB2)}
+:where(.gj-c15) .demo{display:flex;gap:var(--SP4);width:750px;max-width:100%;margin:var(--SP5) auto;background:var(--CB1);padding:var(--SP6);border-radius:var(--RD3);box-shadow:0 4px 16px rgba(20,24,40,.06)}
 </style><style>
 /* 本文件引用到的颜色 token(值同 assets/design-tokens.css 浅色) */
 :root{--CB1:#FFFFFF;--G6:#05B063;--H8:#55555E;--H9:#0F0F1B;--R6:#F93838;}
@@ -36,9 +36,13 @@ body{margin:var(--SP0);background:var(--CB2)}
 /* 本文件引用到的 token(值同 assets/design-tokens.css 浅色) */
 :root{--CB2:#F2F4F8;}
 </style>
+<style data-darkcopy>
+/* 本文件局部色表的黑肤值(值同 assets/design-tokens.css 深色;根节点或容器加 data-theme="dark" 即切换)*/
+[data-theme="dark"]{--CB12:rgba(135,135,141,0.05);--CT1:#DDDDDD;--CS3:#87878D;--CB1:#161824;--CB2:#0F0F1B;}
+</style>
 </head>
-<body>
-<!-- 三状态(宽度此处取自选页 750 容器 3 卡的示例值 170;实际随容器自适应) -->
+<body class="gj-c15">
+<!-- 三状态(宽度随容器等分;本例 3 卡各约 223.3) -->
 <div class="demo">
   <div class="card c-red">
     <div class="nm">标题名称</div>

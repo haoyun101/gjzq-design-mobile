@@ -8,6 +8,21 @@
         "unicode": "e665",
         "gloss": "投顾观点"
       },
+      "icf_func_result-icon-fail": {
+        "class": "icf_func_result-icon-fail",
+        "unicode": "e65e",
+        "gloss": "结果页·失败(实心圆 + !)"
+      },
+      "icf_func_result-icon-proc": {
+        "class": "icf_func_result-icon-proc",
+        "unicode": "e65f",
+        "gloss": "结果页·处理中(实心圆 + 沙漏)"
+      },
+      "icf_func_result-icon-suc": {
+        "class": "icf_func_result-icon-suc",
+        "unicode": "e65b",
+        "gloss": "结果页·成功(实心圆 + 勾)"
+      },
       "icf_func_sort-asc": {
         "class": "icf_func_sort-asc",
         "unicode": "e65d",
@@ -474,7 +489,8 @@
       "quickcard": "references/component-quickcards.md#C01",
       "self_contained": true,
       "requires": "无(自包含:内联 iconfont woff2 + token 定义)",
-      "note": "六档 × 五样式(主色/浅色/线框/灰色/胶囊·仅XL)× 三状态,共 75 变体;Figma 3685:33305,编码见 assets/figma-codes.json;按钮气泡仅留开关未画"
+      "note": "六档 × 五样式(主色/浅色/线框/灰色/胶囊·仅XL)× 三状态,共 75 变体;Figma 3685:33305,编码见 assets/figma-codes.json;按钮气泡仅留开关未画",
+      "scopeClass": "gj-c01"
     },
     "C02 文字按钮": {
       "ref": "references/components.md#二、文字按钮",
@@ -482,7 +498,8 @@
       "quickcard": "references/component-quickcards.md#C02",
       "self_contained": true,
       "requires": "无(自包含:内联 iconfont woff2 + token 定义)",
-      "note": "5 类型 × 4 字号共 20 变体;Figma 4282:23581,编码见 assets/figma-codes.json"
+      "note": "5 类型 × 4 字号共 20 变体;Figma 4282:23581,编码见 assets/figma-codes.json",
+      "scopeClass": "gj-c02"
     },
     "C03 导航栏-顶部": {
       "ref": "references/components.md#三、导航栏",
@@ -490,7 +507,8 @@
       "quickcard": "references/component-quickcards.md#C03-导航栏-顶部",
       "self_contained": "partial",
       "requires": "整包相对路径或粘贴 assets/components/sandbox-header.html",
-      "note": "图标字体/小宝资产需就绪"
+      "note": "图标字体/小宝资产需就绪",
+      "scopeClass": "gj-c03-tn"
     },
     "C03 导航栏-底部·通用(规则集/可自定义N-tab)": {
       "ref": "references/components.md#三、导航栏",
@@ -498,7 +516,8 @@
       "quickcard": "references/component-quickcards.md#C03-导航栏-底部",
       "self_contained": false,
       "requires": "整包相对路径或粘贴 assets/components/sandbox-header.html",
-      "note": "依赖 bottom-nav SVG sprite"
+      "note": "依赖 bottom-nav SVG sprite",
+      "scopeClass": "gj-c03-bn"
     },
     "C03 导航栏-底部·一级页面(智能体球+信息栏;首页/自选/我的/交易/理财用此)": {
       "ref": "references/components.md#三、导航栏",
@@ -506,8 +525,9 @@
       "usage": "assets/components/bottom-info-bar.usage.md",
       "quickcard": "references/component-quickcards.md#C03-导航栏-底部",
       "self_contained": "partial",
-      "requires": "优先读 bottom-info-bar.usage.md;整包相对路径;智能体球从发布仓库外链拉取(avatar-agent-orb.png)",
-      "note": "大型参考实现不默认全文读取;智能体球外链,勿 base64 内联"
+      "requires": "优先读 bottom-info-bar.usage.md;整包相对路径;智能体球用包内 assets/avatars/avatar-agent-orb.png(单文件交付可改发布仓外链)",
+      "note": "大型参考实现不默认全文读取;智能体球外链,勿 base64 内联",
+      "scopeClass": "gj-c03-ib"
     },
     "C04 标题栏&tab": {
       "ref": "references/components.md#四、标题栏",
@@ -515,7 +535,8 @@
       "quickcard": "references/component-quickcards.md#C04",
       "self_contained": "partial",
       "requires": "整包相对路径或粘贴 assets/components/sandbox-header.html",
-      "note": "图标字体需就绪"
+      "note": "图标字体需就绪",
+      "scopeClass": "gj-c04"
     },
     "C05 开关": {
       "ref": "references/components.md#五、开关",
@@ -523,7 +544,8 @@
       "quickcard": "references/component-quickcards.md#C05",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c05"
     },
     "C06 Toast": {
       "ref": "references/components.md#六、Toast",
@@ -531,7 +553,8 @@
       "quickcard": "references/component-quickcards.md#C06",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c06"
     },
     "C07 时间轴": {
       "ref": "references/components.md#七、时间轴",
@@ -539,7 +562,8 @@
       "quickcard": "references/component-quickcards.md#C07",
       "self_contained": true,
       "requires": "已内嵌数字字体",
-      "note": "竖版 资讯 / 常规 / 带状态 + 横版 原子 / 两步~五步;Figma Timeline 时间轴页"
+      "note": "竖版 资讯 / 常规 / 带状态 + 横版 原子 / 两步~五步;Figma Timeline 时间轴页",
+      "scopeClass": "gj-c07"
     },
     "C08 单复选框": {
       "ref": "references/components.md#八、单复选",
@@ -547,7 +571,8 @@
       "quickcard": "references/component-quickcards.md#C08",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c08"
     },
     "C09 进度条": {
       "ref": "references/components.md#九、进度条",
@@ -555,7 +580,8 @@
       "quickcard": "references/component-quickcards.md#C09",
       "self_contained": "partial",
       "requires": "整包相对路径; 依赖 assets/fonts/GJTypeDisplay-Medium.ttf",
-      "note": "可直接复用参考实现; 进度值使用 GJTypeDisplay Medium"
+      "note": "可直接复用参考实现; 进度值使用 GJTypeDisplay Medium",
+      "scopeClass": "gj-c09"
     },
     "C10 分页符": {
       "ref": "references/components.md#十、分页符",
@@ -563,7 +589,8 @@
       "quickcard": "references/component-quickcards.md#C10",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c10"
     },
     "C11 占位图": {
       "ref": "references/components.md#十一、占位图",
@@ -571,7 +598,8 @@
       "quickcard": "references/component-quickcards.md#C11",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-ph"
     },
     "C12 图标宫格": {
       "ref": "references/components.md#十二、图标宫格",
@@ -579,7 +607,8 @@
       "quickcard": "references/component-quickcards.md#C12",
       "self_contained": "partial",
       "requires": "整包相对路径或粘贴 assets/components/sandbox-header.html",
-      "note": "部分彩色图标仍待补"
+      "note": "部分彩色图标仍待补",
+      "scopeClass": "gj-c12"
     },
     "C13 标签-通用": {
       "ref": "references/components.md#十三、标签",
@@ -587,7 +616,8 @@
       "quickcard": "references/component-quickcards.md#C13",
       "self_contained": true,
       "requires": "已内嵌数字字体与直播图标",
-      "note": "小标签:常规 / 涨跌 / 排序 / 浅色反白;Figma Tag 标签页"
+      "note": "小标签:常规 / 涨跌 / 排序 / 浅色反白;Figma Tag 标签页",
+      "scopeClass": "gj-c13"
     },
     "C13 标签-个股": {
       "ref": "references/components.md#十三、标签",
@@ -595,7 +625,8 @@
       "quickcard": "references/component-quickcards.md#C13",
       "self_contained": true,
       "requires": "已内嵌图标字体与数字字体",
-      "note": "线性标签(曾用名 个股标签)举例;Figma 15287:12678"
+      "note": "线性标签(曾用名 个股标签)举例;Figma 15287:12678",
+      "scopeClass": "gj-c13s"
     },
     "C14 列表表头": {
       "ref": "references/components.md#十四、列表表头",
@@ -603,7 +634,8 @@
       "quickcard": "references/component-quickcards.md#C14",
       "self_contained": false,
       "requires": "整包相对路径或粘贴 assets/components/sandbox-header.html",
-      "note": "依赖 common/market SVG 与图标字体"
+      "note": "依赖 common/market SVG 与图标字体",
+      "scopeClass": "gj-c14"
     },
     "C15 行情卡片": {
       "ref": "references/components.md#十五、行情卡片",
@@ -611,15 +643,17 @@
       "quickcard": "references/component-quickcards.md#C15",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c15"
     },
     "C16 红点与气泡": {
       "ref": "references/components.md#十六、红点与气泡",
       "html": "assets/components/red-dot-bubble.html",
       "quickcard": "references/component-quickcards.md#C16",
-      "self_contained": true,
-      "requires": "已内嵌图标字体与数字字体",
-      "note": "可直接复用参考实现"
+      "self_contained": "partial",
+      "requires": "组件本体已内嵌图标字体与数字字体;演示里的 3 张兜底图按相对路径引用 assets/icons/common/(单独复制本文件会缺图)",
+      "note": "复用组件本体即可;要带演示图时整包相对路径或把图内联",
+      "scopeClass": "gj-c16"
     },
     "C17 链接": {
       "ref": "references/components.md#十七、链接",
@@ -627,7 +661,8 @@
       "quickcard": "references/component-quickcards.md#C17",
       "self_contained": true,
       "requires": "已内嵌数字字体",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c17"
     },
     "C18 分割线": {
       "ref": "references/components.md#十八、分割线",
@@ -635,7 +670,8 @@
       "quickcard": "references/component-quickcards.md#C18",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c18"
     },
     "C19 底部操作栏": {
       "ref": "references/components.md#十九、底部操作栏",
@@ -643,7 +679,8 @@
       "quickcard": "references/component-quickcards.md#C19",
       "self_contained": true,
       "requires": "已内嵌图标字体",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-c19"
     },
     "C20 列表": {
       "ref": "references/components.md#二十、列表",
@@ -651,7 +688,8 @@
       "quickcard": "references/component-quickcards.md#C20",
       "self_contained": true,
       "requires": "已内嵌图标字体与数字字体",
-      "note": "功能 / 信息 / 数据 / 卡片内 / 资讯 / 自选 / 搜索列表 + 列表元素;Figma List 列表页"
+      "note": "功能 / 信息 / 数据 / 卡片内 / 资讯 / 自选 / 搜索列表 + 列表元素;Figma List 列表页",
+      "scopeClass": "gj-c20"
     },
     "C22 页脚": {
       "ref": "references/components.md#二十二、页脚",
@@ -659,7 +697,8 @@
       "quickcard": "references/component-quickcards.md#C22",
       "self_contained": true,
       "requires": "已内联页脚 SVG",
-      "note": "基础样式 6 种 + 组合 1/2/3 + 免责声明;Figma Footer 页脚页"
+      "note": "基础样式 6 种 + 组合 1/2/3 + 免责声明;Figma Footer 页脚页",
+      "scopeClass": "gj-c22"
     },
     "C23 搜索框": {
       "ref": "references/components.md#二十三、搜索框",
@@ -667,7 +706,8 @@
       "quickcard": "references/component-quickcards.md#C23",
       "self_contained": true,
       "requires": "已内嵌图标字体",
-      "note": "通用 / 综合搜索 × 4 态 + 浮层内 + 顶部标题栏-搜索;Figma Search Bar 搜索框页"
+      "note": "通用 / 综合搜索 × 4 态 + 浮层内 + 顶部标题栏-搜索;Figma Search Bar 搜索框页",
+      "scopeClass": "gj-c23"
     },
     "C24 输入框": {
       "ref": "references/components.md#二十四、输入框",
@@ -675,7 +715,8 @@
       "quickcard": "references/component-quickcards.md#C24",
       "self_contained": true,
       "requires": "已内嵌图标字体与数字字体",
-      "note": "交易输入框 / 左右结构 / 快捷输入 / 交易买卖 / 加减 / 边框居中 / 两列 / 三列 / 弹窗两列 / 登录 / 验证码 / 用户场景;Figma Input Box 输入框页;加减与信息说明见 icons/components/input-box/"
+      "note": "交易输入框 / 左右结构 / 快捷输入 / 交易买卖 / 加减 / 边框居中 / 两列 / 三列 / 弹窗两列 / 登录 / 验证码 / 用户场景;Figma Input Box 输入框页;加减与信息说明见 icons/components/input-box/",
+      "scopeClass": "gj-c24"
     },
     "C25 时间选择": {
       "ref": "references/components.md#二十五、时间选择",
@@ -683,7 +724,8 @@
       "quickcard": "references/component-quickcards.md#C25",
       "self_contained": true,
       "requires": "已内嵌数字字体",
-      "note": "时间选择器 + 初始日期外层 / 内层 + 年月日滚轮;Figma 20599:3805"
+      "note": "时间选择器 + 初始日期外层 / 内层 + 年月日滚轮;Figma 20599:3805",
+      "scopeClass": "gj-c25"
     },
     "C26 通知条": {
       "ref": "references/components.md#二十六、通知条",
@@ -691,7 +733,8 @@
       "quickcard": "references/component-quickcards.md#C26",
       "self_contained": true,
       "requires": "已内嵌图标字体与中签 / 清算插图",
-      "note": "通栏通知 / 公告卡 / 注意事项 / 运营提示;Figma Notification 通知条页"
+      "note": "通栏通知 / 公告卡 / 注意事项 / 运营提示;Figma Notification 通知条页",
+      "scopeClass": "gj-c26"
     },
     "C27 空状态": {
       "ref": "references/components.md#二十七、空状态",
@@ -699,7 +742,8 @@
       "quickcard": "references/component-quickcards.md#C27",
       "self_contained": "partial",
       "requires": "缺省图从发布仓库 resources/illustrations/empty/ 逐张引用(需联网)",
-      "note": "大 / 小 × 白肤 / 黑肤,元素可开关"
+      "note": "大 / 小 × 白肤 / 黑肤,元素可开关",
+      "scopeClass": "gj-c27"
     },
     "C28 贴边控件": {
       "ref": "references/components.md#二十八、贴边控件",
@@ -707,7 +751,8 @@
       "quickcard": "references/component-quickcards.md#C28",
       "self_contained": true,
       "requires": "已内嵌图标字体",
-      "note": "红色 / 灰色 × 右侧箭头 / 左侧图标 / 纯文字;Figma 22807:19734"
+      "note": "红色 / 灰色 × 右侧箭头 / 左侧图标 / 纯文字;Figma 22807:19734",
+      "scopeClass": "gj-c28"
     },
     "C29 弹窗": {
       "ref": "references/components.md#二十九、弹窗",
@@ -715,7 +760,8 @@
       "quickcard": "references/component-quickcards.md#C29",
       "self_contained": true,
       "requires": "无额外资产",
-      "note": "插槽框架 + 常用样式;Figma Dialog 弹窗页"
+      "note": "插槽框架 + 常用样式;Figma Dialog 弹窗页",
+      "scopeClass": "gj-c29"
     },
     "C30 半浮层": {
       "ref": "references/components.md#三十、半浮层",
@@ -723,7 +769,8 @@
       "quickcard": "references/component-quickcards.md#C30",
       "self_contained": true,
       "requires": "已内嵌图标字体",
-      "note": "插槽框架 + 顶部标题 5 种 + 列表选择器;Figma Dialog 半浮层页"
+      "note": "插槽框架 + 顶部标题 5 种 + 列表选择器;Figma Dialog 半浮层页",
+      "scopeClass": "gj-c30"
     },
     "C31 刷新与加载": {
       "ref": "references/components.md#三十一、刷新与加载",
@@ -739,7 +786,8 @@
       "quickcard": "references/component-quickcards.md#C32",
       "self_contained": "partial",
       "requires": "顾问照片 / 运营图为示意;图片上关闭用 icf_gen_bg-close 染 --CB19",
-      "note": "投顾浮窗 / 活动入口 / AI 播客浮窗 + 位置规则;播客与播放 / 暂停图标见 icons/components/floating-entry/"
+      "note": "投顾浮窗 / 活动入口 / AI 播客浮窗 + 位置规则;播客与播放 / 暂停图标见 icons/components/floating-entry/",
+      "scopeClass": "gj-c32"
     },
     "C33 安全键盘": {
       "ref": "references/components.md#三十三、安全键盘",
@@ -747,7 +795,8 @@
       "quickcard": "references/component-quickcards.md#C33",
       "self_contained": "partial",
       "requires": "logo / 语音为位图示意,正式用 icons/components/keyboard/ 的 SVG",
-      "note": "搜索 / 登录 / 交易 / 信用 / 期权;Figma Keyboard 页右侧原件;键盘图标与 logo 见 icons/components/keyboard/"
+      "note": "搜索 / 登录 / 交易 / 信用 / 期权;Figma Keyboard 页右侧原件;键盘图标与 logo 见 icons/components/keyboard/",
+      "scopeClass": "gj-c33"
     },
     "C34 头像": {
       "ref": "references/components.md#三十四、头像",
@@ -755,7 +804,8 @@
       "quickcard": "references/component-quickcards.md#C34",
       "self_contained": "partial",
       "requires": "图片直连发布仓库 resources/avatars/,需联网",
-      "note": "头像母版 80 + AI 投顾形象 100;Figma Avatar 头像页 3615:43430"
+      "note": "头像母版 80 + AI 投顾形象 100;Figma Avatar 头像页 3615:43430",
+      "scopeClass": "gj-c34"
     },
     "通用-状态栏": {
       "ref": "references/components.md#三、导航栏",
@@ -769,9 +819,10 @@
       "ref": "references/scenarios/market.md#3.1",
       "html": "assets/components/scenarios/market/stock-list-item.html",
       "quickcard": "references/component-quickcards.md#业务组件",
-      "self_contained": false,
-      "requires": "整包相对路径或粘贴 assets/components/sandbox-header.html",
-      "note": "曾用名,已并入 C20 自选列表;本文件为单组件示例"
+      "self_contained": true,
+      "requires": "已内嵌 token 与数字字体",
+      "note": "曾用名,已并入 C20 自选列表;本文件只演示一行(v5.25.0 按现行规格重写),整页自选看 scenarios/market/watchlist.html",
+      "scopeClass": "gj-s-stock-list-item"
     },
     "行情/指数行情卡片": {
       "ref": "references/scenarios/market.md#3.2",
@@ -779,62 +830,81 @@
       "quickcard": "references/component-quickcards.md#业务组件",
       "self_contained": true,
       "requires": "已内嵌字体与核心样式",
-      "note": "可直接复用参考实现"
+      "note": "可直接复用参考实现",
+      "scopeClass": "gj-s-stock-index-card"
+    },
+    "行情/自选个股列表(装配)": {
+      "ref": "references/scenarios/market.md#3.4",
+      "html": "assets/components/scenarios/market/watchlist.html",
+      "quickcard": "references/component-quickcards.md#业务组件",
+      "self_contained": true,
+      "requires": "已内嵌 token、图标与数字字体",
+      "note": "C14 表头 + N × C20 自选行;打开时按表头标的列排好(涨幅降序),点表头三态排序;整页自选首页的装配见 market.md §2",
+      "scopeClass": "gj-s-watchlist"
     },
     "页面状态-骨架图": {
       "ref": "references/skeleton.md",
       "html": "assets/components/skeleton.html",
       "self_contained": true,
       "requires": "无(复制 <script id=\"gj-skeleton\"> 整块)",
-      "note": "页面加载态;非独立组件,对已生成页面调用 GJSkeleton.apply(容器) 转换"
+      "note": "页面加载态;非独立组件,对已生成页面调用 GJSkeleton.apply(容器) 转换",
+      "scopeClass": "gj-sk"
     }
   },
   "tokens": {
-    "涨/主色/CS1": "--cs1 #f93838",
-    "跌/CS2": "--cs2 #05b063",
-    "平/CS3": "--cs3 #55555e",
-    "品牌主色/CP0": "--cp0 #f93838",
-    "功能蓝/CF3": "--cf3 #2b73ff",
-    "橙字/CF2": "--cf2 #ff7015",
-    "主文本/CT1": "--ct1 #0f0f1b",
-    "次文本/CT3": "--ct3 #55555e",
-    "辅助文本/CT4": "--ct4 #87878d",
-    "反白/CT6": "--ct6 #fff",
-    "卡片底/CB1": "--cb1 #fff",
-    "页面底/CB2": "--cb2 #f2f4f8",
-    "浅灰底/CB3": "--cb3 #f2f4f8",
-    "红淡底/CB13": "--cb13 rgba(249,56,56,.08)",
-    "蓝淡底/CB14": "--cb14 rgba(43,115,255,.08)",
-    "绿淡底/CB27": "--cb27 rgba(5,176,99,.08)",
-    "指数红5%/CB10": "--cb10 rgba(249,56,56,.05)",
-    "指数绿5%/CB11": "--cb11 rgba(5,176,99,.05)",
-    "指数灰5%/CB12": "--cb12 rgba(85,85,94,.05)",
-    "描边红/CL3": "--cl3 #f93838",
-    "描边橙/CL4": "--cl4 #ff8533",
-    "描边蓝/CL5": "--cl5 #2b73ff",
-    "数字字体": "GJTypeDisplay(本系统唯一数字字体,`--font-num`;凡阿拉伯数字串含代码 / 编号一律用它)",
-    "中文字体": "PingFang SC",
-    "间距/SP0": "--SP0 0px",
-    "间距/SP1": "--SP1 4px",
-    "间距/SP2": "--SP2 8px",
-    "间距/SP3": "--SP3 12px",
-    "间距/SP4": "--SP4 16px",
-    "间距/SP5": "--SP5 20px",
-    "间距/SP6": "--SP6 24px",
-    "间距/SP7": "--SP7 32px",
-    "间距/SP8": "--SP8 40px",
-    "间距/SP9": "--SP9 60px",
-    "间距/SP10": "--SP10 80px",
-    "圆角/RD0": "--RD0 0px",
-    "圆角/RD1": "--RD1 4px",
-    "圆角/RD2": "--RD2 8px",
-    "圆角/RD3": "--RD3 12px",
-    "圆角/RD4": "--RD4 16px",
-    "圆角/RD5": "--RD5 20px",
-    "圆角/RD6": "--RD6 24px",
-    "圆角/RD7": "--RD7 32px",
-    "圆角/RD8": "--RD8 40px",
-    "圆角/RD9": "--RD9 999px",
-    "圆角/RD10": "--RD10 6px"
+    "涨/CS1": "var(--CS1) · 白肤 #F93838 · 黑肤 #F93838",
+    "跌/CS2": "var(--CS2) · 白肤 #05B063 · 黑肤 #05B063",
+    "平/CS3": "var(--CS3) · 白肤 #55555E · 黑肤 #87878D",
+    "交易买 / 默认主按钮/CN1": "var(--CN1) · 白肤 #F93838 · 黑肤 #F93838",
+    "交易卖(普通)/CN3": "var(--CN3) · 白肤 #2B73FF · 黑肤 #2B73FF",
+    "品牌色/CP0": "var(--CP0) · 白肤 #F93838 · 黑肤 #F93838",
+    "错误 / 重要提示 / 结果成功/CF1": "var(--CF1) · 白肤 #F93838 · 黑肤 #F93838",
+    "警示 / 结果失败/CF2": "var(--CF2) · 白肤 #FF7015 · 黑肤 #FF7015",
+    "链接(功能蓝)/CF3": "var(--CF3) · 白肤 #2B73FF · 黑肤 #2B73FF",
+    "主要文本/CT1": "var(--CT1) · 白肤 #0F0F1B · 黑肤 #DDDDDD",
+    "次要文本/CT3": "var(--CT3) · 白肤 #55555E · 黑肤 #87878D",
+    "辅助文本/CT4": "var(--CT4) · 白肤 #87878D · 黑肤 #87878D",
+    "弱文本 / 失效/CT5": "var(--CT5) · 白肤 #CCCCCC · 黑肤 #55555E",
+    "反白文字/CT6": "var(--CT6) · 白肤 #FFFFFF · 黑肤 #FFFFFF",
+    "弱图标/CI4": "var(--CI4) · 白肤 #CCCCCC · 黑肤 #55555E",
+    "卡片背景/CB1": "var(--CB1) · 白肤 #FFFFFF · 黑肤 #161824",
+    "页面背景/CB2": "var(--CB2) · 白肤 #F2F4F8 · 黑肤 #0F0F1B",
+    "二层卡片 / 二级未选中 Tab/CB3": "var(--CB3) · 白肤 #F2F4F8 · 黑肤 #1C1E2D",
+    "指数涨背景 5%/CB10": "var(--CB10) · 白肤 rgba(249,56,56,0.05) · 黑肤 rgba(249,56,56,0.05)",
+    "指数跌背景 5%/CB11": "var(--CB11) · 白肤 rgba(5,176,99,0.05) · 黑肤 rgba(5,176,99,0.05)",
+    "指数平背景 5%/CB12": "var(--CB12) · 白肤 rgba(85,85,94,0.05) · 黑肤 rgba(135,135,141,0.05)",
+    "红色透明标签背景 8%/CB13": "var(--CB13) · 白肤 rgba(249,56,56,0.08) · 黑肤 rgba(249,56,56,0.08)",
+    "蓝色透明标签背景 8%/CB14": "var(--CB14) · 白肤 rgba(43,115,255,0.08) · 黑肤 rgba(43,115,255,0.08)",
+    "绿色透明背景 8%/CB27": "var(--CB27) · 白肤 rgba(5,176,99,0.08) · 黑肤 rgba(5,176,99,0.08)",
+    "一级分割线 / 默认描边/CL1": "var(--CL1) · 白肤 #DDDDDD · 黑肤 #55555E",
+    "常规分割线/CL2": "var(--CL2) · 白肤 #EEEEEE · 黑肤 #373746",
+    "红色边框/CL3": "var(--CL3) · 白肤 #F93838 · 黑肤 #F93838",
+    "橙色边框/CL4": "var(--CL4) · 白肤 #FF8533 · 黑肤 #FF8533",
+    "蓝色边框/CL5": "var(--CL5) · 白肤 #2B73FF · 黑肤 #2B73FF",
+    "数字字体": "var(--font-num) = GJTypeDisplay(本系统唯一数字字体;凡阿拉伯数字串含代码 / 编号一律用它)",
+    "中文字体": "var(--font-sans)(跟随系统,iOS 为 PingFang SC)",
+    "_说明": "颜色按用途列高频入口,写法一律照抄表里的 var(...)(变量名大写,小写取不到值);完整语义色与特殊交易色(期权 CN5、融买 CN7、融卖 CN9 等)见 assets/design-tokens.css。",
+    "间距/SP0": "var(--SP0) 0px",
+    "间距/SP1": "var(--SP1) 4px",
+    "间距/SP2": "var(--SP2) 8px",
+    "间距/SP3": "var(--SP3) 12px",
+    "间距/SP4": "var(--SP4) 16px",
+    "间距/SP5": "var(--SP5) 20px",
+    "间距/SP6": "var(--SP6) 24px",
+    "间距/SP7": "var(--SP7) 32px",
+    "间距/SP8": "var(--SP8) 40px",
+    "间距/SP9": "var(--SP9) 60px",
+    "间距/SP10": "var(--SP10) 80px",
+    "圆角/RD0": "var(--RD0) 0px",
+    "圆角/RD1": "var(--RD1) 4px",
+    "圆角/RD2": "var(--RD2) 8px",
+    "圆角/RD3": "var(--RD3) 12px",
+    "圆角/RD4": "var(--RD4) 16px",
+    "圆角/RD5": "var(--RD5) 20px",
+    "圆角/RD6": "var(--RD6) 24px",
+    "圆角/RD7": "var(--RD7) 32px",
+    "圆角/RD8": "var(--RD8) 40px",
+    "圆角/RD9": "var(--RD9) 999px",
+    "圆角/RD10": "var(--RD10) 6px"
   }
 }

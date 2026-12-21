@@ -41,7 +41,7 @@
 - **可缩放的**(导航栏图标、基础图标):设计尺寸 **48 × 48**,其他尺寸**由 48 等比缩放**,不另画、不换图标;缩放范围 **64–24,以 4 为步长**:64 / 60 / 56 / 52 / **48(默认)** / 44 / 40 / 36 / 32 / 28 / 24。
 - **不可缩放的**(全部功能、列表、首页金刚区运营、交易页面、底部导航栏、VIP 服务等专用图标):固定尺寸;要新尺寸时以 4 的倍数另做。
 - 「榜单排行图标-徽章」可按页面缩放,最大不超过 64 × 64。
-- 内部栅格:默认为底板尺寸的 60%,四舍五入到最近的 4 的倍数(40 底板 → 24 栅格;88 底板 → 48 栅格)。
+- 内部栅格:默认为底板尺寸的 60%,四舍五入到最近的 4 的倍数(40 底板 → 24 栅格;88 底板 → 52.8 → 52 栅格)。
 
 **2. 描边与圆角**
 - 描边位置「居中」;端点「圆形端点」,节点「圆角节点」;倾斜以 **15°** 为单位。
@@ -56,7 +56,7 @@
 
 - 字体文件:`fonts/iconfont.woff2`;样式表:`fonts/iconfont.css`(@font-face + 全部类名,行尾注释为中文含义)。
 - **用法**:引入 iconfont.css,写 `<i class="iconfont icf_nav_src"></i>`;颜色用 CSS `color`(继承 currentColor),大小用 `font-size`。顶部导航图标 48×48(750 标注);其他尺寸由 48 等比缩放,见「一·五」。
-- **完整清单**:`icon-palette.html`(可视)/ `library-index.json` → `icons.iconfont`(类名 · unicode · 中文)。共 76 个:`nav` 12 · `gen` 60 · `func` 4(含 `icf_func_sort-*` 3 个变体)。
+- **完整清单**:`icon-palette.html`(可视)/ `library-index.json` → `icons.iconfont`(类名 · unicode · 中文)。共 79 个:`nav` 12 · `gen` 60 · `func` 7(含 `icf_func_sort-*` 3 个变体)。⚠️ 字体里这 3 个排序类**共用同一个字形**,画不出默认 / 升序 / 降序三态——**排序一律用下方「表头排序」的 SVG**,字体条目不能替代。
 - **易混**:
   - 二级导航**返回**用 `icf_gen_exit`(线性 `<`),不要用实心箭头 `icf_gen_sol-lt`。
   - 「换一换」双箭头是 `icf_gen_ref`;单箭头刷新是 `icf_nav_refr`。
@@ -75,9 +75,14 @@
 | 文件 | 用途 |
 |---|---|
 | `common/icf_func_sort-def.svg` | 默认(双三角灰) |
-| `common/icf_func_result-icon-{suc\|proc\|fail}.svg` | 结果页图标 120:成功(勾)`--CF1` 红 / 处理中(沙漏)`--CI4` 灰 / 失败(!)`--CF2` 橙;单色实心圆 + 镂空图形,SVG 用 `currentColor`,由外层 `color` 上色。Figma `28301:10111`。**iconfont 字体里还没有**(要用户上传到 iconfont 后才能用 `<i class="iconfont …">`),现在先用 SVG |
-| `common/icf_func_sort-asc.svg` | 升序(上三角红) |
-| `common/icf_func_sort-desc.svg` | 降序(下三角红) |
+| `common/icf_func_sort-asc.svg` | 升序(上三角红;列表最上面是最小值) |
+| `common/icf_func_sort-desc.svg` | 降序(下三角红;列表最上面是最大值)。Figma `icf_func_sort` 的变体名已由设计改正(12-15 核),与本表一致 |
+
+### 结果页图标(`common/`)
+
+| 文件 | 用途 |
+|---|---|
+| `common/icf_func_result-icon-{suc\|proc\|fail}.svg` | 结果页图标 120:成功(勾)`--CF1` 红 / 处理中(沙漏)`--CI4` 灰 / 失败(!)`--CF2` 橙;单色实心圆 + 镂空图形。Figma `28301:10111`。**v5.27.0 起字体里已有,优先用字体** `<i class="iconfont icf_func_result-icon-suc">`(`-proc` / `-fail`),`font-size:120px`、`color` 上色;这三个 SVG 保留作离线 / 导出备用(用 `currentColor`) |
 
 ### 标题栏 & 标签栏(`common/`)
 渐变 / 多色,用 SVG。`slice_title_lurker-32px` 与 Figma 同名;VIP 图形、影子账户徽标在 Figma 里是 原子-tab 内的未命名图形,按 slice 规则命名。
@@ -141,7 +146,7 @@ Figma 图标页里定好的图标兜底组件,图标加载中 / 失败时替代�
 | `market/slice_watch_chart-off.svg` / `-chart-on.svg` | 列表表头-左 · 走势图关 / 开,32px |
 | `market/slice_watch_add-stk.svg` | 自选按钮 · 添加股票 |
 | `market/slice_watch_img-recog.svg` | 自选按钮 · 图片识股 |
-| `market/slice_watch_signal-{ena\|off\|disab}-{w\|b}.svg` | 自选 tab 信号:开启 / 关闭 / 禁用 × 白肤 / 黑肤 |
+| `market/slice_watch_signal-{ena\|off\|disab}-{w\|b}.svg` | 自选 tab 信号:开启 / 关闭 / 禁用 × 白肤 / 黑肤;**默认开启**(打开 App 即开启),关闭 / 禁用只在用户关掉或功能不可用时用 |
 | `market/shishi.svg` | 实时(异动活跃)红波形,32×32 |
 
 ### 底部导航栏(`bottom-nav/`)
@@ -165,16 +170,16 @@ Figma 图标页里定好的图标兜底组件,图标加载中 / 失败时替代�
 | `dajia-zaikan.svg` | 「大家都在看」蓝渐变字标 | 底部信息栏 | 140×44 |
 
 - **小宝 ≠ 智能体球**,不可互相占位:top-nav 用 `xiaobao.svg`,底导用智能体球(见下条)。sandbox-header 内含 `<symbol id="gj-xb">`,粘了 sandbox-header 即可 `<svg width=W height=H><use href="#gj-xb"/></svg>`(原比例 180×182)。
-- **智能体球不在包内**:统一从发布仓库拉取 `https://raw.githubusercontent.com/haoyun101/gjzq-design-mobile/main/resources/avatars/avatar-agent-orb.png`(132×128,2x 图;C34 头像「思考中」同一文件)。**勿替换成更轻的占位**。
+- **智能体球已进包**:`assets/avatars/avatar-agent-orb.png`(132×128 透明 PNG,约 23KB;12-14 从 Figma「设计系统制作」`134:2691` 智能体球导出,与发布仓 `resources/avatars/` 同名文件尺寸一致;C34 头像「思考中」同一张图)。整包交付用包内文件;单文件交付且能联网时可用发布仓外链 `https://raw.githubusercontent.com/haoyun101/gjzq-design-mobile/main/resources/avatars/avatar-agent-orb.png`。**勿替换成更轻的占位,也不能用小宝顶替**。
 
 ### 复杂动画
 逐帧动画 / Lottie 等大资源不放进 skill,只写引用说明(资源名 + 外部路径),资源放设计资源库。
 
 ## 四、库内无资产(用前别找,勿手画占位当真资产)
-- **筛选漏斗**(行情二级 tab 筛选 `93:3639` / `93:3664`):iconfont 近似或省略。
+- **筛选漏斗**(行情二级 tab 筛选 `93:3639` / `93:3664`):库内暂无,一律省略(不拿别的图标近似);要用时从设计稿导出入库。
 - **火箭**(个股异动「火箭 28M」):iconfont 箭头替代或省略。
 - 设置图标复用 `icf_nav_sett`;列表更多「>」为参考实现内联细 chevron,非独立库图标。
-- **组件专用图标与插画**:C22 / C24 / C32 / C33 的专用图标在 `components/{组件}/`(见第一节);C27 缺省图插画和 C34 头像为大图,只放发布仓库(`resources/illustrations/empty/`、`resources/avatars/`),按链接引用。
+- **组件专用图标与插画**:C22 / C24 / C32 / C33 的专用图标在 `components/{组件}/`(见第一节);C27 缺省图插画和 C34 头像为大图,放发布仓库(`resources/illustrations/empty/`、`resources/avatars/`),按链接引用;**例外**:C34「思考中」与底导智能体球共用包内 `assets/avatars/avatar-agent-orb.png`(见上),整包离线交付直接用包内图;单文件交付智能体球见 `bottom-info-bar.usage.md`。
 
 ## 五、目录
 ```

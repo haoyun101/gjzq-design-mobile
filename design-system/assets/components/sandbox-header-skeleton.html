@@ -1,5 +1,5 @@
 <!-- ============================================================
- sandbox-header · 纯骨架版(SKELETON · 随 DS v3.21.0)
+ sandbox-header · 纯骨架版(SKELETON · 随 DS 包发布)
  用途:供 AI 低成本 view 结构 / 类名 / use 示例,**不含** base64 字体与 sprite 长 path,可放心 grep。
  实际产出请粘**真** sandbox-header.html(进 <body> 开头,iconfont/GJTypeDisplay/底导sprite/小宝/tokens 即就绪)。本骨架仅供读结构,勿用于产出。
 ============================================================ -->
@@ -7,68 +7,89 @@
 /* —— GJTypeDisplay 数字字体(base64 内嵌)—— */
 @font-face{font-family:'GJTypeDisplay';font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__省略·见 assets/icons/fonts/iconfont.woff2__) format('truetype');}
 @font-face{font-family:'GJTypeDisplay';font-weight:500;font-display:swap;src:url(data:font/woff2;base64,__省略·见 assets/icons/fonts/iconfont.woff2__) format('truetype');}
-@font-face{font-family:'GJTypeDisplay';font-weight:700;font-display:swap;src:url(data:font/woff2;base64,__省略·见 assets/icons/fonts/iconfont.woff2__) format('truetype');}
+@font-face{font-family:'GJTypeDisplay';font-weight:600;font-display:swap;src:url(data:font/woff2;base64,__省略·见 assets/icons/fonts/iconfont.woff2__) format('truetype');}
 /* —— iconfont(base64 内嵌)—— */
 @font-face{font-family:'iconfont';font-display:swap;src:url(data:font/woff2;base64,__省略·见 assets/icons/fonts/iconfont.woff2__) format('woff2');}
 .iconfont,[class^="icf_"],[class*=" icf_"]{font-family:'iconfont'!important;font-style:normal;-webkit-font-smoothing:antialiased;}
+.icf_func_adv-opin:before{content:"\e665"}
+.icf_func_result-icon-fail:before{content:"\e65e"}
+.icf_func_result-icon-proc:before{content:"\e65f"}
+.icf_func_result-icon-suc:before{content:"\e65b"}
+.icf_func_sort-asc:before{content:"\e65d"}
+.icf_func_sort-def:before{content:"\e660"}
+.icf_func_sort-desc:before{content:"\e663"}
+.icf_gen_AI-inv:before{content:"\e625"}
 .icf_gen_add:before{content:"\e65c"}
-.icf_nav_sw-b:before{content:"\e622"}
-.icf_gen_failure:before{content:"\e652"}
-.icf_gen_desc:before{content:"\e656"}
-.icf_gen_sol-up:before{content:"\e62f"}
-.icf_gen_home:before{content:"\e627"}
-.icf_gen_ref:before{content:"\e63b"}
-.icf_gen_more-horiz:before{content:"\e723"}
-.icf_nav_sett:before{content:"\e669"}
-.icf_gen_close:before{content:"\e654"}
-.icf_gen_unlocked:before{content:"\e641"}
-.icf_gen_exch:before{content:"\e647"}
-.icf_gen_dca-calc:before{content:"\e64f"}
-.icf_nav_side:before{content:"\e66c"}
-.icf_gen_tbl-mg:before{content:"\e62b"}
-.icf_gen_success:before{content:"\e638"}
-.icf_gen_link:before{content:"\e644"}
-.icf_gen_sub:before{content:"\e633"}
-.icf_gen_help:before{content:"\e648"}
-.icf_gen_edit:before{content:"\e64e"}
-.icf_nav_sw-w:before{content:"\e666"}
-.icf_gen_reinv:before{content:"\e639"}
-.icf_nav_msg:before{content:"\e66d"}
-.icf_gen_ret-calc:before{content:"\e632"}
-.icf_nav_share:before{content:"\e623"}
-.icf_gen_moments:before{content:"\e63c"}
-.icf_nav_sw-care:before{content:"\e667"}
-.icf_nav_cal:before{content:"\e66a"}
-.icf_gen_cmt:before{content:"\e658"}
-.icf_gen_top:before{content:"\e62d"}
-.icf_nav_src:before{content:"\e668"}
-.icf_gen_show:before{content:"\e629"}
-.icf_gen_sol-rt:before{content:"\e631"}
-.icf_gen_coll:before{content:"\e659"}
-.icf_gen_wechat:before{content:"\e62c"}
-.icf_gen_time:before{content:"\e636"}
-.icf_gen_fw:before{content:"\e63d"}
 .icf_gen_add-wl:before{content:"\e657"}
-.icf_gen_go-cmt:before{content:"\e64b"}
-.icf_gen_sol-lt:before{content:"\e645"}
-.icf_nav_scan:before{content:"\e66b"}
-.icf_gen_locked:before{content:"\e64a"}
-.icf_gen_smart:before{content:"\e630"}
-.icf_gen_notif:before{content:"\e62e"}
-.icf_gen_more-ctr:before{content:"\e650"}
-.icf_gen_exp:before{content:"\e626"}
-.icf_gen_funds:before{content:"\e640"}
-.icf_gen_div:before{content:"\e646"}
-.icf_gen_sol-dn:before{content:"\e642"}
-.icf_gen_more-rt:before{content:"\e653"}
-.icf_gen_news:before{content:"\e63a"}
 .icf_gen_bg-close:before{content:"\e726"}
+.icf_gen_camera:before{content:"\e655"}
+.icf_gen_captcha:before{content:"\e65a"}
+.icf_gen_clock:before{content:"\e725"}
+.icf_gen_close:before{content:"\e654"}
+.icf_gen_cmt:before{content:"\e658"}
+.icf_gen_coll:before{content:"\e659"}
+.icf_gen_dca-calc:before{content:"\e64f"}
+.icf_gen_desc:before{content:"\e656"}
+.icf_gen_description:before{content:"\e651"}
+.icf_gen_div:before{content:"\e646"}
+.icf_gen_edit:before{content:"\e64e"}
+.icf_gen_exch:before{content:"\e647"}
 .icf_gen_exit:before{content:"\e643"}
-.icf_gen_hide:before{content:"\e63f"}
-.icf_gen_set-wl:before{content:"\e63e"}
-.icf_gen_opn:before{content:"\e64c"}
+.icf_gen_exp:before{content:"\e626"}
+.icf_gen_failure:before{content:"\e652"}
 .icf_gen_fav:before{content:"\e64d"}
+.icf_gen_funds:before{content:"\e640"}
+.icf_gen_fw:before{content:"\e63d"}
+.icf_gen_go-cmt:before{content:"\e64b"}
+.icf_gen_help:before{content:"\e648"}
+.icf_gen_hide:before{content:"\e63f"}
+.icf_gen_home:before{content:"\e627"}
+.icf_gen_img-src:before{content:"\e727"}
+.icf_gen_link:before{content:"\e644"}
+.icf_gen_locked:before{content:"\e64a"}
+.icf_gen_moments:before{content:"\e63c"}
+.icf_gen_more-ctr:before{content:"\e650"}
+.icf_gen_more-horiz:before{content:"\e723"}
+.icf_gen_more-rt:before{content:"\e653"}
+.icf_gen_more-vert:before{content:"\e721"}
+.icf_gen_news:before{content:"\e63a"}
+.icf_gen_notif:before{content:"\e62e"}
+.icf_gen_opn:before{content:"\e64c"}
+.icf_gen_phone:before{content:"\e628"}
+.icf_gen_pk:before{content:"\e649"}
+.icf_gen_radio:before{content:"\e635"}
+.icf_gen_ref:before{content:"\e63b"}
+.icf_gen_reinv:before{content:"\e639"}
+.icf_gen_ret-calc:before{content:"\e632"}
 .icf_gen_rm-wl:before{content:"\e637"}
+.icf_gen_set-wl:before{content:"\e63e"}
+.icf_gen_show:before{content:"\e629"}
+.icf_gen_smart:before{content:"\e630"}
+.icf_gen_sol-dn:before{content:"\e642"}
+.icf_gen_sol-lt:before{content:"\e645"}
+.icf_gen_sol-rt:before{content:"\e631"}
+.icf_gen_sol-up:before{content:"\e62f"}
+.icf_gen_sub:before{content:"\e633"}
+.icf_gen_success:before{content:"\e638"}
+.icf_gen_tbl-mg:before{content:"\e62b"}
+.icf_gen_time:before{content:"\e636"}
+.icf_gen_top:before{content:"\e62d"}
+.icf_gen_unlocked:before{content:"\e641"}
+.icf_gen_username:before{content:"\e62a"}
+.icf_gen_verify-cd:before{content:"\e722"}
+.icf_gen_wechat:before{content:"\e62c"}
+.icf_nav_cal:before{content:"\e66a"}
+.icf_nav_clear:before{content:"\e724"}
+.icf_nav_msg:before{content:"\e66d"}
+.icf_nav_refr:before{content:"\e66e"}
+.icf_nav_scan:before{content:"\e66b"}
+.icf_nav_sett:before{content:"\e669"}
+.icf_nav_share:before{content:"\e623"}
+.icf_nav_side:before{content:"\e66c"}
+.icf_nav_src:before{content:"\e668"}
+.icf_nav_sw-b:before{content:"\e622"}
+.icf_nav_sw-care:before{content:"\e667"}
+.icf_nav_sw-w:before{content:"\e666"}
 /* —— design tokens —— */
 :root {
   /* SP / RD · 750px */
@@ -193,7 +214,7 @@
   --CH13:var(--J3); /* 金 - 主 */
   --CH14:var(--J2); /* 金 - 浅 */
   /* 09 背景色 · CB · Background */
-  --CB0:var(--H10); /* 基础背景色;skill 另用于弹窗长文滚动条(15%)、安全键盘 Home 条 */
+  --CB0:var(--H10); /* 基础背景色(V2.0 两肤都是纯黑);Home 条、滚动条不用它,改用 --CT1(v5.28.0) */
   --CB1:var(--H1); /* 卡片背景色 */
   --CB2:var(--H2); /* 页面背景色 */
   --CB3:var(--H2); /* 二层卡片 / 二级未选中 Tab */

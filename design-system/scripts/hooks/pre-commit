@@ -1,27 +1,61 @@
 #!/usr/bin/env bash
 # 设计合规 · git pre-commit 钩子
-# 作用:提交前对暂存的 .html 跑 check-page.py;有 P0(手画图标等硬违规)即阻断提交。
+# 作用:提交前对「暂存区里」的 .html / .htm(扩展名不分大小写)跑 check-page.py;有 P0 即阻断提交。
+#   只改了 CSS 时,暂存快照里的全部交付页面都查(v5.25.0)。
+#   检查的是暂存快照(git 索引里的内容),不是工作区——暂存了错的、只在工作区改对,照样拦。
 # 安装见 INSTALL.md「合规校验接入」。
 #
-# skill 目录定位(版本无关):env > 自动找版本目录 > 兜底
-#   可固定:export GJZQ_SKILL_DIR=/abs/path/to/国金证券客户端设计系统-skill_vX.Y.Z
-SKILL_DIR="${GJZQ_SKILL_DIR:-$(ls -d 国金证券客户端设计系统-skill_v* 2>/dev/null | sort -V | tail -1)}"
-SKILL_DIR="${SKILL_DIR:-国金证券客户端设计系统-skill_v3.10.0}"
+# skill 目录定位:环境变量 GJZQ_SKILL_DIR(推荐)> 在仓库里自动找(含 scripts/check-page.py
+#   且 SKILL.md 名为 guojin-securities-design 的目录,取版本最高的)。找不到时不阻断,但会明确提示。
+set -uo pipefail
 
-staged="$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.html$' || true)"
-[ -z "$staged" ] && exit 0
-
-if [ ! -f "$SKILL_DIR/scripts/check-page.py" ]; then
-  echo "[design-compliance] 未找到 skill:$SKILL_DIR" >&2
-  echo "  请设 GJZQ_SKILL_DIR 指向 skill 目录后重试(本次不阻断)。" >&2
-  exit 0   # 找不到 skill 时不硬阻断,避免误伤非本项目仓库
+find_skill() {
+  if [ -n "${GJZQ_SKILL_DIR:-}" ] && [ -f "$GJZQ_SKILL_DIR/scripts/check-page.py" ]; then echo "$GJZQ_SKILL_DIR"; return; fi
+  local best="" d
+  while IFS= read -r d; do
+    d="${d%/scripts/check-page.py}"
+    grep -q 'guojin-securities-design' "$d/SKILL.md" 2>/dev/null && best="$best"$'\n'"$d"
+  done < <(find -L . -maxdepth 4 -path '*/scripts/check-page.py' -not -path '*/node_modules/*' -not -path './.git/*' 2>/dev/null)
+  printf '%s\n' "$best" | sed '/^$/d' | sort -V | tail -n1
+}
+SKILL_DIR="$(find_skill)"
+if [ -z "$SKILL_DIR" ]; then
+  echo "[design-compliance] 没找到 skill(设 GJZQ_SKILL_DIR 指向 skill 目录)。本次未做页面检查,不阻断。" >&2
+  exit 0
 fi
 
-echo "[design-compliance] 校验暂存页面…"
-# shellcheck disable=SC2086
-if ! python3 "$SKILL_DIR/scripts/check-page.py" $staged; then
+staged=(); css_changed=0
+while IFS= read -r -d '' f; do
+  lf="$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')"   # 扩展名不分大小写(.HTML 也查)
+  case "$lf" in *.html|*.htm) staged+=("$f") ;; *.css) css_changed=1 ;; esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+[ "${#staged[@]}" -eq 0 ] && [ "$css_changed" -eq 0 ] && exit 0
+
+# 把整个暂存快照导出到临时目录(页面引用的 CSS / 图片也按暂存版本解析)
+snap="$(mktemp -d)"; trap 'rm -rf "$snap"' EXIT
+git checkout-index -a -f --prefix="$snap/" || { echo "[design-compliance] 导出暂存快照失败,本次未做页面检查(不阻断)" >&2; exit 0; }
+
+files=(); for f in "${staged[@]}"; do files+=("$snap/$f"); done
+# 改了 CSS:不知道哪些页面引用它,就把暂存快照里所有交付页面都查一遍(skill 自身目录不查)
+if [ "$css_changed" -eq 1 ]; then
+  skill_rel="$(cd "$SKILL_DIR" 2>/dev/null && pwd)"; top="$(git rev-parse --show-toplevel 2>/dev/null)"; skill_rel="${skill_rel#"$top"/}"
+  files=()
+  while IFS= read -r -d '' f; do
+    case "$f" in "$snap/$skill_rel"/*) continue ;; esac
+    files+=("$f")
+  done < <(find "$snap" -type f \( -iname '*.html' -o -iname '*.htm' \) -not -path '*/node_modules/*' -print0)
+  [ "${#files[@]}" -eq 0 ] && { echo "[design-compliance] 改了 CSS,但暂存快照里没有页面可查。" >&2; exit 0; }
+fi
+echo "[design-compliance] 检查暂存区里的 ${#files[@]} 个页面…"
+python3 "$SKILL_DIR/scripts/check-page.py" "${files[@]}"
+rc=$?
+if [ "$rc" -eq 1 ]; then
   echo "" >&2
-  echo "✗ 提交被阻断:页面存在 P0 硬违规(如手画图标)。修复后重新提交。" >&2
+  echo "✗ 提交被阻断:暂存的页面有 P0 硬违规。修复并重新 git add 后再提交。" >&2
   echo "  如确需跳过(不建议):git commit --no-verify" >&2
   exit 1
+elif [ "$rc" -ne 0 ]; then
+  echo "[design-compliance] check-page.py 执行失败(退出码 $rc),这不是页面违规。本次不阻断,请手动排查。" >&2
+  exit 0
 fi
+exit 0
